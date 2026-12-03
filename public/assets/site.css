@@ -55,6 +55,7 @@ p { margin: 0 0 1em; }
 .top-in { min-height: 76px; }
 .foot .logo img { height: 80px; width: auto; }
 .nav { display: flex; align-items: center; gap: 18px; margin-left: auto; font-size: 15px; }
+.nav-links { display: flex; align-items: center; gap: 18px; }
 .nav a { text-decoration: none; color: var(--ice-ink); }
 .nav a:hover { color: var(--mustard); }
 .langs { position: relative; }
@@ -69,9 +70,15 @@ p { margin: 0 0 1em; }
 .langs-menu .on { font-weight: 700; background: var(--ice); }
 .langs svg { border-radius: 2px; flex: none; box-shadow: 0 0 0 1px rgba(0, 0, 0, .12); }
 @media (max-width: 860px) {
-  .nav > a { display: none; }
-  .top-in { gap: 10px; }
+  /* phones: logo, language and Book on the first row, the menu titles on a second row that scrolls sideways */
+  .top-in { gap: 10px; flex-wrap: wrap; min-height: 0; padding-top: 6px; }
   .top .logo img { height: 44px; }
+  .nav { display: contents; }
+  .nav .langs { order: 2; margin-left: auto; }
+  .top-in > .btn { order: 3; }
+  .nav-links { order: 4; flex: 0 0 calc(100% + 32px); gap: 0; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 10px; border-top: 1px solid #2c2f33; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { flex: none; padding: 10px 7px; font-size: 14px; white-space: nowrap; }
 }
 
 /* Hero: black with a taxi checker band */

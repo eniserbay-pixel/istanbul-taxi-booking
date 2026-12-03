@@ -87,7 +87,7 @@
   $$("[data-tour]").forEach(function (f) {
     f.addEventListener("submit", function (e) {
       e.preventDefault();
-      var L = JSON.parse(f.getAttribute("data-text")), lines = [L.intro], el = f.elements;
+      var L = JSON.parse(f.getAttribute("data-text")), lines = [window.SITE.hi, L.intro].filter(Boolean), el = f.elements;
       var stops = $$("input[name=stop]:checked", f).map(function (c) { return c.value; });
       if (stops.length) lines.push(L.stops + ": " + stops.join(", "));
       [["other", L.other], ["dur", L.dur], ["car", L.car], ["date", L.date], ["pax", L.pax], ["pick", L.pick]].forEach(function (k) {
@@ -123,7 +123,7 @@
         })
         .catch(function () {
           btn.disabled = false;
-          msg.innerHTML = '<p class="alert">' + esc(f.getAttribute("data-err")) + ' <a href="https://wa.me/' + window.SITE.wa + '">WhatsApp</a></p>';
+          msg.innerHTML = '<p class="alert">' + esc(f.getAttribute("data-err")) + ' <a href="https://wa.me/' + window.SITE.wa + '?text=' + encodeURIComponent(window.SITE.hi || "") + '">WhatsApp</a></p>';
         });
     });
   });
@@ -212,7 +212,7 @@
     return '<div class="summary"><span><b>' + esc(zoneName(s.from)) + ARROW + esc(zoneName(s.to)) + "</b></span><span>" + esc(day(s.date)) + " " + esc(s.time) +
       "</span><span>👤 " + s.pax + "</span>" + (s.ret ? "<span>↩ " + (s.ret.own ? "<b>" + esc(zoneName(s.ret.from)) + ARROW + esc(zoneName(s.ret.to)) + "</b> " : "") + esc(day(s.ret.date)) + " " + esc(s.ret.time) + "</span>" : "") + "</div>";
   }
-  function wa(text) { return "https://wa.me/" + window.SITE.wa + "?text=" + encodeURIComponent(text); }
+  function wa(text) { return "https://wa.me/" + window.SITE.wa + "?text=" + encodeURIComponent(window.SITE.hi ? window.SITE.hi + "\n" + text : text); }
 
   function stepCar() {
     if (!s.from || !s.to || s.from === s.to || !s.date || !s.time) { view.innerHTML = '<p class="sub">' + esc(T.noRoute) + "</p>"; return; }
