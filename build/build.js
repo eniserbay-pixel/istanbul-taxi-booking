@@ -123,9 +123,10 @@ ${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x)}</script>`
   const p = t.paths;
   const header = `<header class="top"><div class="wrap top-in">
 <a class="logo" href="${p.home}"><img src="/img/logo.webp" alt="${esc(site.brand)} – Istanbul Taxi Booking" width="92" height="52"></a>
-<nav class="nav"><div class="nav-links"><a href="${p.prices}">${t.nav.prices}</a><a href="${FL[o.lang].path}">${t.nav.fleet}</a><a href="${HW[o.lang].path}">${t.nav.how}</a><a href="${FQ[o.lang].path}">${t.nav.faq}</a><a href="${p.blog}">${t.nav.blog}</a>${o.lang === "en" ? `<a href="${MAP.T.path}">${MAP.T.nav}</a>` : ""}</div>
+<nav class="nav"><div class="nav-links" id="nav-links"><button class="menu-x" type="button" aria-label="Close" data-menu-close>×</button><a href="${p.prices}">${t.nav.prices}</a><a href="${FL[o.lang].path}">${t.nav.fleet}</a><a href="${HW[o.lang].path}">${t.nav.how}</a><a href="${FQ[o.lang].path}">${t.nav.faq}</a><a href="${p.blog}">${t.nav.blog}</a>${o.lang === "en" ? `<a href="${MAP.T.path}">${MAP.T.nav}</a>` : ""}</div>
 ${langSwitch(o.lang, alts)}</nav>
-<a class="btn btn-y btn-sm" href="${p.book}">${t.nav.book}</a></div></header>`;
+<a class="btn btn-y btn-sm" href="${p.book}">${t.nav.book}</a>
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links" data-menu><span></span></button><div class="menu-bg" data-menu-close></div></div></header>`;
   const popular = [["IST", "sultanahmet"], ["IST", "taksim"], ["IST", "kadikoy"], ["SAW", "taksim"], ["SAW", "kadikoy"], ["SAW", "sultanahmet"]];
   const footer = `<footer class="foot"><div class="wrap foot-in">
 <div><a class="logo" href="${p.home}"><img src="/img/logo.webp" alt="${esc(site.brand)}" width="141" height="80" loading="lazy"></a>

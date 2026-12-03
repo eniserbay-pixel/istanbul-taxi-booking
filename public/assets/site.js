@@ -7,6 +7,18 @@
   var fill = function (t, v) { return String(t).replace(/\{(\w+)\}/g, function (m, k) { return v[k] != null ? v[k] : m; }); };
   var params = new URLSearchParams(location.search);
 
+  // Phone menu: the button opens the titles in a side panel; the ×, the dark background, Esc or a link closes it
+  var menuBtn = $("[data-menu]");
+  function menu(open) {
+    document.body.classList.toggle("menu-open", open);
+    if (menuBtn) menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  if (menuBtn) {
+    menuBtn.addEventListener("click", function () { menu(!document.body.classList.contains("menu-open")); });
+    $$("[data-menu-close], #nav-links a").forEach(function (el) { el.addEventListener("click", function () { menu(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") menu(false); });
+  }
+
   // Today in Istanbul (UTC+3), as YYYY-MM-DD
   function today(plus) {
     return new Date(Date.now() + 3 * 3600e3 + (plus || 0) * 864e5).toISOString().slice(0, 10);

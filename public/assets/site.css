@@ -69,17 +69,31 @@ p { margin: 0 0 1em; }
 .nav .langs-menu a:hover { background: var(--ice); color: var(--ink); }
 .langs-menu .on { font-weight: 700; background: var(--ice); }
 .langs svg { border-radius: 2px; flex: none; box-shadow: 0 0 0 1px rgba(0, 0, 0, .12); }
+.menu-btn, .menu-x, .menu-bg { display: none; }
 @media (max-width: 860px) {
-  /* phones: logo, language and Book on the first row, the menu titles on a second row that scrolls sideways */
-  .top-in { gap: 10px; flex-wrap: wrap; min-height: 0; padding-top: 6px; }
+  /* phones: logo, language, Book and a menu button; the menu titles open in a panel from the right (from the left in Arabic) */
+  .top-in { gap: 10px; }
   .top .logo img { height: 44px; }
-  .nav { display: contents; }
-  .nav .langs { order: 2; margin-left: auto; }
-  .top-in > .btn { order: 3; }
-  .nav-links { order: 4; flex: 0 0 calc(100% + 32px); gap: 0; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 10px; border-top: 1px solid #2c2f33; }
-  .nav-links::-webkit-scrollbar { display: none; }
-  .nav-links a { flex: none; padding: 10px 7px; font-size: 14px; white-space: nowrap; }
+  .nav { gap: 10px; }
+  .menu-btn { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 42px; height: 42px; border: 1px solid #3a3d41; border-radius: 10px; background: none; cursor: pointer; padding: 0; }
+  .menu-btn span, .menu-btn span::before, .menu-btn span::after { content: ""; display: block; width: 20px; height: 2px; border-radius: 2px; background: var(--white); }
+  .menu-btn span { position: relative; }
+  .menu-btn span::before { position: absolute; top: -6px; }
+  .menu-btn span::after { position: absolute; top: 6px; }
+  .nav-links { position: fixed; top: 0; bottom: 0; inset-inline-end: 0; z-index: 60; width: min(82vw, 320px); flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--black); border-inline-start: 3px solid var(--mustard); padding: 64px 0 24px; overflow-y: auto;
+    transform: translateX(105%); visibility: hidden; transition: transform .25s ease, visibility 0s linear .25s; }
+  [dir="rtl"] .nav-links { transform: translateX(-105%); }
+  .nav-links a { padding: 15px 24px; font-size: 18px; font-weight: 600; color: var(--white); border-bottom: 1px solid #2c2f33; }
+  .nav-links a:hover, .nav-links a:focus { color: var(--mustard); }
+  .menu-x { display: block; position: absolute; top: 12px; inset-inline-end: 14px; width: 40px; height: 40px; border: 0; background: none; color: var(--white); font-size: 32px; line-height: 1; cursor: pointer; }
+  .menu-bg { position: fixed; inset: 0; z-index: 55; background: rgba(0, 0, 0, .55); }
+  .menu-open .nav-links { transform: none; visibility: visible; transition: transform .25s ease; }
+  .menu-open .menu-bg { display: block; }
+  .menu-open { overflow: hidden; }
+  .menu-open .wa-float { display: none; }
 }
+@media (max-width: 400px) { .top-in > .btn-sm { padding-left: 12px; padding-right: 12px; } }
 
 /* Hero: black with a taxi checker band */
 .hero { background: var(--black); color: var(--white); position: relative; padding: 56px 0 64px; overflow: hidden; }
