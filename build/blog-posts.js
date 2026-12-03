@@ -32,8 +32,148 @@ ${ISTZ.slice().sort((a, b) => pr("IST", a) - pr("IST", b) || km("IST", a)[0] - k
 </tbody></table>`;
 const lo = Math.min(...ISTZ.map(z => pr("IST", z))), hi = Math.max(...ISTZ.filter(z => z !== "SAW").map(z => pr("IST", z)));
 const PK = (P.rules.peak && P.rules.peak.IST && P.rules.peak.IST.pct > 0) ? P.rules.peak.IST : null;
+// New Year post: the hourly chauffeur page (no Arabic version) and the Beşiktaş route
+const HR = (() => { const h = (require("./services").S || require("./services")).find(x => x.id === "hourly"); return Object.fromEntries(["en", "de", "ru"].map(l => [l, h[l].path])); })();
+const BES = Object.fromEntries(LANGS.map(l => [l, paths(l).route("IST", slug("besiktas"))]));
+E.besiktas = pr("IST", "besiktas"); E.karakoy = pr("IST", "karakoy");
 
 module.exports = [
+  {
+    id: "new-year-transport",
+    date: "2026-12-08",
+    en: {
+      slug: "new-year-in-istanbul-airport-and-city-transport",
+      title: "New Year in Istanbul: Airport and City Transport Guide",
+      desc: `Spending New Year's Eve in Istanbul? Busy airports, closed roads, crowded metro and few taxis after midnight. How to plan your rides, from €${E.taksim} per car.`,
+      lead: `Istanbul is one of the great places to see in the New Year, from the Bosphorus shore to Taksim and Galata. It is also the one night when getting around is hardest. A little planning for the airport and for the ride back after midnight makes the whole trip easier.`,
+      body: `<h2>The short answer</h2>
+<p>Late December is one of the busiest weeks of the year at both Istanbul airports. On New Year's Eve itself, central squares fill up, some roads are closed for the celebrations, and after midnight thousands of people look for a taxi at the same time. <strong>Book your airport transfer early</strong>, and decide <strong>before</strong> the evening how you will get back to your hotel.</p>
+<h2>Arriving for New Year</h2>
+<ul>
+<li><strong>Allow more time</strong> at passport control and baggage claim between Christmas and New Year.</li>
+<li><strong>Book the transfer before you fly.</strong> Our drivers track your flight, so a delay changes nothing, and the first ${E.wait} minutes of waiting are free.</li>
+<li><strong>Prices do not change for the holidays:</strong> from Istanbul Airport, <a href="${L.en.taksim}">Taksim €${E.taksim}</a>, <a href="${L.en.sult}">Sultanahmet €${E.sult}</a>, <a href="${BES.en}">Beşiktaş €${E.besiktas}</a> in a sedan for up to 3 people, per car.</li>
+</ul>
+{widget}
+<h2>New Year's Eve in the city</h2>
+<p>The biggest crowds gather around Taksim Square and İstiklal Avenue, along the Bosphorus at Ortaköy and Beşiktaş, and around Galata and Karaköy. Expect police controls, closed streets near the squares and very full metro and tram cars in the evening.</p>
+<ul>
+<li><strong>Metro and tram:</strong> the easiest way into the centre in the evening. The city often runs extra or later services on New Year's Eve; check the announcement for this year before you rely on it.</li>
+<li><strong>Taxis:</strong> very hard to find in the hour after midnight, and drivers may refuse short trips or ask for a fixed price.</li>
+<li><strong>Bosphorus restaurants and boat parties:</strong> ask the venue where cars can stop, because the shore roads can be closed.</li>
+</ul>
+<h2>Getting back after midnight</h2>
+<p>This is where most visitors lose time. Three things help:</p>
+<ul>
+<li><strong>Walk away from the crowd first.</strong> A pickup a few streets from the square is much faster than one in the middle of it.</li>
+<li><strong>Agree on a pickup point and time</strong> in advance, not on the phone at 00:15.</li>
+${HR.en ? `<li><strong>Book a car with driver by the hour</strong> for the evening: the <a href="${HR.en}">chauffeur service</a> takes you to dinner, waits, and brings you back, so you never stand in a taxi queue.</li>` : ""}
+</ul>
+<h2>Flying out on 1 January</h2>
+<p>New Year's Day is a public holiday in Türkiye. Roads are quiet in the morning, but many people fly home the same day, so the airports are busy. Leave for Istanbul Airport about three hours before an international flight, and book your ride the day before. A return trip booked together with your arrival is ${P.rules.returnDiscountPct}% cheaper.</p>
+<p>Booking with {brand} takes about a minute: no account and no payment up front. You pay the driver in cash at the end of the ride.</p>
+{widget}`
+    },
+    de: {
+      slug: "silvester-in-istanbul-flughafen-und-stadtverkehr",
+      title: "Silvester in Istanbul: Flughafen und Verkehr in der Stadt",
+      desc: `Silvester in Istanbul? Volle Flughäfen, gesperrte Straßen, überfüllte Metro und kaum Taxis nach Mitternacht. So planen Sie Ihre Fahrten, ab €${E.taksim} pro Fahrzeug.`,
+      lead: `Istanbul ist einer der schönsten Orte für Silvester, vom Bosporus-Ufer bis Taksim und Galata. Es ist aber auch die Nacht, in der man am schwersten vorankommt. Mit etwas Planung für den Flughafen und die Rückfahrt nach Mitternacht wird die Reise viel entspannter.`,
+      body: `<h2>Kurz gesagt</h2>
+<p>Ende Dezember ist eine der verkehrsreichsten Wochen des Jahres an beiden Istanbuler Flughäfen. An Silvester selbst füllen sich die zentralen Plätze, einige Straßen werden für die Feiern gesperrt, und nach Mitternacht suchen Tausende gleichzeitig ein Taxi. <strong>Buchen Sie Ihren Flughafentransfer früh</strong> und überlegen Sie sich <strong>vor</strong> dem Abend, wie Sie zurück ins Hotel kommen.</p>
+<h2>Anreise zu Silvester</h2>
+<ul>
+<li><strong>Planen Sie mehr Zeit ein</strong> für Passkontrolle und Gepäckausgabe zwischen Weihnachten und Neujahr.</li>
+<li><strong>Buchen Sie den Transfer vor dem Abflug.</strong> Unsere Fahrer verfolgen Ihren Flug, eine Verspätung ändert also nichts, und die ersten ${E.wait} Minuten Wartezeit sind kostenlos.</li>
+<li><strong>Keine Feiertagszuschläge:</strong> ab Flughafen Istanbul <a href="${L.de.taksim}">Taksim €${E.taksim}</a>, <a href="${L.de.sult}">Sultanahmet €${E.sult}</a>, <a href="${BES.de}">Beşiktaş €${E.besiktas}</a> in der Limousine für bis zu 3 Personen, pro Fahrzeug.</li>
+</ul>
+{widget}
+<h2>Silvesterabend in der Stadt</h2>
+<p>Die größten Menschenmengen versammeln sich am Taksim-Platz und auf der İstiklal-Straße, am Bosporus in Ortaköy und Beşiktaş sowie rund um Galata und Karaköy. Rechnen Sie mit Polizeikontrollen, gesperrten Straßen in der Nähe der Plätze und sehr vollen Metro- und Straßenbahnwagen am Abend.</p>
+<ul>
+<li><strong>Metro und Straßenbahn:</strong> am Abend der einfachste Weg ins Zentrum. Die Stadt bietet an Silvester oft zusätzliche oder spätere Fahrten an; prüfen Sie die Ankündigung für dieses Jahr.</li>
+<li><strong>Taxis:</strong> in der Stunde nach Mitternacht sehr schwer zu finden, und Fahrer lehnen kurze Fahrten ab oder verlangen einen Pauschalpreis.</li>
+<li><strong>Bosporus-Restaurants und Bootspartys:</strong> fragen Sie, wo Autos halten können, denn die Uferstraßen können gesperrt sein.</li>
+</ul>
+<h2>Zurück nach Mitternacht</h2>
+<p>Hier verlieren die meisten Besucher Zeit. Drei Dinge helfen:</p>
+<ul>
+<li><strong>Gehen Sie erst aus der Menge heraus.</strong> Eine Abholung ein paar Straßen vom Platz entfernt ist viel schneller als mittendrin.</li>
+<li><strong>Vereinbaren Sie Treffpunkt und Uhrzeit</strong> im Voraus, nicht am Telefon um 00:15 Uhr.</li>
+${HR.de ? `<li><strong>Buchen Sie ein Auto mit Fahrer stundenweise</strong> für den Abend: der <a href="${HR.de}">Chauffeurservice</a> bringt Sie zum Essen, wartet und fährt Sie zurück, ganz ohne Taxischlange.</li>` : ""}
+</ul>
+<h2>Abflug am 1. Januar</h2>
+<p>Neujahr ist in der Türkei ein Feiertag. Morgens sind die Straßen ruhig, aber viele fliegen am selben Tag nach Hause, daher sind die Flughäfen voll. Fahren Sie etwa drei Stunden vor einem internationalen Flug zum Flughafen Istanbul und buchen Sie die Fahrt am Vortag. Eine Rückfahrt, die Sie zusammen mit der Ankunft buchen, ist ${P.rules.returnDiscountPct}% günstiger.</p>
+<p>Die Buchung bei {brand} dauert etwa eine Minute: kein Konto, keine Vorauszahlung. Sie zahlen am Ende der Fahrt bar beim Fahrer.</p>
+{widget}`
+    },
+    ru: {
+      slug: "novyy-god-v-stambule-transfer-i-transport",
+      title: "Новый год в Стамбуле: аэропорт и транспорт по городу",
+      desc: `Встречаете Новый год в Стамбуле? Загруженные аэропорты, перекрытые улицы, полное метро и мало такси после полуночи. Как спланировать поездки, от €${E.taksim} за машину.`,
+      lead: `Стамбул — одно из лучших мест для встречи Нового года: от набережной Босфора до Таксима и Галаты. Но это и ночь, когда передвигаться по городу сложнее всего. Немного планирования для аэропорта и для дороги назад после полуночи сделают поездку намного спокойнее.`,
+      body: `<h2>Коротко</h2>
+<p>Конец декабря — одна из самых загруженных недель года в обоих аэропортах Стамбула. В саму новогоднюю ночь центральные площади заполняются людьми, часть улиц перекрывают для праздника, а после полуночи тысячи людей одновременно ищут такси. <strong>Закажите трансфер из аэропорта заранее</strong> и решите <strong>до</strong> вечера, как вернётесь в отель.</p>
+<h2>Прилёт на Новый год</h2>
+<ul>
+<li><strong>Закладывайте больше времени</strong> на паспортный контроль и получение багажа между Рождеством и Новым годом.</li>
+<li><strong>Закажите трансфер до вылета.</strong> Наши водители следят за рейсом, так что задержка ничего не меняет, а первые ${E.wait} минут ожидания бесплатны.</li>
+<li><strong>Цены на праздники не растут:</strong> из аэропорта Стамбула <a href="${L.ru.taksim}">Таксим €${E.taksim}</a>, <a href="${L.ru.sult}">Султанахмет €${E.sult}</a>, <a href="${BES.ru}">Бешикташ €${E.besiktas}</a> на седане до 3 человек, за машину.</li>
+</ul>
+{widget}
+<h2>Новогодняя ночь в городе</h2>
+<p>Больше всего людей собирается на площади Таксим и проспекте Истикляль, на Босфоре в Ортакёе и Бешикташе, а также в районе Галаты и Каракёя. Будьте готовы к полицейским проверкам, перекрытым улицам у площадей и переполненным вагонам метро и трамвая вечером.</p>
+<ul>
+<li><strong>Метро и трамвай:</strong> самый простой способ добраться до центра вечером. В новогоднюю ночь город часто запускает дополнительные или более поздние рейсы; проверьте объявление на этот год.</li>
+<li><strong>Такси:</strong> в первый час после полуночи их очень трудно найти, а водители могут отказываться от коротких поездок или просить фиксированную цену.</li>
+<li><strong>Рестораны на Босфоре и вечеринки на лодках:</strong> уточните, где могут остановиться машины, потому что набережные могут перекрыть.</li>
+</ul>
+<h2>Как вернуться после полуночи</h2>
+<p>Именно здесь большинство туристов теряют время. Помогают три вещи:</p>
+<ul>
+<li><strong>Сначала отойдите от толпы.</strong> Подача в нескольких улицах от площади гораздо быстрее, чем в самом центре.</li>
+<li><strong>Договоритесь о месте и времени встречи</strong> заранее, а не по телефону в 00:15.</li>
+${HR.ru ? `<li><strong>Закажите машину с водителем по часам</strong> на вечер: <a href="${HR.ru}">водитель</a> отвезёт вас на ужин, подождёт и привезёт обратно — без очереди за такси.</li>` : ""}
+</ul>
+<h2>Вылет 1 января</h2>
+<p>1 января в Турции — государственный праздник. Утром дороги свободны, но многие улетают домой в тот же день, поэтому в аэропортах людно. Выезжайте в аэропорт Стамбула примерно за три часа до международного рейса и закажите поездку накануне. Обратный трансфер, заказанный вместе с прилётом, на ${P.rules.returnDiscountPct}% дешевле.</p>
+<p>Заказ в {brand} занимает около минуты: без регистрации и без предоплаты. Вы платите водителю наличными в конце поездки.</p>
+{widget}`
+    },
+    ar: {
+      slug: "ras-alsana-fi-istanbul-almatar-walmuwasalat",
+      title: "رأس السنة في إسطنبول: المطار والتنقل في المدينة",
+      desc: `تقضي ليلة رأس السنة في إسطنبول؟ مطارات مزدحمة وطرق مغلقة ومترو ممتلئ وقلة التاكسي بعد منتصف الليل. خطط لتنقلاتك، من €${E.taksim} للسيارة.`,
+      lead: `إسطنبول من أجمل الأماكن لاستقبال العام الجديد، من ضفاف البوسفور إلى تقسيم وغلطة. لكنها أيضًا الليلة التي يكون فيها التنقل أصعب. قليل من التخطيط للمطار وللعودة بعد منتصف الليل يجعل الرحلة أسهل بكثير.`,
+      body: `<h2>باختصار</h2>
+<p>نهاية ديسمبر من أكثر أسابيع السنة ازدحامًا في مطاري إسطنبول. وفي ليلة رأس السنة نفسها تمتلئ الساحات الرئيسية، وتُغلق بعض الطرق للاحتفالات، وبعد منتصف الليل يبحث الآلاف عن تاكسي في الوقت نفسه. <strong>احجز توصيل المطار مبكرًا</strong>، وقرر <strong>قبل</strong> المساء كيف ستعود إلى فندقك.</p>
+<h2>الوصول في رأس السنة</h2>
+<ul>
+<li><strong>خصص وقتًا أطول</strong> للجوازات واستلام الأمتعة بين عيد الميلاد ورأس السنة.</li>
+<li><strong>احجز التوصيل قبل السفر.</strong> يتابع سائقونا رحلتك، فلا يتغير شيء إذا تأخرت، وأول ${E.wait} دقيقة من الانتظار مجانية.</li>
+<li><strong>الأسعار لا ترتفع في العطلات:</strong> من مطار إسطنبول <a href="${L.ar.taksim}">تقسيم €${E.taksim}</a>، و<a href="${L.ar.sult}">السلطان أحمد €${E.sult}</a>، و<a href="${BES.ar}">بشيكتاش €${E.besiktas}</a> بسيارة سيدان حتى 3 أشخاص، للسيارة.</li>
+</ul>
+{widget}
+<h2>ليلة رأس السنة في المدينة</h2>
+<p>تتجمع أكبر الحشود حول ساحة تقسيم وشارع الاستقلال، وعلى ضفة البوسفور في أورتاكوي وبشيكتاش، وحول غلطة وكاراكوي. توقع نقاط تفتيش للشرطة وشوارع مغلقة قرب الساحات وعربات مترو وترام ممتلئة جدًا في المساء.</p>
+<ul>
+<li><strong>المترو والترام:</strong> أسهل طريقة للوصول إلى المركز في المساء. غالبًا ما تضيف البلدية رحلات إضافية أو متأخرة ليلة رأس السنة؛ تأكد من إعلان هذا العام قبل الاعتماد عليه.</li>
+<li><strong>التاكسي:</strong> صعب جدًا في الساعة الأولى بعد منتصف الليل، وقد يرفض السائقون المشاوير القصيرة أو يطلبون سعرًا ثابتًا.</li>
+<li><strong>مطاعم البوسفور وحفلات القوارب:</strong> اسأل المكان أين يمكن للسيارات التوقف، لأن طرق الساحل قد تُغلق.</li>
+</ul>
+<h2>العودة بعد منتصف الليل</h2>
+<p>هنا يضيع معظم الزوار وقتهم. ثلاثة أشياء تساعد:</p>
+<ul>
+<li><strong>ابتعد عن الزحام أولًا.</strong> الاستقبال على بعد بضعة شوارع من الساحة أسرع بكثير من وسطها.</li>
+<li><strong>اتفق على مكان ووقت اللقاء</strong> مسبقًا، وليس على الهاتف في الساعة 00:15.</li>
+<li><strong>احجز سيارة مع سائق بالساعة</strong> للسهرة: يوصلك السائق إلى العشاء وينتظرك ويعيدك، فلا تقف في طابور التاكسي.</li>
+</ul>
+<h2>السفر في 1 يناير</h2>
+<p>يوم رأس السنة عطلة رسمية في تركيا. تكون الطرق هادئة في الصباح، لكن كثيرين يعودون إلى بلادهم في اليوم نفسه، فتكون المطارات مزدحمة. انطلق إلى مطار إسطنبول قبل حوالي ثلاث ساعات من الرحلة الدولية، واحجز رحلتك في اليوم السابق. رحلة العودة المحجوزة مع رحلة الوصول أرخص بنسبة ${P.rules.returnDiscountPct}%.</p>
+<p>يستغرق الحجز مع {brand} دقيقة تقريبًا: بدون حساب وبدون دفع مسبق. وتدفع للسائق نقدًا في نهاية الرحلة.</p>
+{widget}`
+    }
+  },
   {
     id: "ist-taxi-prices",
     date: "2026-12-01",
