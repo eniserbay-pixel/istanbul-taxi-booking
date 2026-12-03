@@ -63,8 +63,10 @@ const OUT = path.join(__dirname, "..", "public");
 const URL_ = (process.env.SITE_URL || site.url).replace(/\/$/, "");
 const LANGS = ["en", "tr", "ru", "de", "fr", "it", "nl", "ar"];
 // The same page in every language: { en: "/prices", ru: "/ru/ceny", ... }
-// WhatsApp buttons without their own text open the chat with this greeting typed in, so we know the customer came from the site
-const WA = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hello, I got your number from ITB.")}`;
+// Every WhatsApp chat opened from the site starts with this line, so the team knows the customer came from the website (site.js uses SITE.hi).
+const WA_HI = "Hello, I am writing to you from the ITB website.";
+const waLink = text => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text ? WA_HI + "\n" + text : WA_HI)}`;
+const WA = waLink();
 const ALL = fn => Object.fromEntries(LANGS.map(l => [l, fn(l)]));
 const AIRPORTS = P.zones.filter(z => z.type === "airport");
 const PLACES = P.zones.filter(z => z.type !== "airport");
@@ -121,9 +123,10 @@ ${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x)}</script>`
   const p = t.paths;
   const header = `<header class="top"><div class="wrap top-in">
 <a class="logo" href="${p.home}"><img src="/img/logo.webp" alt="${esc(site.brand)} – Istanbul Taxi Booking" width="92" height="52"></a>
-<nav class="nav"><a href="${p.prices}">${t.nav.prices}</a><a href="${FL[o.lang].path}">${t.nav.fleet}</a><a href="${HW[o.lang].path}">${t.nav.how}</a><a href="${FQ[o.lang].path}">${t.nav.faq}</a><a href="${p.blog}">${t.nav.blog}</a>${o.lang === "en" ? `<a href="${MAP.T.path}">${MAP.T.nav}</a>` : ""}
+<nav class="nav"><div class="nav-links" id="nav-links"><button class="menu-x" type="button" aria-label="Close" data-menu-close>×</button><a href="${p.prices}">${t.nav.prices}</a><a href="${FL[o.lang].path}">${t.nav.fleet}</a><a href="${HW[o.lang].path}">${t.nav.how}</a><a href="${FQ[o.lang].path}">${t.nav.faq}</a><a href="${p.blog}">${t.nav.blog}</a>${o.lang === "en" ? `<a href="${MAP.T.path}">${MAP.T.nav}</a>` : ""}</div>
 ${langSwitch(o.lang, alts)}</nav>
-<a class="btn btn-y btn-sm" href="${p.book}">${t.nav.book}</a></div></header>`;
+<a class="btn btn-y btn-sm" href="${p.book}">${t.nav.book}</a>
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links" data-menu><span></span></button><div class="menu-bg" data-menu-close></div></div></header>`;
   const popular = [["IST", "sultanahmet"], ["IST", "taksim"], ["IST", "kadikoy"], ["SAW", "taksim"], ["SAW", "kadikoy"], ["SAW", "sultanahmet"]];
   const footer = `<footer class="foot"><div class="wrap foot-in">
 <div><a class="logo" href="${p.home}"><img src="/img/logo.webp" alt="${esc(site.brand)}" width="141" height="80" loading="lazy"></a>
@@ -135,7 +138,7 @@ ${langSwitch(o.lang, alts)}</nav>
 <div><h3>${t.footer.legal}</h3><a href="${p.terms}">${t.ui.terms}</a><a href="${p.privacy}">${t.ui.privacy}</a><a href="${p.prices}">${t.nav.prices}</a><a href="${p.blog}">${t.nav.blog}</a></div>
 </div><div class="wrap copy">© ${new Date().getFullYear()} ${esc(site.brand)}. ${t.footer.rights}</div></footer>
 <a class="wa-float" href="${WA}" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
-<script>window.SITE=${JSON.stringify({ lang: o.lang, book: p.book, wa: site.whatsapp })};</script>
+<script>window.SITE=${JSON.stringify({ lang: o.lang, book: p.book, wa: site.whatsapp, hi: WA_HI })};</script>
 ${o.scripts || ""}<script src="/assets/timewheel.js?v=${ver}" defer></script><script src="/assets/site.js?v=${ver}" defer></script></body></html>`;
   const html = head + header + "<main>" + o.body + "</main>" + footer;
   // right-to-left pages: arrows point the reading direction
@@ -387,7 +390,7 @@ function vipCars(lang) {
   const T = CC.T[lang];
   const img = (n, alt, i, half) => `<img src="/img/vip/${n}-640.webp" srcset="/img/vip/${n}-640.webp 640w, /img/vip/${n}-1200.webp 1200w" sizes="${half ? "(max-width: 860px) 46vw, 280px" : "(max-width: 860px) 92vw, 560px"}" alt="${esc(alt)}" width="640" height="480" loading="lazy" decoding="async">`;
   return `<section class="sec" id="vip"><div class="wrap"><h2>${esc(T.h)}</h2><p class="sub">${esc(T.lead)}</p><div class="vip-list">${CC.cars.map(c => {
-    const x = T.cars[c.id], wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(fill(T.waText, { car: x.name }))}`;
+    const x = T.cars[c.id], wa = waLink(fill(T.waText, { car: x.name }));
     return `<article class="vip-car" id="vip-${c.id}"><div class="vip-ph" style="--n:${c.photos.length - 1}">${c.photos.map((n, i) => img(n, x.alt[i], i, i && c.photos.length > 2)).join("")}</div>
 <div class="vip-t"><h3>${esc(x.name)}</h3><p class="models">${esc(x.tag)}</p><p class="cap"><span>👤 ${c.seats} ${esc(T.pax)}</span><span>🧳 ${c.bags} ${esc(T.bags)}</span></p>
 <p>${esc(x.desc)}</p><ul class="vip-f">${x.feats.map(f => `<li>${esc(f)}</li>`).join("")}</ul><a class="btn btn-y" href="${wa}" rel="noopener">${esc(T.ask)}</a></div></article>`;
@@ -397,7 +400,7 @@ function vipCars(lang) {
 // Service page (build/services.js): chauffeur by the hour, city tour, wedding and event cars. Priced on request on WhatsApp.
 function service(lang, sv) {
   const t = I[lang], T = SV.T[lang], x = sv[lang];
-  const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(fill(T.waText, { service: x.nav }))}`;
+  const wa = waLink(fill(T.waText, { service: x.nav }));
   const cta = `<p class="cta-row"><a class="btn btn-y" href="${wa}" rel="noopener">${esc(T.ask)}</a> <span class="small">${esc(T.call)} <a href="tel:${site.phone.replace(/\s/g, "")}"><bdi dir="ltr">${esc(site.phone)}</bdi></a></span></p>`;
   const corp = sv.id === "wedding" ? ` <a href="${CO.path(lang, "corporate")}">${esc(CO.T[lang].pages.corporate.nav)}</a>` : "";
   const tour = sv.id === "tour" ? tourParts(lang) : null;
@@ -417,7 +420,7 @@ ${tour ? tour.rest : ""}<section class="sec ice" id="how"><div class="wrap"><h2>
 // The city tour page's extra sections (build/tour.js): the route is the guest's own, sample days, a planner that
 // sends the picked places to WhatsApp (site.js, [data-tour]), what the price covers, and FAQ entries put first.
 function tourParts(lang) {
-  const X = TOUR[lang], wa = text => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+  const X = TOUR[lang], wa = waLink;
   const free = `<section class="sec"><div class="wrap narrow prose"><h2>${esc(X.freeH)}</h2>${X.free.map(p => `<p>${esc(p)}</p>`).join("")}<p><a class="more" href="#plan">${esc(X.planH)} →</a></p></div></section>\n`;
   const plans = `<section class="sec"><div class="wrap"><h2>${esc(X.plansH)}</h2><p class="sub">${esc(X.plansLead)}</p><div class="tp-plans">${X.plans.map(([n, d, p]) => `<article class="tp-plan"><p class="tp-dur">${esc(d)}</p><h3>${esc(n)}</h3><p>${esc(p)}</p><a class="more" href="${wa(`${X.wa.intro}\n${X.wa.stops}: ${n}\n${X.wa.dur}: ${d}`)}" rel="noopener">${esc(SV.T[lang].ask)} →</a></article>`).join("")}</div></div></section>`;
   const opt = v => `<option>${esc(v)}</option>`;
