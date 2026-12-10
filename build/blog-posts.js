@@ -23,21 +23,141 @@ const MEET = site.meet.IST;
 const K = { sult: km("IST", "sultanahmet"), taksim: km("IST", "taksim") };
 
 // Price table from Istanbul Airport to every district: one row per zone, cheapest first, built from the same prices as the site.
-const ZAR = { SAW: "مطار صبيحة كوكجن", taksim: "تقسيم", sultanahmet: "السلطان أحمد", karakoy: "كاراكوي", galataport: "ميناء غلطة بورت", besiktas: "بشيكتاش", sisli: "شيشلي", sariyer: "ساريير", bakirkoy: "باكركوي", beylikduzu: "بيليكدوزو", kadikoy: "قاضي كوي", uskudar: "أسكدار", atasehir: "أتاشهير" };
+const ZAR = { IST: "مطار إسطنبول", SAW: "مطار صبيحة كوكجن", taksim: "تقسيم", sultanahmet: "السلطان أحمد", karakoy: "كاراكوي", galataport: "ميناء غلطة بورت", besiktas: "بشيكتاش", sisli: "شيشلي", sariyer: "ساريير", bakirkoy: "باكركوي", beylikduzu: "بيليكدوزو", kadikoy: "قاضي كوي", uskudar: "أسكدار", atasehir: "أتاشهير" };
 const ISTZ = Object.keys(P.dist.IST || {}).filter(z => pr("IST", z));
 const zName = (l, z) => l === "ar" ? (ZAR[z] || z) : (Q.zone(P, z).short || {})[l] || (Q.zone(P, z).short || {}).en || z;
 const eur = v => v ? "€" + v : "–";
-const istTable = (l, H) => `<table><thead><tr><th>${H[0]}</th><th>km</th><th>${H[1]}</th><th>${H[2]}</th><th>${H[3]}</th><th>${H[4]}</th></tr></thead><tbody>
-${ISTZ.slice().sort((a, b) => pr("IST", a) - pr("IST", b) || km("IST", a)[0] - km("IST", b)[0]).map(z => `<tr><td><a href="${z === "SAW" ? paths(l).airportPair : paths(l).route("IST", slug(z))}">${zName(l, z)}</a></td><td>${km("IST", z)[0]}</td><td>${km("IST", z)[1]}</td><td>${eur(pr("IST", z))}</td><td>${eur(pr("IST", z, "minivan"))}</td><td>${eur(pr("IST", z, "vclass"))}</td></tr>`).join("\n")}
+// airTable: the same table for either airport; the other airport's row links to the airport-to-airport page.
+const AIRZ = a => [...Object.keys(P.dist[a] || {}), ...Object.keys(P.dist).filter(b => b !== a && P.dist[b][a])].filter((z, i, x) => x.indexOf(z) === i && pr(a, z));
+const airTable = (a, l, H) => `<table><thead><tr><th>${H[0]}</th><th>km</th><th>${H[1]}</th><th>${H[2]}</th><th>${H[3]}</th><th>${H[4]}</th></tr></thead><tbody>
+${AIRZ(a).sort((x, y) => pr(a, x) - pr(a, y) || km(a, x)[0] - km(a, y)[0]).map(z => `<tr><td><a href="${z === "SAW" || z === "IST" ? paths(l).airportPair : paths(l).route(a, slug(z))}">${zName(l, z)}</a></td><td>${km(a, z)[0]}</td><td>${km(a, z)[1]}</td><td>${eur(pr(a, z))}</td><td>${eur(pr(a, z, "minivan"))}</td><td>${eur(pr(a, z, "vclass"))}</td></tr>`).join("\n")}
 </tbody></table>`;
+const istTable = (l, H) => airTable("IST", l, H);
 const lo = Math.min(...ISTZ.map(z => pr("IST", z))), hi = Math.max(...ISTZ.filter(z => z !== "SAW").map(z => pr("IST", z)));
 const PK = (P.rules.peak && P.rules.peak.IST && P.rules.peak.IST.pct > 0) ? P.rules.peak.IST : null;
+// Sabiha Gökçen prices post
+const SAWZ = AIRZ("SAW").filter(z => z !== "IST");
+const slo = Math.min(...SAWZ.map(z => pr("SAW", z))), shi = Math.max(...SAWZ.map(z => pr("SAW", z)));
+const SPK = (P.rules.peak && P.rules.peak.SAW && P.rules.peak.SAW.pct > 0) ? P.rules.peak.SAW : null;
+const SMEET = { en: site.meet.SAW.en, de: site.meet.SAW.de, ru: site.meet.SAW.ru, ar: "ينتظرك السائق أمام مخرج صالة الوصول في المبنى الدولي ومعه لوحة باسمك." };
 // New Year post: the hourly chauffeur page (no Arabic version) and the Beşiktaş route
 const HR = (() => { const h = (require("./services").S || require("./services")).find(x => x.id === "hourly"); return Object.fromEntries(["en", "de", "ru"].map(l => [l, h[l].path])); })();
 const BES = Object.fromEntries(LANGS.map(l => [l, paths(l).route("IST", slug("besiktas"))]));
 E.besiktas = pr("IST", "besiktas"); E.karakoy = pr("IST", "karakoy");
 
 module.exports = [
+  {
+    id: "saw-taxi-prices",
+    date: "2026-12-15",
+    en: {
+      slug: "sabiha-gokcen-airport-taxi-prices",
+      title: "Sabiha Gökçen Airport Taxi Prices 2026: Every District",
+      desc: `Fixed transfer prices from Sabiha Gökçen Airport (SAW) to every Istanbul district, from €${slo} per car: sedan, minivan and V-Class, with distance and travel time.`,
+      lead: `Sabiha Gökçen (SAW) is Istanbul's second airport, on the Asian side of the city. How much is a taxi from there? A yellow taxi runs on the meter; a pre-booked transfer has a fixed price per car. Here are our prices to every district, from €${slo} to €${shi} in a sedan.`,
+      body: `<h2>Prices from Sabiha Gökçen Airport</h2>
+<p>All prices are one way, per car (not per person), in euros, and include motorway and bridge tolls, luggage and meet and greet. Times are without heavy traffic.</p>
+${airTable("SAW", "en", ["District", "min", "Sedan (1–3)", "Minivan (1–6)", "V-Class (1–6)"])}
+<p>A minibus for up to 13 people is also available; see the <a href="${L.en.prices}">prices page</a> for every route and vehicle, or the <a href="${L.en.saw}">Sabiha Gökçen transfer page</a>.</p>
+{widget}
+<h2>Asian side or European side?</h2>
+<p>Sabiha Gökçen is on the Asian side, so Ataşehir, Kadıköy and Üsküdar are the shortest rides. Sultanahmet, Taksim, Beşiktaş and the other European districts mean crossing the Bosphorus, which takes longer, especially at rush hour. The bridge or tunnel toll is already in the price.</p>
+<h2>What is included</h2>
+<ul>
+<li><strong>Meet and greet:</strong> ${SMEET.en}</li>
+<li><strong>Flight tracking</strong> and the first ${E.wait} minutes of waiting free.</li>
+<li><strong>Tolls and luggage</strong> in the price; a child seat is €${E.seat}.</li>
+<li><strong>Return trips</strong> are ${P.rules.returnDiscountPct}% cheaper when you book both ways together.</li>
+</ul>
+${SPK ? `<h2>When does it cost more?</h2>
+<p>Pickups at Sabiha Gökçen between ${SPK.from} and ${SPK.to}, the airport's busiest hours, cost ${SPK.pct}% more. The booking form shows the final price before you confirm. At night and in the morning the normal price applies.</p>` : ""}
+<h2>And a yellow taxi?</h2>
+<p>Istanbul taxis run on the meter, so the fare depends on the taxi class, the traffic and the route, and tolls are usually added on top. There is no price before you get in. A long ride across the Bosphorus at rush hour can cost clearly more than on an empty road. With a transfer you know the price when you book.</p>
+<h2>How to book</h2>
+<p>Choose your route in the form, see the price for each vehicle and book in about a minute: no account and no payment up front. You pay the driver in cash at the end of the ride.</p>
+{widget}`
+    },
+    de: {
+      slug: "sabiha-goekcen-flughafen-taxi-preise",
+      title: "Taxipreise vom Flughafen Sabiha Gökçen 2026: alle Stadtteile",
+      desc: `Festpreise vom Flughafen Sabiha Gökçen (SAW) in jeden Stadtteil Istanbuls, ab €${slo} pro Fahrzeug: Limousine, Minivan und V-Klasse, mit Entfernung und Fahrzeit.`,
+      lead: `Sabiha Gökçen (SAW) ist Istanbuls zweiter Flughafen, auf der asiatischen Seite der Stadt. Was kostet von dort ein Taxi? Das gelbe Taxi fährt nach Taxameter, der vorab gebuchte Transfer hat einen Festpreis pro Fahrzeug. Hier sind unsere Preise in jeden Stadtteil, von €${slo} bis €${shi} in der Limousine.`,
+      body: `<h2>Preise ab Flughafen Sabiha Gökçen</h2>
+<p>Alle Preise gelten für eine Fahrt, pro Fahrzeug (nicht pro Person), in Euro, inklusive Autobahn- und Brückenmaut, Gepäck und Abholung mit Namensschild. Fahrzeiten ohne dichten Verkehr.</p>
+${airTable("SAW", "de", ["Stadtteil", "Min.", "Limousine (1–3)", "Minivan (1–6)", "V-Klasse (1–6)"])}
+<p>Ein Kleinbus für bis zu 13 Personen ist ebenfalls verfügbar; alle Strecken und Fahrzeuge finden Sie auf der <a href="${L.de.prices}">Preisseite</a> oder auf der <a href="${L.de.saw}">Seite zum Sabiha-Gökçen-Transfer</a>.</p>
+{widget}
+<h2>Asiatische oder europäische Seite?</h2>
+<p>Sabiha Gökçen liegt auf der asiatischen Seite, deshalb sind Ataşehir, Kadıköy und Üsküdar die kürzesten Fahrten. Nach Sultanahmet, Taksim, Beşiktaş und in die anderen europäischen Stadtteile geht es über den Bosporus, was länger dauert, vor allem im Berufsverkehr. Die Brücken- oder Tunnelmaut ist im Preis enthalten.</p>
+<h2>Was inklusive ist</h2>
+<ul>
+<li><strong>Abholung mit Namensschild:</strong> ${SMEET.de}</li>
+<li><strong>Flugverfolgung</strong> und die ersten ${E.wait} Minuten Wartezeit kostenlos.</li>
+<li><strong>Maut und Gepäck</strong> im Preis; ein Kindersitz kostet €${E.seat}.</li>
+<li><strong>Rückfahrten</strong> sind ${P.rules.returnDiscountPct}% günstiger, wenn Sie Hin- und Rückfahrt zusammen buchen.</li>
+</ul>
+${SPK ? `<h2>Wann kostet es mehr?</h2>
+<p>Abholungen in Sabiha Gökçen zwischen ${SPK.from} und ${SPK.to} Uhr, den verkehrsreichsten Stunden des Flughafens, kosten ${SPK.pct}% mehr. Das Buchungsformular zeigt den Endpreis, bevor Sie bestätigen. Nachts und morgens gilt der normale Preis.</p>` : ""}
+<h2>Und das gelbe Taxi?</h2>
+<p>Istanbuler Taxis fahren nach Taxameter, der Preis hängt also von der Taxiklasse, dem Verkehr und der Route ab, und Maut kommt meist hinzu. Einen Preis vor der Fahrt gibt es nicht. Eine lange Fahrt über den Bosporus im Berufsverkehr kann deutlich mehr kosten als auf leerer Straße. Beim Transfer kennen Sie den Preis schon bei der Buchung.</p>
+<h2>So buchen Sie</h2>
+<p>Wählen Sie Ihre Strecke im Formular, sehen Sie den Preis für jedes Fahrzeug und buchen Sie in etwa einer Minute: kein Konto, keine Vorauszahlung. Sie zahlen am Ende der Fahrt bar beim Fahrer.</p>
+{widget}`
+    },
+    ru: {
+      slug: "ceny-na-taksi-iz-aeroporta-sabiha-gyokchen",
+      title: "Цены на такси из аэропорта Сабиха Гёкчен 2026: все районы",
+      desc: `Фиксированные цены на трансфер из аэропорта Сабиха Гёкчен (SAW) во все районы Стамбула, от €${slo} за машину: седан, минивэн и V-Class, расстояние и время в пути.`,
+      lead: `Сабиха Гёкчен (SAW) — второй аэропорт Стамбула, на азиатской стороне города. Сколько стоит такси оттуда? Жёлтое такси работает по счётчику, а у заранее заказанного трансфера фиксированная цена за машину. Вот наши цены во все районы: от €${slo} до €${shi} на седане.`,
+      body: `<h2>Цены из аэропорта Сабиха Гёкчен</h2>
+<p>Все цены указаны в одну сторону, за машину (а не за человека), в евро, и включают платные дороги и мосты, багаж и встречу с табличкой. Время в пути — без сильных пробок.</p>
+${airTable("SAW", "ru", ["Район", "мин", "Седан (1–3)", "Минивэн (1–6)", "V-Class (1–6)"])}
+<p>Есть и микроавтобус до 13 человек; все маршруты и автомобили — на <a href="${L.ru.prices}">странице цен</a> или на <a href="${L.ru.saw}">странице трансфера из Сабиха Гёкчен</a>.</p>
+{widget}
+<h2>Азиатская или европейская сторона?</h2>
+<p>Сабиха Гёкчен находится на азиатской стороне, поэтому Аташехир, Кадыкёй и Ускюдар — самые короткие поездки. В Султанахмет, Таксим, Бешикташ и другие европейские районы нужно переезжать Босфор, а это дольше, особенно в час пик. Плата за мост или тоннель уже включена в цену.</p>
+<h2>Что входит в цену</h2>
+<ul>
+<li><strong>Встреча с табличкой:</strong> ${SMEET.ru}</li>
+<li><strong>Отслеживание рейса</strong> и первые ${E.wait} минут ожидания бесплатно.</li>
+<li><strong>Платные дороги и багаж</strong> включены; детское кресло — €${E.seat}.</li>
+<li><strong>Обратная поездка</strong> на ${P.rules.returnDiscountPct}% дешевле, если заказать обе поездки вместе.</li>
+</ul>
+${SPK ? `<h2>Когда дороже?</h2>
+<p>Подача в Сабиха Гёкчен с ${SPK.from} до ${SPK.to}, в самые загруженные часы аэропорта, стоит на ${SPK.pct}% дороже. Форма заказа показывает итоговую цену до подтверждения. Ночью и утром действует обычная цена.</p>` : ""}
+<h2>А жёлтое такси?</h2>
+<p>Такси в Стамбуле работают по счётчику, поэтому цена зависит от класса такси, пробок и маршрута, а платные дороги обычно оплачиваются сверху. Цены до посадки нет. Долгая поездка через Босфор в час пик может стоить заметно дороже, чем по пустой дороге. С трансфером вы знаете цену уже при заказе.</p>
+<h2>Как заказать</h2>
+<p>Выберите маршрут в форме, посмотрите цену для каждого автомобиля и закажите примерно за минуту: без регистрации и без предоплаты. Вы платите водителю наличными в конце поездки.</p>
+{widget}`
+    },
+    ar: {
+      slug: "asaar-taksi-matar-sabiha-gokcen",
+      title: "أسعار التاكسي من مطار صبيحة كوكجن 2026: كل المناطق",
+      desc: `أسعار ثابتة للتوصيل من مطار صبيحة كوكجن (SAW) إلى كل مناطق إسطنبول، من €${slo} للسيارة: سيدان وميني فان وV-Class، مع المسافة ومدة الرحلة.`,
+      lead: `صبيحة كوكجن (SAW) هو المطار الثاني في إسطنبول، ويقع على الجانب الآسيوي من المدينة. كم يكلف التاكسي من هناك؟ التاكسي الأصفر يعمل بالعدّاد، أما التوصيل المحجوز مسبقًا فسعره ثابت للسيارة. هذه أسعارنا إلى كل المناطق، من €${slo} إلى €${shi} بسيارة سيدان.`,
+      body: `<h2>الأسعار من مطار صبيحة كوكجن</h2>
+<p>كل الأسعار لاتجاه واحد، للسيارة وليس للشخص، باليورو، وتشمل رسوم الطرق والجسور والأمتعة والاستقبال باللوحة. مدة الرحلة بدون زحام شديد.</p>
+${airTable("SAW", "ar", ["المنطقة", "دقيقة", "سيدان (1–3)", "ميني فان (1–6)", "V-Class (1–6)"])}
+<p>تتوفر أيضًا حافلة صغيرة حتى 13 شخصًا؛ جميع المسارات والسيارات في <a href="${L.ar.prices}">صفحة الأسعار</a> أو في <a href="${L.ar.saw}">صفحة التوصيل من صبيحة كوكجن</a>.</p>
+{widget}
+<h2>الجانب الآسيوي أم الأوروبي؟</h2>
+<p>يقع مطار صبيحة كوكجن على الجانب الآسيوي، لذلك تكون أتاشهير وقاضي كوي وأسكدار أقصر الرحلات. أما السلطان أحمد وتقسيم وبشيكتاش وباقي المناطق الأوروبية فتتطلب عبور البوسفور، وهذا يستغرق وقتًا أطول خاصة في ساعة الذروة. رسوم الجسر أو النفق مشمولة في السعر.</p>
+<h2>ماذا يشمل السعر</h2>
+<ul>
+<li><strong>الاستقبال باللوحة:</strong> ${SMEET.ar}</li>
+<li><strong>متابعة الرحلة الجوية</strong> وأول ${E.wait} دقيقة من الانتظار مجانًا.</li>
+<li><strong>رسوم الطرق والأمتعة</strong> مشمولة؛ مقعد الأطفال €${E.seat}.</li>
+<li><strong>رحلة العودة</strong> أرخص بنسبة ${P.rules.returnDiscountPct}% عند حجز الذهاب والعودة معًا.</li>
+</ul>
+${SPK ? `<h2>متى يكون السعر أعلى؟</h2>
+<p>الاستقبال في مطار صبيحة كوكجن بين ${SPK.from} و${SPK.to}، وهي ساعات الذروة في المطار، أغلى بنسبة ${SPK.pct}%. يعرض نموذج الحجز السعر النهائي قبل التأكيد. في الليل والصباح يُطبق السعر العادي.</p>` : ""}
+<h2>وماذا عن التاكسي الأصفر؟</h2>
+<p>تعمل سيارات التاكسي في إسطنبول بالعدّاد، فالأجرة تعتمد على فئة التاكسي والزحام والطريق، وغالبًا تُضاف رسوم الطرق فوقها. لا يوجد سعر قبل الركوب. وقد تكلف رحلة طويلة عبر البوسفور في ساعة الذروة أكثر بوضوح من الطريق الفارغ. مع التوصيل تعرف السعر عند الحجز.</p>
+<h2>طريقة الحجز</h2>
+<p>اختر مسارك في النموذج، وشاهد السعر لكل سيارة، واحجز في دقيقة تقريبًا: بدون حساب وبدون دفع مسبق. وتدفع للسائق نقدًا في نهاية الرحلة.</p>
+{widget}`
+    }
+  },
   {
     id: "new-year-transport",
     date: "2026-12-08",
