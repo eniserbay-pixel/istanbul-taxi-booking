@@ -1,5 +1,4 @@
 [
-  { "date": "2026-12-15", "kind": "new", "title": "Sabiha Gökçen taksi ücretleri 2026", "en": "Sabiha Gökçen Airport taxi prices 2026", "langs": ["en", "de", "ru", "ar"] },
   { "date": "2026-12-22", "kind": "edit", "title": "Galataport kruvaziyer rehberini genişletme", "en": "Galataport cruise port guide (update)", "langs": ["en", "de", "ru", "ar"] },
   { "date": "2026-12-29", "kind": "new", "title": "Kışın İstanbul: kar, trafik ve uçuş gecikmeleri", "en": "Istanbul in winter: snow, traffic and flight delays", "langs": ["en", "de", "ru", "ar"] },
   { "date": "2027-01-05", "kind": "new", "title": "En iyi İstanbul havalimanı transfer firmaları karşılaştırması", "en": "Best Istanbul airport transfer companies compared", "langs": ["en", "de", "ru", "ar"], "note": "Ocak teması: karşılaştırma; ChatGPT için önemli" },
