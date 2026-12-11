@@ -646,6 +646,12 @@ p { margin: 0 0 1em; }
 .pi-pr .ok b { color: var(--ok); }
 .pi-pr .ok::after { content: " \2713"; color: var(--ok); font-weight: 800; }
 .pi-ask { color: var(--muted); font-style: italic; }
+.pi h3 a { color: inherit; text-decoration: none; }
+.pi h3 a:hover, .pi h3 a:focus-visible { color: var(--pin-ink); text-decoration: underline; }
+.pi-pr a { color: inherit; text-decoration: none; }
+.pi-pr a:hover b, .pi-pr a:focus-visible b { text-decoration: underline; }
+.pi-jump b { font-size: 14px; color: var(--muted); margin-right: 2px; }
+.pi-d { margin: -6px 0 12px; max-width: 760px; font-size: 15px; }
 .pi-other { margin-top: 22px; padding: 14px 16px; background: var(--ice); border-radius: var(--r); }
 .tm-a-in { font-size: 14px; }
 @media (max-width: 1000px) { .tc-grid, .pi-list { grid-template-columns: 1fr 1fr; } .tc-sm { grid-template-columns: repeat(3, 1fr); } }
