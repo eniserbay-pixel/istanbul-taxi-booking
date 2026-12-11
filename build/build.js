@@ -794,7 +794,7 @@ function mapPage() {
 
   // the six categories: what each page holds, with a few of its places
   const cats = `<section class="sec" id="categories"><div class="wrap"><h2>${M.IT.catH}</h2><p class="sub">${M.IT.catLead}</p><div class="tc-grid">${POI.CATS.map(c => {
-    const list = c.id === "sights" ? M.SIGHTS : POI.ITEMS[c.id], zs = new Set(list.filter(x => x.zone).map(x => x.zone));
+    const list = c.id === "sights" ? M.SIGHTS : POI.ITEMS[c.id], zs = new Set(list.map(x => x.d || x.zone).filter(Boolean));
     const low = Math.min(...list.filter(x => x.zone).map(x => sedan(closer(x.zone) || "IST", x.zone)));
     return `<a class="tc tc-${c.pin}" href="${POI.path(c.slug)}"><i aria-hidden="true"></i><h3>${esc(c.nav)}</h3><p>${esc(fill(M.IT.catCount, { n: list.length, a: zs.size, one: c.one }))}</p><p class="tc-eg">${list.slice(0, 4).map(x => esc(x.n)).join(" · ")}</p><span class="more">${esc(fill(M.IT.catFrom, { p: low }))} →</span></a>`;
   }).join("")}</div></div></section>`;
@@ -807,7 +807,7 @@ ${places.map(z => { const c = closer(z.id); return `<tr><td><a href="${routePath
   const cross = `<section class="sec ice"><div class="wrap"><h2>${X.crossH}</h2><p class="sub">${X.crossLead}</p><div class="tm-x">${X.cross.map(([h, p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("")}</div></div></section>`;
   const pricePair = (a, z) => { const d = dist(a, z); return `<a href="${routeUrl(a, z) || bookUrl(a, z)}">${a === "galataport" ? X.fromPort : a === "IST" ? X.fromIst : X.fromSaw}${d ? ` ${d[0]} km` : ""} · €${sedan(a, z)}</a>`; };
   // what each category has in each area, linked to the category page's area heading
-  const inArea = zid => POI.CATS.map(c => { const n = (c.id === "sights" ? M.SIGHTS : POI.ITEMS[c.id]).filter(x => x.zone === zid).length; return n ? `<a href="${POI.path(c.slug)}#in-${Z(zid).slug}">${n} ${esc(c.nav.toLowerCase())}</a>` : ""; }).filter(Boolean);
+  const inArea = zid => POI.CATS.map(c => { const n = (c.id === "sights" ? M.SIGHTS : POI.ITEMS[c.id]).filter(x => x.zone === zid).length; return n ? `<a href="${POI.path(c.slug)}#in-${c.id === "hotels" ? POI.ITEMS.hotels.find(x => x.zone === zid).d : Z(zid).slug}">${n} ${esc(c.nav.toLowerCase())}</a>` : ""; }).filter(Boolean);
   const areas = `<section class="sec"><div class="wrap"><h2>${X.areaH}</h2><p class="sub">${X.areaLead}</p><div class="tm-areas">${PLACES.filter(z => M.AREA[z.id]).map(z => {
     const d1 = dist("IST", z.id), d2 = dist("SAW", z.id), sub = PL.L.filter(x => x.zone === z.id), ia = inArea(z.id);
     return `<article class="tm-a" id="area-${z.slug}"><h3>${esc(z.name.en)} <small>${X.card.side[M.POS[z.id].side]}</small></h3><p>${esc(fill(M.AREA[z.id], { gT: v.gT, gS: v.gS, istKm: d1 && d1[0], sawKm: d2 && d2[0] }))}</p>
@@ -854,18 +854,40 @@ function mapCategory(c) {
   const acts = x => { const a = closer(x.zone) || "IST"; return x.zone
     ? `<p class="sg-act"><a class="more" href="#map" data-route-item="${x.id}">${IT.show}</a><a class="sg-go" href="${esc(B.itemBook(a, x))}">${fill(IT.bookFrom, { a })}</a></p>`
     : `<p class="sg-act"><a class="more" href="#map" data-route-item="${x.id}">${IT.where}</a><a class="sg-go" href="${WA}" rel="nofollow">${IT.askWa}</a></p>`; };
-  const item = x => sights
+  // Hotels: listed by district (POI.HOTEL_DISTRICTS), each hotel with the lowest price from both airports linked to the
+  // booking form, and its name opening the map's transfer widget with the hotel picked
+  const hotels = c.id === "hotels";
+  const low = (a, z) => Math.min(...P.cars.map(k => Q.base(P, a, z, k.id)).filter(Boolean));
+  const HD = hotels ? POI.HOTEL_DISTRICTS.filter(d => list.some(x => x.d === d.id)) : [];
+  const dName = id => (POI.HOTEL_DISTRICTS.find(d => d.id === id) || {}).n || "";
+  const dLow = (d, a) => { const z = [...new Set(list.filter(x => x.d === d.id && x.zone).map(x => x.zone))]; return z.length ? Math.min(...z.map(id => low(a, id))) : 0; };
+  const hotelPrices = x => x.zone ? `<p class="pi-pr">${["IST", "SAW"].map(a => { const d = dist(a, x.zone); return `<span${closer(x.zone) === a ? ' class="ok"' : ""}><a href="${esc(B.itemBook(a, x))}">${a}${d ? ` · ${d[0]} km · ${d[1]} min` : ""} · <b>${fill(IT.fromP, { p: low(a, x.zone) })}</b></a></span>`; }).join("")}</p>` : `<p class="pi-pr pi-ask">${IT.ask}</p>`;
+  const hotelActs = x => x.zone
+    ? `<p class="sg-act"><a class="more" href="#map" data-route-item="${x.id}">${IT.widget}</a><a class="sg-go" href="${esc(B.itemBook(closer(x.zone) || "IST", x))}">${fill(IT.bookFrom, { a: closer(x.zone) || "IST" })}</a></p>`
+    : `<p class="sg-act"><a class="more" href="#map" data-route-item="${x.id}">${IT.where}</a><a class="sg-go" href="${esc(waLink(fill(IT.waHotel, { h: x.n, d: dName(x.d) })))}" rel="nofollow">${IT.askWa}</a></p>`;
+  const hotelItem = x => `<article class="pi pi-${c.pin}" id="${anchor(x)}"><h3><a href="#map" data-route-item="${x.id}">${esc(x.n)}</a></h3><p class="pi-ar">${esc(x.area)}</p><p class="pi-n"><strong>${esc(c.tipL)}:</strong> ${esc(x.note)}</p>${hotelPrices(x)}${hotelActs(x)}</article>`;
+  const dHead = d => { const p = ["IST", "SAW"].map(a => [a, dLow(d, a)]); return `<h3 class="sg-h" id="in-${d.id}">${esc(d.n)} <small>${X.card.side[d.side]} · ${p[0][1] ? p.map(([a, v]) => `${a} ${fill(IT.fromP, { p: v })}`).join(" · ") : IT.onReq}</small></h3><p class="sub pi-d">${esc(d.about)}</p>`; };
+  const item = x => hotels ? hotelItem(x) : sights
     ? `<article class="sg" id="${anchor(x)}">${img(x)}<div class="sg-t"><h3>${esc(x.n)}</h3><p>${esc(x.about)}</p><p class="sg-tip"><strong>${M.ST.tip}:</strong> ${esc(x.tip)}</p>${prices(x)}${acts(x)}${x.px ? `<p class="sg-cr"><a href="https://www.pexels.com/photo/${x.px}/" rel="noopener nofollow">${M.ST.credit}</a></p>` : ""}</div></article>`
     : `<article class="pi pi-${c.pin}" id="${anchor(x)}"><h3>${esc(x.n)}</h3><p class="pi-ar">${esc(x.area)}</p><p class="pi-n"><strong>${esc(c.tipL)}:</strong> ${esc(x.note)}</p>${prices(x)}${acts(x)}</article>`;
   const groupH = zid => zid ? `<h3 class="sg-h" id="in-${Z(zid).slug}">${esc(Z(zid).name.en)} <small>${X.card.side[M.POS[zid].side]} · ${fill(IT.fromP, { p: sedan(closer(zid) || "IST", zid) })}</small></h3>` : `<h3 class="sg-h" id="in-outside">${IT.outside}</h3><p class="sub small">${IT.outsideP}</p>`;
-  const listSec = `<section class="sec" id="list"><div class="wrap"><h2>${esc(c.listH)}</h2><p class="sub">${esc(fill(IT.listLead, { n: list.length, c: c.nav.toLowerCase(), one: c.one }))}</p>
-<nav class="chips pi-jump" aria-label="${IT.jump}">${order.map(zid => `<a href="#in-${zid ? Z(zid).slug : "outside"}">${esc(zid ? Z(zid).short.en : IT.outsideS)} <small>${list.filter(x => x.zone === zid).length}</small></a>`).join("")}</nav>
-${order.map(zid => `${groupH(zid)}<div class="${sights ? "sg-list" : "pi-list"}">${list.filter(x => x.zone === zid).map(item).join("")}</div>`).join("\n")}
+  const chips = hotels
+    ? ["e", "a"].map(sd => `<nav class="chips pi-jump" aria-label="${IT.jump} · ${X.card.side[sd]}"><b>${X.card.side[sd]}:</b> ${HD.filter(d => d.side === sd).map(d => `<a href="#in-${d.id}">${esc(d.n)} <small>${list.filter(x => x.d === d.id).length}</small></a>`).join("")}</nav>`).join("\n")
+    : `<nav class="chips pi-jump" aria-label="${IT.jump}">${order.map(zid => `<a href="#in-${zid ? Z(zid).slug : "outside"}">${esc(zid ? Z(zid).short.en : IT.outsideS)} <small>${list.filter(x => x.zone === zid).length}</small></a>`).join("")}</nav>`;
+  const groups = hotels
+    ? HD.map(d => `${dHead(d)}<div class="pi-list">${list.filter(x => x.d === d.id).map(item).join("")}</div>`).join("\n")
+    : order.map(zid => `${groupH(zid)}<div class="${sights ? "sg-list" : "pi-list"}">${list.filter(x => x.zone === zid).map(item).join("")}</div>`).join("\n");
+  const listSec = `<section class="sec" id="list"><div class="wrap"><h2>${esc(c.listH)}</h2><p class="sub">${esc(fill(hotels ? IT.listLeadD : IT.listLead, { n: list.length, d: HD.length, c: c.nav.toLowerCase(), one: c.one }))}</p>
+${chips}
+${groups}
 ${c.other ? `<p class="pi-other">${esc(c.other)} <a href="${t.paths.book}">${IT.bookAny} →</a></p>` : ""}</div></section>`;
   const intro = `<section class="sec ice"><div class="wrap narrow prose"><h2>${esc(fill(IT.introH, { c: c.nav.toLowerCase() }))}</h2>${c.intro.map(p => `<p>${esc(p)}</p>`).join("")}</div></section>`;
   // the price of each area that has places of this category, from both airports
   const zs = order.filter(Boolean);
-  const table = `<section class="sec ice"><div class="wrap"><h2>${esc(fill(IT.tableH, { c: c.nav.toLowerCase() }))}</h2><p class="sub">${IT.tableLead}</p><div class="tbl-wrap"><table class="tbl tm-tbl"><thead><tr><th>${IT.colArea}</th><th>${esc(c.nav)}</th>${["IST", "SAW"].map(a => `<th>${esc(Z(a).name.en)}</th>`).join("")}</tr></thead><tbody>
+  const tableD = `<section class="sec ice"><div class="wrap"><h2>${esc(IT.tableHD)}</h2><p class="sub">${IT.tableLeadD}</p><div class="tbl-wrap"><table class="tbl tm-tbl"><thead><tr><th>${IT.colDistrict}</th><th>${esc(c.nav)}</th>${["IST", "SAW"].map(a => `<th>${esc(Z(a).name.en)}</th>`).join("")}</tr></thead><tbody>
+${HD.map(d => { const v = ["IST", "SAW"].map(a => dLow(d, a)), best = v[0] && v[1] ? (v[0] <= v[1] ? 0 : 1) : -1; return `<tr><td><a href="#in-${d.id}">${esc(d.n)}</a> <small>${X.card.side[d.side]}</small></td><td>${list.filter(x => x.d === d.id).length}</td>${v.map((p, i) => `<td${i === best ? ' class="ok"' : ""}>${p ? fill(IT.fromP, { p }) : IT.onReqS}</td>`).join("")}</tr>`; }).join("\n")}
+</tbody></table></div></div></section>`;
+  const table = hotels ? tableD : `<section class="sec ice"><div class="wrap"><h2>${esc(fill(IT.tableH, { c: c.nav.toLowerCase() }))}</h2><p class="sub">${IT.tableLead}</p><div class="tbl-wrap"><table class="tbl tm-tbl"><thead><tr><th>${IT.colArea}</th><th>${esc(c.nav)}</th>${["IST", "SAW"].map(a => `<th>${esc(Z(a).name.en)}</th>`).join("")}</tr></thead><tbody>
 ${zs.map(zid => `<tr><td><a href="#in-${Z(zid).slug}">${esc(Z(zid).short.en)}</a></td><td>${list.filter(x => x.zone === zid).length}</td>${["IST", "SAW"].map(a => { const d = dist(a, zid); return `<td${closer(zid) === a ? ' class="ok"' : ""}><a href="${B.routeUrl(a, zid) || B.bookUrl(a, zid)}">€${sedan(a, zid)}</a>${d ? ` <small>${d[0]} km · ${d[1]} min</small>` : ""}</td>`; }).join("")}</tr>`).join("\n")}
 </tbody></table></div></div></section>`;
   const faq = c.faq.map(([q, a]) => [q, esc(a)]);
@@ -882,7 +904,7 @@ ${others}
   const ld = [
     { "@context": "https://schema.org", "@type": "ItemList", name: c.h1, url: URL_ + path, numberOfItems: list.length, itemListElement: list.map((x, i) => ({ "@type": "ListItem", position: i + 1, item: {
       "@type": c.kind, name: x.n, description: x.about || x.note, url: URL_ + path + "#" + anchor(x), ...(x.px ? { image: URL_ + `/img/sights/${x.id}.webp` } : {}),
-      ...(x.area ? { address: { "@type": "PostalAddress", addressLocality: x.area, addressRegion: "Istanbul", addressCountry: "TR" } } : {}),
+      ...(x.area ? { address: { "@type": "PostalAddress", addressLocality: x.d ? dName(x.d) : x.area, addressRegion: "Istanbul", addressCountry: "TR" } } : {}),
       geo: { "@type": "GeoCoordinates", latitude: x.at[0], longitude: x.at[1] }, containedInPlace: { "@type": "City", name: "Istanbul" } } })) },
     faqLd(faq), crumbs([[site.brand, t.paths.home], [X.nav, X.path], [c.nav, path]])
   ];
