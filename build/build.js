@@ -16,6 +16,7 @@ const legal = require("./legal");
 // Blog posts dated after today (Istanbul time) are scheduled: left out of the site until their day, when the
 // morning cron in api/admin.js starts a new build. The panel's Blog page lists them (admin/blog.json, see blogFeed).
 const ALL_POSTS = require("./blog");
+const BLOG_PHOTOS = require("./blog-photos");
 const TODAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(new Date());
 const POSTS = ALL_POSTS.filter(p => p.date <= TODAY);
 const PORT = require("./port");
@@ -114,7 +115,7 @@ function layout(o) {
 <title>${esc(o.title)}</title><meta name="description" content="${esc(o.desc)}">${site.googleVerification && o.path === I.en.paths.home ? `<meta name="google-site-verification" content="${esc(site.googleVerification)}">` : ""}${site.yandexVerification && o.path === I.en.paths.home ? `<meta name="yandex-verification" content="${esc(site.yandexVerification)}">` : ""}
 <link rel="canonical" href="${URL_}${o.path === "/" ? "/" : o.path}">
 ${o.alts ? (o.hl || LANGS).map(l => `<link rel="alternate" hreflang="${l}" href="${URL_}${o.alts[l]}">`).join("") + `<link rel="alternate" hreflang="x-default" href="${URL_}${o.alts.en}">` : ""}
-<meta property="og:type" content="website"><meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.desc)}"><meta property="og:url" content="${URL_}${o.path}"><meta property="og:image" content="${URL_}/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.desc)}"><meta property="og:url" content="${URL_}${o.path}"><meta property="og:image" content="${URL_}${o.og || "/img/og.png"}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000"><link rel="icon" href="/img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/img/icon-192.png">
 ${o.noindex ? '<meta name="robots" content="noindex">' : ""}
 <link rel="stylesheet" href="/assets/site.css?v=${ver}">
@@ -246,12 +247,16 @@ function blogPost(lang, post) {
   const p = postPath(lang, post);
   // a widget at the very end leaves an empty text column behind
   const article = `<article class="sec"><div class="wrap narrow prose">${fill(x.body, v).replace(/\{widget\}/g, blogWidget(lang))}</div></article>`.replace(/<div class="wrap narrow prose"><\/div>/g, "");
-  const body = `<section class="hero hero-s"><div class="wrap"><div class="hero-t"><nav class="crumbs"><a href="${t.paths.home}">${esc(site.brand)}</a> › <a href="${t.paths.blog}">${t.nav.blog}</a></nav>
-<h1>${esc(x.title)}</h1><p class="lead">${esc(fill(x.lead, v))}</p><p class="small" style="color:var(--ice-ink)">${t.blog.updated}: ${post.date}</p></div></div></section>
+  // the header photo (build/blog-photos.js): beside the title on desktop, under it on mobile. It is near the top of
+  // the page, so it loads right away (no lazy loading) at the size the screen needs.
+  const ph = BLOG_PHOTOS[post.id], img = ph && `/img/blog/${post.id}-960.webp`;
+  const fig = ph ? `<figure class="post-ph"><img src="${img}" srcset="/img/blog/${post.id}-480.webp 480w, ${img} 960w" sizes="(max-width: 900px) min(calc(100vw - 40px), 640px), (max-width: 1100px) 380px, 460px" width="960" height="640" alt="${esc(ph.alt[lang] || ph.alt.en)}" fetchpriority="high" decoding="async"><figcaption><a href="https://www.pexels.com/photo/${ph.px}/" rel="noopener nofollow" target="_blank">Pexels</a></figcaption></figure>` : "";
+  const body = `<section class="hero hero-s"><div class="wrap${ph ? " post-hd" : ""}"><div class="hero-t"><nav class="crumbs"><a href="${t.paths.home}">${esc(site.brand)}</a> › <a href="${t.paths.blog}">${t.nav.blog}</a></nav>
+<h1>${esc(x.title)}</h1><p class="lead">${esc(fill(x.lead, v))}</p><p class="small" style="color:var(--ice-ink)">${t.blog.updated}: ${post.date}</p></div>${fig}</div></section>
 ${article}
 <section class="sec ice"><div class="wrap"><h2>${t.blog.more}</h2>${blogCards(lang, post.id, 4)}</div></section>`;
-  const ld = { "@context": "https://schema.org", "@type": "BlogPosting", headline: x.title, description: x.desc, datePublished: post.date, dateModified: post.date, inLanguage: lang, mainEntityOfPage: URL_ + p, author: { "@type": "Organization", name: site.brand }, publisher: { "@id": URL_ + "/#service" }, image: URL_ + "/img/og.png" };
-  page({ lang, path: p, alts: ALL(l => post[l] ? postPath(l, post) : I[l].paths.blog), hl: LANGS.filter(l => post[l]), title: x.title, desc: x.desc, body, ld: [ld, crumbs([[site.brand, t.paths.home], [t.nav.blog, t.paths.blog], [x.title, p]])] });
+  const ld = { "@context": "https://schema.org", "@type": "BlogPosting", headline: x.title, description: x.desc, datePublished: post.date, dateModified: post.date, inLanguage: lang, mainEntityOfPage: URL_ + p, author: { "@type": "Organization", name: site.brand }, publisher: { "@id": URL_ + "/#service" }, image: URL_ + (img || "/img/og.png") };
+  page({ lang, path: p, alts: ALL(l => post[l] ? postPath(l, post) : I[l].paths.blog), hl: LANGS.filter(l => post[l]), title: x.title, desc: x.desc, og: img, body, ld: [ld, crumbs([[site.brand, t.paths.home], [t.nav.blog, t.paths.blog], [x.title, p]])] });
 }
 
 const faqLd = items => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/<[^>]+>/g, "") } })) });
