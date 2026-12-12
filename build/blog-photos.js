@@ -3,6 +3,55 @@
 // its page is https://www.pexels.com/photo/<px>/ and the credit under the photo links there.
 // alt: what the photo shows, per language (English is used where a language is missing).
 // A post without an entry here gets no photo, so a new post shows as before until it gets one.
+// body: more photos inside the text, each right under the post's h2 number `at` (counted from 0, the same in every
+// language), in public/img/blog/<id>-<n>-960.webp and -480.webp (n from 1). own: a photo of our own cars, no credit.
+const A = (en, tr, ru, de, fr, it, nl, ar) => ({ en, tr, ru, de, fr, it, nl, ar });
+const A4 = (en, ru, de, ar) => ({ en, ru, de, ar });
+const BODY = {
+  "saw-taxi-prices": [
+    { at: 1, px: 28431073, alt: A4("Ferry at the Kadıköy pier on the Asian side of Istanbul", "Паром у причала Кадыкёй на азиатской стороне Стамбула", "Fähre am Anleger Kadıköy auf der asiatischen Seite Istanbuls", "عبّارة عند رصيف قاضي كوي في الجانب الآسيوي من إسطنبول") },
+    { at: 4, px: 19260522, alt: A4("Yellow taxi on a street in Istanbul", "Жёлтое такси на улице Стамбула", "Gelbes Taxi in einer Straße in Istanbul", "سيارة أجرة صفراء في أحد شوارع إسطنبول") }],
+  "new-year-transport": [
+    { at: 2, px: 18908945, alt: A4("New Year light show over the Bosphorus at the Maiden's Tower", "Новогоднее световое шоу над Босфором у Девичьей башни", "Neujahrs-Lichtshow über dem Bosporus am Leanderturm", "عرض أضواء رأس السنة فوق البوسفور عند برج الفتاة") },
+    { at: 4, px: 8654406, alt: A4("Plane taking off into the night sky", "Самолёт взлетает в ночное небо", "Flugzeug startet in den Nachthimmel", "طائرة تقلع في سماء الليل") }],
+  "ist-taxi-prices": [
+    { at: 1, px: 15535499, alt: A4("Driver lifting a suitcase into the car", "Водитель ставит чемодан в машину", "Fahrer hebt einen Koffer ins Auto", "السائق يضع الحقيبة في السيارة") },
+    { at: 3, px: 30911274, alt: A4("Taxis in rainy night traffic in Istanbul", "Такси в дождливом ночном потоке Стамбула", "Taxis im regnerischen Nachtverkehr in Istanbul", "سيارات أجرة في زحام ليلي ممطر في إسطنبول") }],
+  "ist-night-arrival": [
+    { at: 2, px: 7310015, alt: A4("Passport and boarding passes ready for arrival", "Паспорт и посадочные талоны перед прилётом", "Reisepass und Bordkarten für die Ankunft", "جواز السفر وبطاقات الصعود جاهزة للوصول") },
+    { at: 4, px: 16583864, alt: A4("The Bosphorus and its bridge at night", "Босфор и мост ночью", "Der Bosporus und seine Brücke bei Nacht", "البوسفور وجسره ليلاً") }],
+  "ist-to-sultanahmet": [
+    { at: 1, px: 24729071, alt: A4("Train arriving at an Istanbul metro platform", "Поезд прибывает на платформу метро Стамбула", "Zug fährt in einen Bahnsteig der Istanbuler Metro ein", "قطار يصل إلى رصيف مترو إسطنبول") },
+    { at: 7, px: 27634399, alt: A4("The Blue Mosque in Sultanahmet behind the fountain", "Голубая мечеть в Султанахмете за фонтаном", "Die Blaue Moschee in Sultanahmet hinter dem Brunnen", "الجامع الأزرق في السلطان أحمد خلف النافورة") }],
+  "uber-taxi-transfer": [
+    { at: 1, px: 14109385, alt: A4("Yellow taxi on a street in Istanbul at dusk", "Жёлтое такси на улице Стамбула в сумерках", "Gelbes Taxi in einer Istanbuler Straße in der Dämmerung", "سيارة أجرة صفراء في شارع بإسطنبول عند الغسق") },
+    { at: 2, px: 8425056, alt: A4("Chauffeur opening the door of a black car", "Водитель открывает дверь чёрного автомобиля", "Chauffeur öffnet die Tür eines schwarzen Wagens", "سائق يفتح باب سيارة سوداء") }],
+  "ist-arrival": [
+    { at: 0, px: 4922080, alt: A("Passport and boarding pass in hand", "Elde pasaport ve biniş kartı", "Паспорт и посадочный талон в руке", "Reisepass und Bordkarte in der Hand", "Passeport et carte d'embarquement en main", "Passaporto e carta d'imbarco in mano", "Paspoort en instapkaart in de hand", "جواز السفر وبطاقة الصعود في اليد") },
+    { at: 3, px: 20670468, alt: A("Passenger at Taksim metro station", "Taksim metro istasyonunda bir yolcu", "Пассажир на станции метро Таксим", "Fahrgast in der Metrostation Taksim", "Passager à la station de métro Taksim", "Passeggero alla stazione della metro Taksim", "Reiziger in metrostation Taksim", "راكب في محطة مترو تقسيم") }],
+  "saw-arrival": [
+    { at: 1, px: 4173229, alt: A("Traveller with a suitcase in an airport corridor", "Havalimanı koridorunda bavullu yolcu", "Путешественница с чемоданом в коридоре аэропорта", "Reisende mit Koffer in einem Flughafengang", "Voyageuse avec sa valise dans un couloir d'aéroport", "Viaggiatrice con valigia in un corridoio dell'aeroporto", "Reiziger met koffer in een gang van de luchthaven", "مسافرة مع حقيبتها في ممر المطار") },
+    { at: 3, px: 22670164, alt: A("Ortaköy Mosque and the Bosphorus Bridge", "Ortaköy Camii ve Boğaz Köprüsü", "Мечеть Ортакёй и Босфорский мост", "Ortaköy-Moschee und Bosporusbrücke", "La mosquée d'Ortaköy et le pont du Bosphore", "La moschea di Ortaköy e il ponte sul Bosforo", "De Ortaköy-moskee en de Bosporusbrug", "جامع أورتاكوي وجسر البوسفور") }],
+  "taxi-scams": [
+    { at: 2, px: 29769669, alt: A("Euro and dollar banknotes", "Euro ve dolar banknotlar", "Купюры евро и долларов", "Euro- und Dollarscheine", "Billets en euros et en dollars", "Banconote in euro e dollari", "Euro- en dollarbiljetten", "أوراق نقدية باليورو والدولار") },
+    { at: 5, px: 36377043, alt: A("Chauffeur loading a suitcase into a sedan", "Sedan araca bavul yerleştiren şoför", "Водитель грузит чемодан в седан", "Chauffeur lädt einen Koffer in eine Limousine", "Chauffeur chargeant une valise dans une berline", "Autista che carica una valigia in una berlina", "Chauffeur laadt een koffer in een sedan", "سائق يضع حقيبة في سيارة سيدان") }],
+  "where-to-stay": [
+    { at: 0, px: 15418709, alt: A("Hagia Sophia in Sultanahmet", "Sultanahmet'te Ayasofya", "Собор Святой Софии в Султанахмете", "Die Hagia Sophia in Sultanahmet", "Sainte-Sophie à Sultanahmet", "Santa Sofia a Sultanahmet", "De Hagia Sophia in Sultanahmet", "آيا صوفيا في السلطان أحمد") },
+    { at: 1, px: 21849949, alt: A("The red nostalgic tram on İstiklal Avenue", "İstiklal Caddesi'nde kırmızı nostaljik tramvay", "Красный ностальгический трамвай на проспекте Истикляль", "Die rote Nostalgie-Straßenbahn auf der İstiklal-Straße", "Le tramway rouge nostalgique de l'avenue İstiklal", "Il tram rosso storico di viale İstiklal", "De rode nostalgische tram op de İstiklal-straat", "الترام الأحمر التاريخي في شارع الاستقلال") },
+    { at: 3, px: 18626897, alt: A("Ortaköy Mosque on the Bosphorus at sunset", "Gün batımında Boğaz kıyısında Ortaköy Camii", "Мечеть Ортакёй на Босфоре на закате", "Die Ortaköy-Moschee am Bosporus bei Sonnenuntergang", "La mosquée d'Ortaköy sur le Bosphore au coucher du soleil", "La moschea di Ortaköy sul Bosforo al tramonto", "De Ortaköy-moskee aan de Bosporus bij zonsondergang", "جامع أورتاكوي على البوسفور عند الغروب") },
+    { at: 5, px: 32296875, alt: A("Nostalgic tram in Kadıköy and Moda", "Kadıköy-Moda nostaljik tramvayı", "Ностальгический трамвай в Кадыкёе и Моде", "Nostalgie-Straßenbahn in Kadıköy und Moda", "Tramway nostalgique à Kadıköy et Moda", "Tram storico a Kadıköy e Moda", "Nostalgische tram in Kadıköy en Moda", "ترام تاريخي في قاضي كوي وموضة") }],
+  "galataport": [
+    { at: 1, px: 20545175, alt: A("Traffic on an Istanbul motorway from above", "Yukarıdan bir İstanbul otoyolunda trafik", "Движение на автомагистрали Стамбула сверху", "Verkehr auf einer Istanbuler Autobahn von oben", "Circulation sur une autoroute d'Istanbul vue d'en haut", "Traffico su un'autostrada di Istanbul dall'alto", "Verkeer op een snelweg in Istanbul van bovenaf", "حركة المرور على طريق سريع في إسطنبول من الأعلى") },
+    { at: 3, px: 14464211, alt: A("The red Taksim–Tünel tram", "Kırmızı Taksim–Tünel tramvayı", "Красный трамвай Таксим–Тюнель", "Die rote Straßenbahn Taksim–Tünel", "Le tramway rouge Taksim–Tünel", "Il tram rosso Taksim–Tünel", "De rode tram Taksim–Tünel", "ترام تقسيم–تونيل الأحمر") },
+    { at: 4, px: 30255455, alt: A("The historic peninsula with Topkapı Palace seen from the sea", "Denizden Topkapı Sarayı ve Tarihi Yarımada", "Исторический полуостров и дворец Топкапы с моря", "Die historische Halbinsel mit dem Topkapı-Palast vom Wasser aus", "La péninsule historique et le palais de Topkapı vus de la mer", "La penisola storica con il Palazzo Topkapı vista dal mare", "Het historische schiereiland met het Topkapı-paleis vanaf het water", "شبه الجزيرة التاريخية وقصر طوب قابي من البحر") }],
+  "taxi-shortage": [
+    { at: 2, px: 11134194, alt: A("Heavy evening traffic on an Istanbul road", "Akşam saatlerinde yoğun İstanbul trafiği", "Плотное вечернее движение на дороге Стамбула", "Dichter Abendverkehr auf einer Straße in Istanbul", "Circulation dense le soir sur une route d'Istanbul", "Traffico intenso la sera su una strada di Istanbul", "Druk avondverkeer op een weg in Istanbul", "زحام مروري مسائي على طريق في إسطنبول") }],
+  "taxi-vs-transfer": [
+    { at: 2, own: true, alt: A("Our Mercedes V-Class for groups and luggage", "Gruplar ve bagaj için Mercedes V-Class aracımız", "Наш Mercedes V-Class для групп и багажа", "Unser Mercedes V-Class für Gruppen und Gepäck", "Notre Mercedes Classe V pour les groupes et les bagages", "La nostra Mercedes Classe V per gruppi e bagagli", "Onze Mercedes V-Klasse voor groepen en bagage", "مرسيدس V-Class لدينا للمجموعات والأمتعة") }],
+  "how-to-book": [
+    { at: 1, own: true, alt: A("Inside our Mercedes V-Class VIP", "Mercedes V-Class VIP aracımızın içi", "Салон нашего Mercedes V-Class VIP", "Innenraum unseres Mercedes V-Class VIP", "L'intérieur de notre Mercedes Classe V VIP", "L'interno della nostra Mercedes Classe V VIP", "Interieur van onze Mercedes V-Klasse VIP", "داخل سيارتنا مرسيدس V-Class VIP") },
+    { at: 4, px: 20777847, alt: A("Airport signs seen through the car windscreen", "Araç ön camından havalimanı tabelaları", "Указатели аэропорта через лобовое стекло", "Flughafenschilder durch die Windschutzscheibe", "Panneaux de l'aéroport vus à travers le pare-brise", "Cartelli dell'aeroporto visti dal parabrezza", "Luchthavenborden gezien door de voorruit", "لافتات المطار من خلف زجاج السيارة") }]
+};
 module.exports = {
   "saw-taxi-prices": { px: 11384934, alt: {
     en: "Taxis waiting at an Istanbul airport arrivals kerb at night", tr: "Gece İstanbul'da havalimanı geliş katında bekleyen taksiler", ru: "Такси ждут у выхода прилёта в аэропорту Стамбула ночью", de: "Taxis warten nachts vor der Ankunftshalle eines Istanbuler Flughafens", fr: "Taxis attendant de nuit devant les arrivées d'un aéroport d'Istanbul", it: "Taxi in attesa di notte agli arrivi di un aeroporto di Istanbul", nl: "Taxi's wachten 's nachts bij de aankomsthal van een luchthaven in Istanbul", ar: "سيارات أجرة تنتظر ليلاً عند صالة الوصول في أحد مطارات إسطنبول" } },
@@ -33,3 +82,4 @@ module.exports = {
   "how-to-book": { px: 3885587, alt: {
     en: "Traveller with a suitcase booking on her phone", tr: "Bavuluyla telefondan rezervasyon yapan yolcu", ru: "Путешественница с чемоданом бронирует трансфер в телефоне", de: "Reisende mit Koffer bucht auf dem Handy", fr: "Voyageuse avec sa valise réservant sur son téléphone", it: "Viaggiatrice con valigia che prenota dal telefono", nl: "Reiziger met koffer boekt op haar telefoon", ar: "مسافرة مع حقيبتها تحجز عبر هاتفها" } }
 };
+Object.keys(module.exports).forEach(id => { module.exports[id].body = BODY[id] || []; });
