@@ -99,12 +99,13 @@ const ver = require("crypto").createHash("md5").update(css + fs.readFileSync(pat
 function layout(o) {
   const t = I[o.lang], alts = o.alts || ALL(l => I[l].paths.home);
   const ld = [{
-    "@context": "https://schema.org", "@type": "TaxiService", "@id": URL_ + "/#service", name: site.brand, alternateName: "Istanbul Taxi Booking", url: URL_ + "/", logo: URL_ + "/img/icon-192.png", image: URL_ + "/img/og.png",
+    "@context": "https://schema.org", "@type": "TaxiService", "@id": URL_ + "/#service", name: site.brand, alternateName: ["Istanbul Taxi Booking"].concat(site.listingName || []), url: URL_ + "/", logo: URL_ + "/img/icon-192.png", image: URL_ + "/img/og.png",
     telephone: site.phone, email: site.email, areaServed: { "@type": "City", name: "Istanbul" },
+    ...(site.profiles && site.profiles.length ? { sameAs: site.profiles } : {}),
     hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: DAYS, opens: "00:00", closes: "23:59" },
     offers: { "@type": "AggregateOffer", priceCurrency: P.currency, lowPrice: minPrice, highPrice: maxPrice(), offerCount: ROUTES.length * P.cars.length },
     provider: {
-      "@type": "TravelAgency", "@id": URL_ + "/#company", name: site.company, alternateName: site.brand, foundingDate: site.founded, url: URL_ + "/", telephone: site.phone, email: site.email,
+      "@type": "TravelAgency", "@id": URL_ + "/#company", name: site.company, alternateName: [site.brand].concat(site.listingName || []), foundingDate: site.founded, url: URL_ + "/", telephone: site.phone, email: site.email,
       address: { "@type": "PostalAddress", addressLocality: "Istanbul", addressCountry: "TR" }, areaServed: { "@type": "City", name: "Istanbul" },
       priceRange: `€${minPrice}–€${maxPrice()}`, openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: DAYS, opens: "00:00", closes: "23:59" },
       knowsLanguage: LANGS, identifier: { "@type": "PropertyValue", name: "TÜRSAB licence", value: site.tursab },
