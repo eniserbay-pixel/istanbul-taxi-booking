@@ -230,7 +230,9 @@ function faqBlock(items) {
 const postPath = (lang, post) => I[lang].paths.blog + "/" + post[lang].slug;
 // max: show only the newest ones (home page, other posts)
 function blogCards(lang, skip, max) {
-  return `<div class="posts">${POSTS.filter(x => x.id !== skip && x[lang]).slice(0, max || POSTS.length).map(x => `<a class="post-c" href="${postPath(lang, x)}"><h3>${esc(x[lang].title)}</h3><p>${esc(fill(x[lang].lead, { brand: site.brand }))}</p><span class="more">${I[lang].blog.read} →</span></a>`).join("")}</div>`;
+  // each card shows the post's header photo, small and lazy (the cards are below the fold)
+  const th = x => BLOG_PHOTOS[x.id] ? `<img class="post-th" src="/img/blog/${x.id}-480.webp" width="480" height="320" alt="" loading="lazy" decoding="async">` : "";
+  return `<div class="posts">${POSTS.filter(x => x.id !== skip && x[lang]).slice(0, max || POSTS.length).map(x => `<a class="post-c" href="${postPath(lang, x)}">${th(x)}<h3>${esc(x[lang].title)}</h3><p>${esc(fill(x[lang].lead, { brand: site.brand }))}</p><span class="more">${I[lang].blog.read} →</span></a>`).join("")}</div>`;
 }
 // The booking box in a blog post: it leaves the narrow text column so the search fields fit in one row on desktop
 const blogWidget = lang => `</div><div class="wrap"><aside class="blog-widget"><h2>${I[lang].blog.widgetH}</h2>${searchForm(lang)}${assure(lang)}</aside></div><div class="wrap narrow prose">`;
@@ -245,11 +247,15 @@ function blogIndex(lang) {
 function blogPost(lang, post) {
   const t = I[lang], x = post[lang], v = { brand: site.brand };
   const p = postPath(lang, post);
+  const ph = BLOG_PHOTOS[post.id], img = ph && `/img/blog/${post.id}-960.webp`;
+  // more photos inside the text, each right under its h2 (build/blog-photos.js), loaded only when scrolled to
+  let n = -1;
+  const inline = (ph ? ph.body : []).map((b, i) => ({ ...b, f: `/img/blog/${post.id}-${i + 1}` }));
+  const withPhotos = String(x.body).replace(/<\/h2>/g, m => { n++; return m + inline.filter(b => b.at === n).map(b => `<figure class="post-in"><img src="${b.f}-960.webp" srcset="${b.f}-480.webp 480w, ${b.f}-960.webp 960w" sizes="(max-width: 820px) calc(100vw - 40px), 780px" width="960" height="640" alt="${esc(b.alt[lang] || b.alt.en)}" loading="lazy" decoding="async">${b.own ? "" : `<figcaption><a href="https://www.pexels.com/photo/${b.px}/" rel="noopener nofollow" target="_blank">Pexels</a></figcaption>`}</figure>`).join(""); });
   // a widget at the very end leaves an empty text column behind
-  const article = `<article class="sec"><div class="wrap narrow prose">${fill(x.body, v).replace(/\{widget\}/g, blogWidget(lang))}</div></article>`.replace(/<div class="wrap narrow prose"><\/div>/g, "");
+  const article = `<article class="sec"><div class="wrap narrow prose">${fill(withPhotos, v).replace(/\{widget\}/g, blogWidget(lang))}</div></article>`.replace(/<div class="wrap narrow prose"><\/div>/g, "");
   // the header photo (build/blog-photos.js): beside the title on desktop, under it on mobile. It is near the top of
   // the page, so it loads right away (no lazy loading) at the size the screen needs.
-  const ph = BLOG_PHOTOS[post.id], img = ph && `/img/blog/${post.id}-960.webp`;
   const fig = ph ? `<figure class="post-ph"><img src="${img}" srcset="/img/blog/${post.id}-480.webp 480w, ${img} 960w" sizes="(max-width: 900px) min(calc(100vw - 40px), 640px), (max-width: 1100px) 380px, 460px" width="960" height="640" alt="${esc(ph.alt[lang] || ph.alt.en)}" fetchpriority="high" decoding="async"><figcaption><a href="https://www.pexels.com/photo/${ph.px}/" rel="noopener nofollow" target="_blank">Pexels</a></figcaption></figure>` : "";
   const body = `<section class="hero hero-s"><div class="wrap${ph ? " post-hd" : ""}"><div class="hero-t"><nav class="crumbs"><a href="${t.paths.home}">${esc(site.brand)}</a> › <a href="${t.paths.blog}">${t.nav.blog}</a></nav>
 <h1>${esc(x.title)}</h1><p class="lead">${esc(fill(x.lead, v))}</p><p class="small" style="color:var(--ice-ink)">${t.blog.updated}: ${post.date}</p></div>${fig}</div></section>
