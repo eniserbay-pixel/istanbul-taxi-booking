@@ -483,6 +483,8 @@ tr.dayrow td { display: block; }
 .sh-psb { display: flex; gap: 8px; flex-wrap: wrap; }
 .sh-psb input, .sh-psb select, #shQ { height: 40px; border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; font: inherit; }
 .sh-psb input { width: 320px; max-width: 100%; }
+.sh-key { border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-top: 12px; }
+.sh-key ol { margin: 6px 0 10px; padding-left: 20px; }
 .sh-ps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 6px 0 12px; }
 .sh-ps div { border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; }
 .sh-ps b { display: block; font-size: 26px; }
@@ -2610,7 +2612,8 @@ dialog.bl-dlg::backdrop { background: rgba(15, 27, 45, .45); }
   function viewSiteHealth() {
     $("main").innerHTML = '<h1>Site Sağlığı</h1><p class="sub">Yükleniyor…</p>';
     fetch("/admin/audit.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("Denetim sonucu okunamadı (" + r.status + ")"); return r.json(); })
-      .then(function (A) { S.audit = A; drawSiteHealth(); })
+      .then(function (A) { S.audit = A; return api("pskey").then(function (k) { S.psKey = k; }, function () {}); })
+      .then(function () { drawSiteHealth(); })
       .catch(function (e) { $("main").innerHTML = '<h1>Site Sağlığı</h1><div class="err">' + esc(e.message) + '</div>'; });
   }
   function drawSiteHealth() {
@@ -2663,7 +2666,7 @@ dialog.bl-dlg::backdrop { background: rgba(15, 27, 45, .45); }
       '<div class="card tbl-wrap" style="margin-bottom:16px"><div class="pad" style="padding-bottom:4px"><h2 class="h2">Neyi düzeltmeli?</h2><p class="m" style="margin:4px 0 0">Önce hatalar, sonra uyarılar. Sayfa sayısına tıklayınca hangi sayfalarda olduğu açılır.</p></div>' +
       (fix ? '<table class="rp-t sh-fix"><thead><tr><th>Önem</th><th>Sorun ve çözüm</th><th>Alan</th></tr></thead><tbody>' + fix + '</tbody></table>' : '<p class="pad m">Sorun bulunmadı.</p>') + '</div>' +
       '<div class="card pad" style="margin-bottom:16px"><div class="sh-psh"><div><h2 class="h2">Hız testi (Google PageSpeed)</h2></div><div class="sh-psb"><select id="shStrat"><option value="mobile">Mobil</option><option value="desktop"' + (ps.strategy === "desktop" ? " selected" : "") + '>Masaüstü</option></select>' +
-      '<input id="shUrl" value="' + esc(ps.url || A.url + "/") + '"><button class="btn" id="shRun"' + (ps.busy ? " disabled" : "") + '>Ölç</button></div></div>' + psBox + '</div>' +
+      '<input id="shUrl" value="' + esc(ps.url || A.url + "/") + '"><button class="btn" id="shRun"' + (ps.busy ? " disabled" : "") + '>Ölç</button></div></div>' + psBox + shKeyBox() + '</div>' +
       '<div class="sh-cols"><div class="card pad"><h2 class="h2">SEO yapısı</h2><ul class="sh-chk">' + chk("seo") + '</ul></div>' +
       '<div class="card pad"><h2 class="h2">GEO: yapay zeka görünürlüğü</h2><ul class="sh-chk">' + chk("geo") + '</ul></div>' +
       '<div class="card pad"><h2 class="h2">Teknik</h2><ul class="sh-chk">' + chk("tech") + '</ul></div></div>' +
@@ -2674,25 +2677,42 @@ dialog.bl-dlg::backdrop { background: rgba(15, 27, 45, .45); }
 
     if ($("shAll")) $("shAll").onclick = function () { S.shAll = true; drawSiteHealth(); };
     $("shRun").onclick = function () { shSpeed($("shUrl").value.trim(), $("shStrat").value); };
+    shKeyWire();
     $("shQ").oninput = function () { S.shQ = this.value; var p = this.selectionStart; drawSiteHealth(); var i = $("shQ"); i.focus(); i.setSelectionRange(p, p); };
   }
+  // Speed runs on the server (api/_lib/pagespeed.js) so the Google API key stays private; without a key Google's shared quota is always full
   function shSpeed(url, strategy) {
     S.ps = { busy: true, url: url, strategy: strategy }; drawSiteHealth();
-    var u = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=" + encodeURIComponent(url) + "&strategy=" + strategy + "&locale=tr" + (S.audit.psKey ? "&key=" + encodeURIComponent(S.audit.psKey) : "") +
-      ["performance", "seo", "accessibility", "best-practices"].map(function (c) { return "&category=" + c; }).join("");
-    fetch(u).then(function (r) { return r.json().then(function (j) { if (r.status === 429) throw new Error("Google'ın anahtarsız ücretsiz kotası şu an dolu. Ücretsiz bir PageSpeed API anahtarı eklenince bu sorun kalkar."); if (!r.ok) throw new Error((j.error && j.error.message) || ("PageSpeed hata " + r.status)); return j; }); })
-      .then(function (j) {
-        var L = j.lighthouseResult, cat = L.categories, au = L.audits, sc = function (k) { return Math.round((cat[k] && cat[k].score || 0) * 100); };
-        var metric = function (id, name) { var a = au[id]; return a ? [name, a.displayValue || "–", a.score == null ? 1 : a.score] : null; };
-        var ops = Object.keys(au).map(function (k) { return au[k]; })
-          .filter(function (a) { return a.details && a.details.type === "opportunity" && a.score != null && a.score < 0.9; })
-          .sort(function (a, b) { return (b.details.overallSavingsMs || 0) - (a.details.overallSavingsMs || 0); }).slice(0, 8)
-          .map(function (a) { return [a.title, a.details.overallSavingsMs ? "≈ " + (a.details.overallSavingsMs / 1000).toFixed(1) + " sn kazanç" : a.displayValue || ""]; });
-        S.ps = { url: url, strategy: strategy, res: { perf: sc("performance"), seo: sc("seo"), a11y: sc("accessibility"), bp: sc("best-practices"), url: L.finalDisplayedUrl || url, strategy: strategy, at: new Date().toLocaleString("tr-TR"), ops: ops,
-          metrics: [metric("first-contentful-paint", "İlk içerik görünümü (FCP)"), metric("largest-contentful-paint", "En büyük içerik (LCP)"), metric("total-blocking-time", "Toplam engelleme süresi (TBT)"), metric("cumulative-layout-shift", "Sayfa kayması (CLS)"), metric("speed-index", "Hız endeksi")].filter(Boolean) } };
+    api("pagespeed&url=" + encodeURIComponent(url) + "&strategy=" + strategy)
+      .then(function (R) {
+        R.at = new Date().toLocaleString("tr-TR");
+        S.ps = { url: url, strategy: strategy, res: R };
         if (S.view === "site-sagligi") drawSiteHealth();
       })
-      .catch(function (e) { S.ps = { url: url, strategy: strategy, err: "Ölçüm yapılamadı: " + e.message + " Birkaç dakika sonra tekrar deneyin." }; if (S.view === "site-sagligi") drawSiteHealth(); });
+      .catch(function (e) {
+        var needKey = /anahtar/i.test(e.message);
+        S.ps = { url: url, strategy: strategy, err: "Ölçüm yapılamadı: " + e.message + (needKey ? "" : " Birkaç dakika sonra tekrar deneyin."), needKey: needKey };
+        if (needKey) S.psKeyOpen = true;
+        if (S.view === "site-sagligi") drawSiteHealth();
+      });
+  }
+  function shKeyBox() {
+    var k = S.psKey || {};
+    if (!S.psKeyOpen && k.set) return '<p class="m" style="margin-top:10px">PageSpeed API anahtarı kayıtlı (…' + esc(k.tail) + (k.source === "env" ? ", Vercel" : "") + '). <a href="#" id="shKeyEdit">Değiştir</a></p>';
+    if (!S.psKeyOpen) return '<p class="m" style="margin-top:10px">PageSpeed API anahtarı yok, ölçüm Google\'ın ortak kotası dolduğu için çalışmaz. <a href="#" id="shKeyEdit">Anahtar ekle</a></p>';
+    return '<div class="sh-key"><b>Ücretsiz PageSpeed API anahtarı</b><ol class="m">' +
+      '<li><a target="_blank" rel="noopener" href="https://developers.google.com/speed/docs/insights/v5/get-started#APIKey">Google\'ın sayfasında</a> “Get a Key” düğmesine basın (Google hesabınızla, ücretsiz, kart istemez).</li>' +
+      '<li>Bir proje seçin veya oluşturun, çıkan <b>AIza…</b> ile başlayan anahtarı kopyalayın.</li><li>Aşağıya yapıştırıp Kaydet\'e basın, sonra tekrar Ölç\'e basın.</li></ol>' +
+      '<div class="sh-psb"><input id="shKey" placeholder="AIza…" autocomplete="off"><button class="btn" id="shKeySave">Kaydet</button>' + (k.set && k.source !== "env" ? '<button class="btn btn-s" id="shKeyDel">Anahtarı sil</button>' : '') + '</div></div>';
+  }
+  function shKeyWire() {
+    if ($("shKeyEdit")) $("shKeyEdit").onclick = function (e) { e.preventDefault(); S.psKeyOpen = true; drawSiteHealth(); };
+    var save = function (v) {
+      api("pskey", { key: v }).then(function (k) { S.psKey = k; S.psKeyOpen = false; toast(k.set ? "Anahtar kaydedildi" : "Anahtar silindi"); if (S.ps && S.ps.needKey) S.ps = { url: S.ps.url, strategy: S.ps.strategy }; drawSiteHealth(); })
+        .catch(function (e) { toast(e.message); });
+    };
+    if ($("shKeySave")) $("shKeySave").onclick = function () { var v = $("shKey").value.trim(); if (v) save(v); };
+    if ($("shKeyDel")) $("shKeyDel").onclick = function () { save(""); };
   }
 
   function viewSiteBlog() {

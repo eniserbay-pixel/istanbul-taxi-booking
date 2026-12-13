@@ -62,6 +62,8 @@
 //   POST bimg {data}         upload a blog picture (data URL), returns its url
 //   POST blogtranslate {id, lang, publish}  a translation of a saved post into another site language, live when publish
 //                                  is set, else a draft; an existing draft in that language is published (_lib/translate.js)
+//   GET  pagespeed&url=&strategy=  Site Sağlığı → Hız testi through Google PageSpeed, with the private key (_lib/pagespeed.js)
+//   GET/POST pskey {key}     whether a PageSpeed API key is set / save it from the panel (empty clears it)
 //   POST autofill {text, files, places, cars}  Manuel Rezervasyon → Otomatik doldur: the booking read out of a pasted or
 //                                  dictated message and tickets (images, PDF) by Claude, for the form; nothing is saved (_lib/autofill.js)
 //   (create also takes {lead}: the lead the manual booking was made from, removed from the list)
@@ -283,6 +285,17 @@ module.exports = async (req, res) => {
       if (!gsc.configured()) return send(res, 200, { configured: false, site: gsc.SITE() });
       try { return send(res, 200, Object.assign({ configured: true }, await gsc.report(q.get("days"), q.get("fresh") === "1"))); }
       catch (e) { console.error(e); return send(res, 200, { configured: true, site: gsc.SITE(), error: e.message }); }
+    }
+    if (a === "pagespeed" && req.method === "GET") {
+      const q = new URL(req.url, "http://x").searchParams;
+      try { return send(res, 200, await require("./_lib/pagespeed").run(q.get("url"), q.get("strategy"))); }
+      catch (e) { if (!e.code) console.error(e); return send(res, 502, { error: e.message, code: e.code || "error" }); }
+    }
+    if (a === "pskey" && req.method === "GET") return send(res, 200, await require("./_lib/pagespeed").info());
+    if (a === "pskey" && req.method === "POST") {
+      const input = await body(req) || {};
+      try { return send(res, 200, await require("./_lib/pagespeed").setKey(input.key)); }
+      catch (e) { if (e.user) return send(res, 400, { error: e.message }); throw e; }
     }
     if (a === "fxinfo" && req.method === "GET") {
       const fx = require("./_lib/fx");

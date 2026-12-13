@@ -146,7 +146,7 @@ module.exports = function audit(OUT, o) {
   list.sort((a, b) => ord[a.sev] - ord[b.sev] || b.pages.length - a.pages.length);
 
   const out = {
-    at: new Date().toISOString(), url: URL, psKey: site.pagespeedKey || "",
+    at: new Date().toISOString(), url: URL,
     scores: { seo: score("seo"), geo: score("geo"), tech: score("tech") },
     counts: { pages: pages.length, langs: byLang, words: rows.reduce((a, r) => a + r.words, 0), links: linksChecked, kb: Math.round(bytes / 1024), images: imgs.length, posts: live.length, lastPost, sitemap: smCount, ld },
     issues: list, checks, pages: rows
