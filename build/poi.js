@@ -26,7 +26,7 @@ const CATS = [
   },
   {
     id: "hotels", slug: "hotels", kind: "Hotel", pin: "hotel", nav: "Hotels", one: "hotel",
-    title: "Istanbul Hotels by District · Airport Transfer Prices to Your Hotel",
+    title: "Istanbul Hotel Transfers · Airport Prices by District",
     desc: "Istanbul hotels in 22 districts, from Fatih and Taksim to Pendik and Tuzla, with the lowest transfer price from Istanbul Airport and Sabiha Gökçen.",
     h1: "Istanbul hotel transfers by district",
     lead: "Find your hotel by district, from Fatih and Beşiktaş to Kadıköy, Pendik and Tuzla, and see the lowest fixed price from Istanbul Airport and Sabiha Gökçen to its door. Tap a hotel to open the transfer widget with it already filled in.",
