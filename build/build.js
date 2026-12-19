@@ -19,6 +19,8 @@ const ALL_POSTS = require("./blog");
 const BLOG_PHOTOS = require("./blog-photos");
 const TODAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(new Date());
 const POSTS = ALL_POSTS.filter(p => p.date <= TODAY);
+// A post can carry `updated` (a later date when it was expanded); it shows from that day on
+const postUpdated = p => p.updated && p.updated <= TODAY ? p.updated : p.date;
 const PORT = require("./port");
 const CO = require("./company");
 const CI = require("./company-info");
@@ -258,10 +260,10 @@ function blogPost(lang, post) {
   // the page, so it loads right away (no lazy loading) at the size the screen needs.
   const fig = ph ? `<figure class="post-ph"><img src="${img}" srcset="/img/blog/${post.id}-480.webp 480w, ${img} 960w" sizes="(max-width: 900px) min(calc(100vw - 40px), 640px), (max-width: 1100px) 380px, 460px" width="960" height="640" alt="${esc(ph.alt[lang] || ph.alt.en)}" fetchpriority="high" decoding="async"><figcaption><a href="https://www.pexels.com/photo/${ph.px}/" rel="noopener nofollow" target="_blank">Pexels</a></figcaption></figure>` : "";
   const body = `<section class="hero hero-s"><div class="wrap${ph ? " post-hd" : ""}"><div class="hero-t"><nav class="crumbs"><a href="${t.paths.home}">${esc(site.brand)}</a> › <a href="${t.paths.blog}">${t.nav.blog}</a></nav>
-<h1>${esc(x.title)}</h1><p class="lead">${esc(fill(x.lead, v))}</p><p class="small" style="color:var(--ice-ink)">${t.blog.updated}: ${post.date}</p></div>${fig}</div></section>
+<h1>${esc(x.title)}</h1><p class="lead">${esc(fill(x.lead, v))}</p><p class="small" style="color:var(--ice-ink)">${t.blog.updated}: ${postUpdated(post)}</p></div>${fig}</div></section>
 ${article}
 <section class="sec ice"><div class="wrap"><h2>${t.blog.more}</h2>${blogCards(lang, post.id, 4)}</div></section>`;
-  const ld = { "@context": "https://schema.org", "@type": "BlogPosting", headline: x.title, description: x.desc, datePublished: post.date, dateModified: post.date, inLanguage: lang, mainEntityOfPage: URL_ + p, author: { "@type": "Organization", name: site.brand }, publisher: { "@id": URL_ + "/#service" }, image: URL_ + (img || "/img/og.png") };
+  const ld = { "@context": "https://schema.org", "@type": "BlogPosting", headline: x.title, description: x.desc, datePublished: post.date, dateModified: postUpdated(post), inLanguage: lang, mainEntityOfPage: URL_ + p, author: { "@type": "Organization", name: site.brand }, publisher: { "@id": URL_ + "/#service" }, image: URL_ + (img || "/img/og.png") };
   page({ lang, path: p, alts: ALL(l => post[l] ? postPath(l, post) : I[l].paths.blog), hl: LANGS.filter(l => post[l]), title: x.title, desc: x.desc, og: img, body, ld: [ld, crumbs([[site.brand, t.paths.home], [t.nav.blog, t.paths.blog], [x.title, p]])] });
 }
 
