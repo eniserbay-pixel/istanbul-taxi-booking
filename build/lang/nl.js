@@ -52,7 +52,7 @@ const ui = {
   ],
   route: {
     title: "Taxi {from} – {to} · vaste prijs €{price}",
-    desc: "Privétaxi {from} – {to}: vaste prijs vanaf €{price} per auto, {km} km, ongeveer {min} min. Naambordje, vlucht wordt gevolgd, contant betalen.",
+    desc: "Privétaxi {from} – {to}: vaste prijs vanaf €{price} per auto, {km} km, ongeveer {min} min. Naambordje, gratis annuleren, contant betalen.",
     h1: "Taxi {from} – {to}",
     answer: "Een privétaxi van {fromLong} naar {toLong} kost een vaste <strong>€{price} per auto</strong> in een sedan voor maximaal 3 passagiers. De {km} km duren buiten de spits ongeveer {min} minuten. Tol en parkeren zijn inbegrepen en je betaalt de chauffeur contant.",
     answerNoDist: "Een privétaxi van {fromLong} naar {toLong} kost een vaste <strong>€{price} per auto</strong> in een sedan voor maximaal 3 passagiers. Tol en parkeren zijn inbegrepen en je betaalt de chauffeur contant.",
@@ -72,7 +72,7 @@ const ui = {
     h1: "Taxiprijzen vanaf {from}",
     lead: "Vaste prijzen per auto vanaf {fromLong} naar de centrale wijken van Istanbul. Kies je bestemming om alle vier de auto's te zien."
   },
-  prices: { title: "Taxiprijzen luchthaven Istanbul · {brand}", desc: "Alle vaste prijzen voor de luchthaventaxi vanaf luchthaven Istanbul en Sabiha Gökçen, per auto: sedan, minivan, V-Klasse en minibus.", h1: "Prijzen luchthaventaxi", to: "Naar" },
+  prices: { title: "Taxiprijzen luchthaven Istanbul · vaste prijs vanaf €{min}", desc: "Vaste prijzen voor de luchthaventaxi vanaf Istanbul en Sabiha Gökçen naar elke wijk, vanaf €{min} per auto. Gratis annuleren, contant betalen.", h1: "Prijzen luchthaventaxi", to: "Naar" },
   book: {
     title: "Boek je luchthaventaxi · {brand}", h1: "Boek je luchthaventaxi",
     steps: ["Auto", "Gegevens", "Controleren"],

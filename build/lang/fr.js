@@ -52,7 +52,7 @@ const ui = {
   ],
   route: {
     title: "Taxi {from} – {to} · prix fixe {price} €",
-    desc: "Taxi privé {from} – {to} : prix fixe dès {price} € par véhicule, {km} km, environ {min} min. Pancarte à votre nom, suivi du vol, paiement en espèces.",
+    desc: "Taxi privé {from} – {to} : prix fixe {price} € par véhicule, {km} km, environ {min} min. Pancarte nominative, annulation gratuite, paiement en espèces.",
     h1: "Taxi {from} – {to}",
     answer: "Un taxi privé de {fromLong} à {toLong} coûte un prix fixe de <strong>{price} € par véhicule</strong> en berline, jusqu'à 3 passagers. Les {km} km prennent environ {min} minutes hors heures de pointe. Péages et parking compris, paiement en espèces au chauffeur.",
     answerNoDist: "Un taxi privé de {fromLong} à {toLong} coûte un prix fixe de <strong>{price} € par véhicule</strong> en berline, jusqu'à 3 passagers. Péages et parking compris, paiement en espèces au chauffeur.",
@@ -68,11 +68,11 @@ const ui = {
   },
   hub: {
     title: "Taxi {from} · prix fixes vers tous les quartiers",
-    desc: "Taxi privé à prix fixe depuis {from} vers Sultanahmet, Taksim, Kadıköy et tous les quartiers centraux, dès {price} € par véhicule. Pancarte à votre nom.",
+    desc: "Taxi privé à prix fixe depuis {from} vers Sultanahmet, Taksim, Kadıköy et tous les quartiers, dès {price} € par véhicule. Pancarte à votre nom.",
     h1: "Prix des taxis depuis {from}",
     lead: "Prix fixes par véhicule depuis {fromLong} vers les quartiers centraux d'Istanbul. Choisissez votre destination pour voir les quatre véhicules."
   },
-  prices: { title: "Prix des taxis aéroport d'Istanbul · {brand}", desc: "Tous les prix fixes du taxi depuis l'aéroport d'Istanbul et Sabiha Gökçen, par véhicule : berline, monospace, Classe V et minibus.", h1: "Prix des taxis aéroport", to: "Destination" },
+  prices: { title: "Prix taxi aéroport d'Istanbul · prix fixe dès {min} €", desc: "Prix fixes du taxi depuis l'aéroport d'Istanbul et Sabiha Gökçen vers tous les quartiers, dès {min} € par véhicule. Annulation gratuite, paiement en espèces.", h1: "Prix des taxis aéroport", to: "Destination" },
   book: {
     title: "Réserver votre taxi aéroport · {brand}", h1: "Réserver votre taxi aéroport",
     steps: ["Véhicule", "Coordonnées", "Vérification"],

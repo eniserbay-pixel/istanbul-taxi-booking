@@ -52,7 +52,7 @@ const ui = {
   ],
   route: {
     title: "Taxi {from} – {to} · prezzo fisso €{price}",
-    desc: "Taxi privato {from} – {to}: prezzo fisso da €{price} per auto, {km} km, circa {min} min. Cartello con il nome, volo monitorato, pagamento in contanti.",
+    desc: "Taxi privato {from} – {to}: prezzo fisso €{price} per auto, {km} km, circa {min} min. Cartello con il nome, disdetta gratuita, pagamento in contanti.",
     h1: "Taxi {from} – {to}",
     answer: "Un taxi privato da {fromLong} a {toLong} costa un prezzo fisso di <strong>€{price} per auto</strong> in berlina, fino a 3 passeggeri. I {km} km richiedono circa {min} minuti fuori dalle ore di punta. Pedaggi e parcheggio inclusi, paghi l'autista in contanti.",
     answerNoDist: "Un taxi privato da {fromLong} a {toLong} costa un prezzo fisso di <strong>€{price} per auto</strong> in berlina, fino a 3 passeggeri. Pedaggi e parcheggio inclusi, paghi l'autista in contanti.",
@@ -68,11 +68,11 @@ const ui = {
   },
   hub: {
     title: "Taxi {from} · prezzi fissi per tutti i quartieri",
-    desc: "Taxi privato a prezzo fisso da {from} per Sultanahmet, Taksim, Kadıköy e tutti i quartieri centrali, da €{price} per auto. Cartello con il tuo nome.",
+    desc: "Taxi privato a prezzo fisso da {from} per Sultanahmet, Taksim, Kadıköy e tutti i quartieri, da €{price} per auto. Cartello con il tuo nome.",
     h1: "Prezzi dei taxi da {from}",
     lead: "Prezzi fissi per auto da {fromLong} ai quartieri centrali di Istanbul. Scegli la destinazione per vedere tutti e quattro i veicoli."
   },
-  prices: { title: "Prezzi taxi aeroporto di Istanbul · {brand}", desc: "Tutti i prezzi fissi del taxi dall'aeroporto di Istanbul e da Sabiha Gökçen, per auto: berlina, minivan, Classe V e minibus.", h1: "Prezzi taxi aeroporto", to: "Destinazione" },
+  prices: { title: "Prezzi taxi aeroporto Istanbul · prezzo fisso da €{min}", desc: "Prezzi fissi del taxi dall'aeroporto di Istanbul e da Sabiha Gökçen per tutti i quartieri, da €{min} per auto. Cancellazione gratuita, pagamento in contanti.", h1: "Prezzi taxi aeroporto", to: "Destinazione" },
   book: {
     title: "Prenota il tuo taxi aeroporto · {brand}", h1: "Prenota il tuo taxi aeroporto",
     steps: ["Veicolo", "Dati", "Conferma"],

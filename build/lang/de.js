@@ -52,7 +52,7 @@ const ui = {
   ],
   route: {
     title: "Taxi {from} – {to} · Festpreis €{price} pro Auto",
-    desc: "Privates Taxi {from} – {to}: Festpreis ab €{price} pro Auto, {km} km, ca. {min} Min. Namensschild, Flugverfolgung, Barzahlung beim Fahrer.",
+    desc: "Privates Taxi {from} – {to}: Festpreis ab €{price} pro Auto, {km} km, ca. {min} Min. Namensschild, kostenlose Stornierung, Barzahlung beim Fahrer.",
     h1: "Taxi {from} – {to}",
     answer: "Ein privates Taxi von {fromLong} nach {toLong} kostet fest <strong>€{price} pro Auto</strong> in einer Limousine für bis zu 3 Fahrgäste. Die {km} km dauern außerhalb der Stoßzeiten etwa {min} Minuten. Maut und Parken sind inklusive, Sie zahlen bar beim Fahrer.",
     answerNoDist: "Ein privates Taxi von {fromLong} nach {toLong} kostet fest <strong>€{price} pro Auto</strong> in einer Limousine für bis zu 3 Fahrgäste. Maut und Parken sind inklusive, Sie zahlen bar beim Fahrer.",
@@ -72,7 +72,7 @@ const ui = {
     h1: "Taxipreise ab {from}",
     lead: "Festpreise pro Auto ab {fromLong} in die zentralen Stadtteile Istanbuls. Wählen Sie Ihr Ziel, um alle vier Fahrzeuge zu sehen."
   },
-  prices: { title: "Taxipreise Flughafen Istanbul · {brand}", desc: "Alle Festpreise für das Flughafentaxi ab Flughafen Istanbul und Sabiha Gökçen, pro Auto: Limousine, Minivan, V-Klasse und Kleinbus.", h1: "Preise Flughafentaxi", to: "Nach" },
+  prices: { title: "Taxipreise Flughafen Istanbul · Festpreis ab €{min}", desc: "Festpreise für das Flughafentaxi ab Istanbul und Sabiha Gökçen in alle Stadtteile, ab €{min} pro Auto. Kostenlose Stornierung, Barzahlung beim Fahrer.", h1: "Preise Flughafentaxi", to: "Nach" },
   book: {
     title: "Flughafentaxi buchen · {brand}", h1: "Flughafentaxi buchen",
     steps: ["Fahrzeug", "Daten", "Prüfen"],

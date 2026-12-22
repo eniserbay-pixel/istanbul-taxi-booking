@@ -936,7 +936,7 @@ ${ROUTES.filter(([x, y]) => x === a.id || y === a.id).map(([x, y]) => { const to
 </tbody></table></div>`).join("")}
 <h2>${esc(PL.T[lang].more)}</h2><div class="chips">${PL.L.map(x => `<a href="${PL.T[lang].path(x.id)}">${esc(x.name[lang])}</a>`).join("")}</div></div></section>
 <section class="sec ice"><div class="wrap narrow"><h2>${esc(cat[0])}</h2>${faqBlock(faq.map(([q, a]) => [q, esc(a)]))}<p class="fq-rel"><a href="${FQ[lang].path}">${esc(FQ[lang].more)} →</a></p></div></section>`;
-  page({ lang, path: t.paths.prices, alts: ALL(l => I[l].paths.prices), title: fill(t.prices.title, { brand: site.brand }), desc: t.prices.desc, body, ld: [faqLd(faq)] });
+  page({ lang, path: t.paths.prices, alts: ALL(l => I[l].paths.prices), title: fill(t.prices.title, { brand: site.brand, min: minPrice }), desc: fill(t.prices.desc, { min: minPrice }), body, ld: [faqLd(faq)] });
 }
 
 function book(lang) {

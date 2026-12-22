@@ -33,7 +33,7 @@ const ui = {
     airports: "Havalimanları", districts: "İstanbul", port: "Kruvaziyer limanı", choose: "Seçin…", swap: "Değiştir"
   },
   home: {
-    title: "İstanbul Havalimanı Taksi ve Özel Transfer €{min}'dan · {brand}",
+    title: "İstanbul Havalimanı Taksi ve Transfer €{min}'dan · {brand}",
     desc: "{brand} bir İstanbul transfer firmasıdır: İstanbul Havalimanı ve Sabiha Gökçen'den araç başı €{min}'dan başlayan sabit fiyatlı özel transfer. Ödeme şoföre nakit.",
     h1: "İstanbul havalimanı taksi ve özel transfer, <em>sabit fiyatla</em>",
     lead: "{brand} bir İstanbul transfer firmasıdır. Sizi İstanbul Havalimanı (IST) veya Sabiha Gökçen'den (SAW) otelinize özel araçla, araç başı €{min}'dan başlayan fiyatlarla götürürüz. Şoförünüz isminizin yazılı olduğu tabelayla bekler, ödemeyi yolculuk sonunda nakit yaparsınız.",
@@ -61,7 +61,7 @@ const ui = {
   ],
   route: {
     title: "{from} – {to} Taksi · Araç Başı Sabit €{price}",
-    desc: "{from} – {to} özel taksi: araç başı €{price}'dan sabit fiyat, {km} km, yaklaşık {min} dk. İsim tabelası, uçuş takibi, şoföre nakit ödeme.",
+    desc: "{from} – {to} özel taksi: araç başı €{price}'dan sabit fiyat, {km} km, yaklaşık {min} dk. İsim tabelası, ücretsiz iptal, şoföre nakit ödeme.",
     h1: "{from} – {to} taksi",
     answer: "{fromLong} – {toLong} özel taksi, 3 yolcuya kadar sedan ile araç başı sabit <strong>€{price}</strong> tutar. {km} km'lik yol, yoğun saatler dışında yaklaşık {min} dakika sürer. Köprü-otoyol ve otopark dahildir, şoföre nakit ödersiniz.",
     answerNoDist: "{fromLong} – {toLong} özel taksi, 3 yolcuya kadar sedan ile araç başı sabit <strong>€{price}</strong> tutar. Köprü-otoyol ve otopark dahildir, şoföre nakit ödersiniz.",
@@ -81,7 +81,7 @@ const ui = {
     h1: "{from} taksi fiyatları",
     lead: "{fromLong} çıkışlı, İstanbul'un merkezi semtlerine araç başı sabit fiyatlar. Dört aracın fiyatını görmek için varış noktanızı seçin."
   },
-  prices: { title: "İstanbul Havalimanı Taksi Fiyatları · {brand}", desc: "İstanbul Havalimanı ve Sabiha Gökçen çıkışlı tüm sabit havalimanı taksi fiyatları, araç başı: sedan, minivan, V-Class ve minibüs.", h1: "Havalimanı taksi fiyatları", to: "Nereye" },
+  prices: { title: "İstanbul Havalimanı Taksi Fiyatları · Sabit €{min}'dan", desc: "İstanbul Havalimanı ve Sabiha Gökçen'den tüm semtlere sabit taksi fiyatları, araç başı €{min}'dan. Ücretsiz iptal, ödeme şoföre nakit.", h1: "Havalimanı taksi fiyatları", to: "Nereye" },
   book: {
     title: "Havalimanı transferinizi ayırtın · {brand}", h1: "Havalimanı transferinizi ayırtın",
     steps: ["Araç", "Bilgiler", "Onay"],

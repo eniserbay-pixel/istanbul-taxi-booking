@@ -47,7 +47,7 @@ module.exports = {
     ],
     route: {
       title: "{from} Taxi to {to} · Fixed €{price} per Car",
-      desc: "Private taxi from {from} to {to}: fixed price from €{price} per car, {km} km, about {min} min. Name sign, flight tracking, pay the driver in cash.",
+      desc: "Private taxi from {from} to {to}: fixed €{price} per car, {km} km, about {min} min. Driver with name sign, free cancellation, pay in cash.",
       h1: "{from} taxi to {to}",
       answer: "A private taxi from {fromLong} to {toLong} costs a fixed <strong>€{price} per car</strong> in a sedan for up to 3 passengers. The {km} km drive takes about {min} minutes outside rush hour. Tolls and parking are included and you pay the driver in cash.",
       answerNoDist: "A private taxi from {fromLong} to {toLong} costs a fixed <strong>€{price} per car</strong> in a sedan for up to 3 passengers. Tolls and parking are included and you pay the driver in cash.",
@@ -63,11 +63,11 @@ module.exports = {
     },
     hub: {
       title: "{from} Taxi · Fixed Prices to Every District",
-      desc: "Fixed-price private taxi from {from} to Sultanahmet, Taksim, Kadıköy and every central district, from €{price} per car. Name sign and flight tracking.",
+      desc: "Fixed-price private taxi from {from} to Sultanahmet, Taksim, Kadıköy and every central district, from €{price} per car. Name sign and free cancellation.",
       h1: "{from} taxi prices",
       lead: "Fixed prices per car from {fromLong} to Istanbul's central districts. Pick your destination to see all four cars."
     },
-    prices: { title: "Istanbul Airport Taxi Prices · {brand}", desc: "All fixed airport taxi prices from Istanbul Airport and Sabiha Gökçen, per car, for sedan, minivan, V-Class and minibus.", h1: "Airport taxi prices", to: "To" },
+    prices: { title: "Istanbul Airport Taxi Prices · Fixed from €{min} per Car", desc: "Fixed airport taxi prices from Istanbul Airport and Sabiha Gökçen to every district, from €{min} per car. Sedan to minibus, free cancellation, pay in cash.", h1: "Airport taxi prices", to: "To" },
     book: {
       title: "Book your airport taxi · {brand}", h1: "Book your airport taxi",
       steps: ["Car", "Details", "Confirm"],
