@@ -47,6 +47,138 @@ E.besiktas = pr("IST", "besiktas"); E.karakoy = pr("IST", "karakoy");
 
 module.exports = [
   {
+    id: "istanbul-winter",
+    date: "2026-12-29",
+    en: {
+      slug: "istanbul-in-winter-snow-traffic-and-flight-delays",
+      title: "Istanbul in Winter: Snow, Traffic and Flight Delays",
+      desc: `Visiting Istanbul in winter? What snow, rain and wind mean for flights, roads and ferries, how much extra time to allow, and fixed airport rides from €${E.taksim}.`,
+      lead: `Winter is a quiet, good-value time to see Istanbul: fewer crowds at the sights and lower hotel prices. The weather is usually just cool and wet, but a few days each winter bring snow or storms that slow the whole city down. Here is how to plan your airport rides around them.`,
+      body: `<h2>The short answer</h2>
+<p>From December to February Istanbul is mostly grey, rainy and around 5 to 10 °C. Snow falls on only a few days in most winters, usually in January or February, but a heavy snowfall can slow traffic for a day or two and lead airlines to cancel or delay flights. <strong>Check your flight on the day, leave earlier for the airport when the weather is bad, and book a ride whose price does not change with traffic.</strong></p>
+<h2>What winter weather does to travel</h2>
+<ul>
+<li><strong>Snow:</strong> on a heavy snow day, roads that normally take an hour can take two or more, and the city sometimes asks drivers to stay off the roads. Most snow melts within a day or two.</li>
+<li><strong>Rain:</strong> the most common winter weather. It does not stop anything, but traffic is noticeably slower on rainy evenings.</li>
+<li><strong>Strong wind:</strong> storms from the south-west (lodos) or north-east (poyraz) can cancel Bosphorus ferries and some flights. Check before you plan a ferry crossing.</li>
+<li><strong>Fog:</strong> early-morning fog can delay arrivals and departures for a few hours.</li>
+</ul>
+{widget}
+<h2>Arriving in winter</h2>
+<ul>
+<li><strong>Your driver tracks your flight.</strong> If you land late because of the weather, the pickup moves with you, and the first ${E.wait} minutes after landing are free.</li>
+<li><strong>If your flight is cancelled,</strong> write to us on WhatsApp as soon as you know the new flight, and we arrange the new pickup with you.</li>
+<li><strong>The price is fixed when you book.</strong> Snow, rain or a traffic jam does not change it: from <a href="${L.en.ist}">Istanbul Airport</a>, <a href="${L.en.taksim}">Taksim €${E.taksim}</a> and <a href="${L.en.sult}">Sultanahmet €${E.sult}</a>; from <a href="${L.en.saw}">Sabiha Gökçen</a>, <a href="${L.en.kadikoy}">Kadıköy €${E.kadikoy}</a>, per car.</li>
+</ul>
+<h2>Flying out in winter</h2>
+<p>On a normal winter day, leave the centre for Istanbul Airport about three hours before an international flight. When snow or a storm is forecast, add at least an extra hour, and check your airline's app before you leave: on the worst days airlines cancel flights in advance and rebook passengers. Booking your departure ride the day before means you are not looking for a taxi in the snow.</p>
+<h2>A few winter tips</h2>
+<ul>
+<li>Pack a waterproof jacket and shoes with grip: the old city's hills and cobbled streets get slippery in rain and snow.</li>
+<li>Keep the hotel's exact address in your phone; on bad weather days the driver may need to stop a short walk away on steep streets.</li>
+<li>Travelling as a family with luggage? A minivan has room for 6 people and their bags, and a child seat costs €${E.seat}.</li>
+</ul>
+<p>Booking with {brand} takes about a minute: no account and no payment up front. You pay the driver in cash at the end of the ride.</p>
+{widget}`
+    },
+    de: {
+      slug: "istanbul-im-winter-schnee-verkehr-und-flugverspaetungen",
+      title: "Istanbul im Winter: Schnee, Verkehr und Flugverspätungen",
+      desc: `Istanbul im Winter? Was Schnee, Regen und Wind für Flüge, Straßen und Fähren bedeuten, wie viel Zeit Sie einplanen sollten und Festpreise ab €${E.taksim}.`,
+      lead: `Der Winter ist eine ruhige und günstige Zeit für Istanbul: weniger Andrang an den Sehenswürdigkeiten und niedrigere Hotelpreise. Meist ist es nur kühl und nass, aber an einigen Tagen bringen Schnee oder Sturm die ganze Stadt aus dem Takt. So planen Sie Ihre Flughafenfahrten.`,
+      body: `<h2>Kurz gesagt</h2>
+<p>Von Dezember bis Februar ist Istanbul meist grau, regnerisch und etwa 5 bis 10 °C kalt. Schnee fällt in den meisten Wintern nur an wenigen Tagen, meist im Januar oder Februar. Starker Schneefall kann den Verkehr aber für ein bis zwei Tage verlangsamen und zu Flugausfällen oder Verspätungen führen. <strong>Prüfen Sie Ihren Flug am Reisetag, fahren Sie bei schlechtem Wetter früher zum Flughafen und buchen Sie eine Fahrt, deren Preis sich mit dem Verkehr nicht ändert.</strong></p>
+<h2>Was das Winterwetter für die Reise bedeutet</h2>
+<ul>
+<li><strong>Schnee:</strong> an einem starken Schneetag dauert eine Strecke von einer Stunde oft zwei oder mehr, und die Stadt bittet Autofahrer manchmal, zu Hause zu bleiben. Meist taut der Schnee nach ein bis zwei Tagen.</li>
+<li><strong>Regen:</strong> das häufigste Winterwetter. Er stoppt nichts, aber an regnerischen Abenden ist der Verkehr deutlich langsamer.</li>
+<li><strong>Starker Wind:</strong> Stürme aus Südwest (Lodos) oder Nordost (Poyraz) können Bosporus-Fähren und einzelne Flüge ausfallen lassen. Prüfen Sie das vor einer Fährfahrt.</li>
+<li><strong>Nebel:</strong> Morgennebel kann Ankünfte und Abflüge um einige Stunden verzögern.</li>
+</ul>
+{widget}
+<h2>Ankunft im Winter</h2>
+<ul>
+<li><strong>Ihr Fahrer verfolgt Ihren Flug.</strong> Landen Sie wetterbedingt später, verschiebt sich die Abholung mit, und die ersten ${E.wait} Minuten nach der Landung sind kostenlos.</li>
+<li><strong>Wird Ihr Flug gestrichen,</strong> schreiben Sie uns per WhatsApp, sobald Sie den neuen Flug kennen, und wir vereinbaren die neue Abholung mit Ihnen.</li>
+<li><strong>Der Preis steht bei der Buchung fest.</strong> Schnee, Regen oder Stau ändern ihn nicht: ab <a href="${L.de.ist}">Flughafen Istanbul</a> <a href="${L.de.taksim}">Taksim €${E.taksim}</a> und <a href="${L.de.sult}">Sultanahmet €${E.sult}</a>, ab <a href="${L.de.saw}">Sabiha Gökçen</a> <a href="${L.de.kadikoy}">Kadıköy €${E.kadikoy}</a>, pro Fahrzeug.</li>
+</ul>
+<h2>Abflug im Winter</h2>
+<p>An einem normalen Wintertag fahren Sie etwa drei Stunden vor einem internationalen Flug im Zentrum los. Sind Schnee oder Sturm angesagt, planen Sie mindestens eine Stunde mehr ein und prüfen Sie vor der Abfahrt die App Ihrer Airline: an den schlimmsten Tagen streichen Airlines Flüge im Voraus und buchen die Passagiere um. Wer die Fahrt zum Flughafen am Vortag bucht, muss nicht im Schnee nach einem Taxi suchen.</p>
+<h2>Ein paar Wintertipps</h2>
+<ul>
+<li>Packen Sie eine wasserdichte Jacke und rutschfeste Schuhe ein: Die Hügel und Pflasterstraßen der Altstadt werden bei Regen und Schnee glatt.</li>
+<li>Speichern Sie die genaue Hoteladresse im Handy; bei schlechtem Wetter muss der Fahrer in steilen Gassen manchmal ein paar Schritte entfernt halten.</li>
+<li>Als Familie mit Gepäck unterwegs? Ein Minivan bietet Platz für 6 Personen und ihre Koffer, ein Kindersitz kostet €${E.seat}.</li>
+</ul>
+<p>Die Buchung bei {brand} dauert etwa eine Minute: kein Konto, keine Vorauszahlung. Sie zahlen am Ende der Fahrt bar beim Fahrer.</p>
+{widget}`
+    },
+    ru: {
+      slug: "stambul-zimoy-sneg-probki-i-zaderzhki-reysov",
+      title: "Стамбул зимой: снег, пробки и задержки рейсов",
+      desc: `Едете в Стамбул зимой? Что снег, дождь и ветер значат для рейсов, дорог и паромов, сколько времени закладывать и трансфер по фиксированной цене от €${E.taksim}.`,
+      lead: `Зима — спокойное и недорогое время для поездки в Стамбул: меньше людей у достопримечательностей и ниже цены в отелях. Обычно просто прохладно и сыро, но несколько дней за зиму снег или шторм замедляют весь город. Вот как спланировать поездки в аэропорт и из него.`,
+      body: `<h2>Коротко</h2>
+<p>С декабря по февраль в Стамбуле в основном пасмурно, дождливо и около 5–10 °C. Снег в большинство зим выпадает лишь несколько дней, обычно в январе или феврале, но сильный снегопад может на день-два замедлить движение и привести к отменам и задержкам рейсов. <strong>Проверяйте рейс в день поездки, в плохую погоду выезжайте в аэропорт раньше и заказывайте поездку, цена которой не зависит от пробок.</strong></p>
+<h2>Как зимняя погода влияет на поездки</h2>
+<ul>
+<li><strong>Снег:</strong> в сильный снегопад дорога, которая обычно занимает час, может занять два и больше, а город иногда просит водителей не выезжать без необходимости. Обычно снег тает за день-два.</li>
+<li><strong>Дождь:</strong> самая частая зимняя погода. Он ничего не останавливает, но в дождливые вечера движение заметно медленнее.</li>
+<li><strong>Сильный ветер:</strong> штормы с юго-запада (лодос) или северо-востока (поираз) могут отменить паромы через Босфор и часть рейсов. Проверяйте расписание перед переправой.</li>
+<li><strong>Туман:</strong> утренний туман может задержать прилёты и вылеты на несколько часов.</li>
+</ul>
+{widget}
+<h2>Прилёт зимой</h2>
+<ul>
+<li><strong>Водитель следит за вашим рейсом.</strong> Если вы прилетаете позже из-за погоды, подача переносится вместе с рейсом, а первые ${E.wait} минут после посадки бесплатны.</li>
+<li><strong>Если рейс отменили,</strong> напишите нам в WhatsApp, как только узнаете новый рейс, и мы договоримся о новой подаче.</li>
+<li><strong>Цена фиксируется при заказе.</strong> Снег, дождь или пробка её не меняют: из <a href="${L.ru.ist}">аэропорта Стамбула</a> <a href="${L.ru.taksim}">Таксим €${E.taksim}</a> и <a href="${L.ru.sult}">Султанахмет €${E.sult}</a>, из <a href="${L.ru.saw}">Сабиха Гёкчен</a> <a href="${L.ru.kadikoy}">Кадыкёй €${E.kadikoy}</a>, за машину.</li>
+</ul>
+<h2>Вылет зимой</h2>
+<p>В обычный зимний день выезжайте из центра в аэропорт Стамбула примерно за три часа до международного рейса. Если обещают снег или шторм, добавьте как минимум час и проверьте приложение авиакомпании перед выездом: в самые тяжёлые дни авиакомпании отменяют рейсы заранее и пересаживают пассажиров. Если заказать поездку в аэропорт накануне, не придётся искать такси в снегопад.</p>
+<h2>Несколько зимних советов</h2>
+<ul>
+<li>Возьмите непромокаемую куртку и обувь с хорошей подошвой: холмы и брусчатка старого города в дождь и снег становятся скользкими.</li>
+<li>Сохраните точный адрес отеля в телефоне; в плохую погоду на крутых улицах водителю иногда приходится остановиться в нескольких шагах от входа.</li>
+<li>Едете семьёй с багажом? В минивэн помещаются 6 человек с чемоданами, детское кресло стоит €${E.seat}.</li>
+</ul>
+<p>Заказ в {brand} занимает около минуты: без регистрации и без предоплаты. Вы платите водителю наличными в конце поездки.</p>
+{widget}`
+    },
+    ar: {
+      slug: "istanbul-fi-alshita-althalj-walzahma-wataakhur-alrihlat",
+      title: "إسطنبول في الشتاء: الثلج والزحام وتأخر الرحلات",
+      desc: `تزور إسطنبول في الشتاء؟ ماذا يعني الثلج والمطر والرياح للرحلات والطرق والعبّارات، وكم من الوقت تضيف، وتوصيل المطار بسعر ثابت من €${E.taksim}.`,
+      lead: `الشتاء وقت هادئ ومناسب للميزانية لزيارة إسطنبول: زحام أقل في المعالم وأسعار فنادق أقل. الطقس عادة بارد وممطر فقط، لكن أيامًا قليلة كل شتاء تجلب الثلج أو العواصف فتبطئ المدينة كلها. إليك كيف تخطط لتنقلاتك من المطار وإليه.`,
+      body: `<h2>باختصار</h2>
+<p>من ديسمبر إلى فبراير تكون إسطنبول غالبًا غائمة وممطرة وبين 5 و10 درجات تقريبًا. لا يتساقط الثلج إلا في أيام قليلة في معظم فصول الشتاء، غالبًا في يناير أو فبراير، لكن الثلج الكثيف قد يبطئ المرور يومًا أو يومين ويدفع شركات الطيران إلى إلغاء الرحلات أو تأخيرها. <strong>تحقق من رحلتك في يوم السفر، وانطلق إلى المطار أبكر في الطقس السيئ، واحجز توصيلًا لا يتغير سعره مع الزحام.</strong></p>
+<h2>كيف يؤثر طقس الشتاء على التنقل</h2>
+<ul>
+<li><strong>الثلج:</strong> في يوم الثلج الكثيف قد يستغرق طريق الساعة الواحدة ساعتين أو أكثر، وقد تطلب البلدية من السائقين عدم الخروج إلا للضرورة. ويذوب الثلج عادة خلال يوم أو يومين.</li>
+<li><strong>المطر:</strong> أكثر طقس الشتاء شيوعًا. لا يوقف شيئًا، لكن المرور أبطأ بوضوح في الأمسيات الممطرة.</li>
+<li><strong>الرياح القوية:</strong> عواصف الجنوب الغربي (لودوس) أو الشمال الشرقي (بويراز) قد تلغي عبّارات البوسفور وبعض الرحلات الجوية. تحقق قبل التخطيط لعبور بالعبّارة.</li>
+<li><strong>الضباب:</strong> ضباب الصباح الباكر قد يؤخر الوصول والإقلاع بضع ساعات.</li>
+</ul>
+{widget}
+<h2>الوصول في الشتاء</h2>
+<ul>
+<li><strong>يتابع السائق رحلتك.</strong> إذا هبطت متأخرًا بسبب الطقس ينتقل موعد الاستقبال معك، وأول ${E.wait} دقيقة بعد الهبوط مجانية.</li>
+<li><strong>إذا أُلغيت رحلتك،</strong> راسلنا على واتساب فور معرفة الرحلة الجديدة، ونتفق معك على موعد الاستقبال الجديد.</li>
+<li><strong>السعر ثابت عند الحجز.</strong> الثلج أو المطر أو الزحام لا يغيره: من <a href="${L.ar.ist}">مطار إسطنبول</a> إلى <a href="${L.ar.taksim}">تقسيم €${E.taksim}</a> و<a href="${L.ar.sult}">السلطان أحمد €${E.sult}</a>، ومن <a href="${L.ar.saw}">صبيحة كوكجن</a> إلى <a href="${L.ar.kadikoy}">قاضي كوي €${E.kadikoy}</a>، للسيارة.</li>
+</ul>
+<h2>السفر في الشتاء</h2>
+<p>في يوم شتوي عادي انطلق من وسط المدينة إلى مطار إسطنبول قبل نحو ثلاث ساعات من الرحلة الدولية. وإذا كانت التوقعات تشير إلى ثلج أو عاصفة فأضف ساعة على الأقل، وتحقق من تطبيق شركة الطيران قبل الخروج: في أسوأ الأيام تلغي الشركات الرحلات مسبقًا وتعيد حجز الركاب. وحجز رحلة المطار في اليوم السابق يعني أنك لن تبحث عن تاكسي تحت الثلج.</p>
+<h2>نصائح للشتاء</h2>
+<ul>
+<li>احمل معطفًا مقاومًا للماء وحذاءً لا ينزلق: تلال المدينة القديمة وشوارعها المرصوفة تصبح زلقة في المطر والثلج.</li>
+<li>احفظ عنوان الفندق الدقيق في هاتفك؛ ففي الطقس السيئ قد يضطر السائق إلى التوقف على بعد خطوات في الشوارع المنحدرة.</li>
+<li>مسافر مع العائلة والأمتعة؟ تتسع الميني فان لـ6 أشخاص مع حقائبهم، ومقعد الطفل بـ€${E.seat}.</li>
+</ul>
+<p>يستغرق الحجز مع {brand} دقيقة تقريبًا: بدون حساب وبدون دفع مسبق. وتدفع للسائق نقدًا في نهاية الرحلة.</p>
+{widget}`
+    }
+  },
+  {
     id: "saw-taxi-prices",
     date: "2026-12-15",
     en: {
