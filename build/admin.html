@@ -4362,7 +4362,7 @@ dialog.bl-dlg::backdrop { background: rgba(15, 27, 45, .45); }
         '<div><label class="f">Toplam tutar *</label><input class="in" type="number" min="0" step="0.01" name="total" value="' + esc(b.total || "") + '" required></div>' +
         '<div><label class="f">Para birimi</label><select class="in" name="currency">' + Object.keys(CUR).map(function (k) { return '<option' + (b.currency === k ? " selected" : "") + '>' + k + '</option>'; }).join("") + '</select></div>' +
         '<div><label class="f">Ödeme şekli</label><select class="in" name="payment">' + Object.keys(PAY).map(function (k) { return '<option value="' + k + '"' + (b.payment === k ? " selected" : "") + '>' + PAY[k] + '</option>'; }).join("") + '</select></div>' +
-      '</div><div style="margin-top:12px"' + (offer ? ' hidden' : '') + '><label class="f">İç not</label><textarea class="in" rows="2" name="adminNote" placeholder="Sadece panelde görünür">' + esc(b.adminNote) + '</textarea></div></section>' +
+      '</div><p class="m" id="sumwarn" role="status" style="color:var(--amber);font-weight:600;margin:10px 0 0" hidden></p><div style="margin-top:12px"' + (offer ? ' hidden' : '') + '><label class="f">İç not</label><textarea class="in" rows="2" name="adminNote" placeholder="Sadece panelde görünür">' + esc(b.adminNote) + '</textarea></div></section>' +
       (offer ? '<section class="card pad"><h2>Müşteriye mesaj</h2><label class="f" for="offermsg">Değişikliğin nedeni, e-postada görünür (müşterinin dilinde ya da İngilizce yazın)</label><textarea class="in" rows="3" id="offermsg" placeholder="Örn. Bu saatte Standart araç kalmadı, aynı fiyata Van önerebiliriz">' + esc(b.proposal && b.proposal.message || "") + '</textarea>' +
         (b.customer.email ? '<p class="m" style="margin:8px 0 0">Gönderilecek adres: ' + esc(b.customer.email) + ' · Dil: ' + esc((b.lang || "en").toUpperCase()) + '</p>' : '<p class="err">Müşterinin e-posta adresi yok; değişiklik e-postayla gönderilemez.</p>') + '</section>' : '') +
       '<div id="ferr" class="err" hidden></div>' +
@@ -4371,15 +4371,30 @@ dialog.bl-dlg::backdrop { background: rgba(15, 27, 45, .45); }
     bindTrav(form);
     form.querySelector("[data-trv]").addEventListener("input", function () { syncPax(form); });
     form.querySelector("[data-trv]").addEventListener("change", function () { syncPax(form); });
-    var totalTouched = edit || offer || !!lead;
+    // the leg prices added up (a tour: its own price)
+    function legSum() { return Math.round(((+form.a_price.value || 0) + ($("hasret").checked ? (+form.b_price.value || 0) : 0)) * 100) / 100; }
+    // An edit keeps following the leg prices while the saved total is their sum, so a leg's price changed here
+    // changes the total too: the invoice, the voucher and the Transfer3E panel use the total (a 50 € transfer typed
+    // as 60 € in its Tutar field kept 50 € on the invoice)
+    var totalTouched = (edit && !(legSum() > 0 && Math.abs(legSum() - (+b.total || 0)) < 0.005)) || offer || !!lead;
     $("hasret").addEventListener("change", function () { $("retbox").hidden = !this.checked; sumPrices(); });
-    form.total.addEventListener("input", function () { totalTouched = true; });
+    form.total.addEventListener("input", function () { totalTouched = true; checkSum(); });
+    form.currency.addEventListener("change", function () { checkSum(); });
     function sumPrices() {
-      if (totalTouched) return;
-      var s = (+form.a_price.value || 0) + ($("hasret").checked ? (+form.b_price.value || 0) : 0);
-      form.total.value = s || "";
+      if (!totalTouched) { var s = legSum(); form.total.value = s || ""; }
+      checkSum();
+    }
+    // leg prices that do not add up to the total: said under the total, with a button that sets it to their sum
+    function checkSum() {
+      var s = legSum(), t = +form.total.value || 0, w = $("sumwarn"), c = form.currency.value;
+      w.hidden = !(s > 0 && Math.abs(s - t) >= 0.005);
+      if (w.hidden) return;
+      w.innerHTML = "Tutarların toplamı " + esc(money(s, c)) + ", toplam tutar " + esc(money(t, c)) + ". Fatura, voucher ve Transfer3E paneli toplam tutarı kullanır. " +
+        '<button type="button" class="btn btn-s" id="sumfix">Toplamı ' + esc(money(s, c)) + ' yap</button>';
+      $("sumfix").addEventListener("click", function () { form.total.value = s; totalTouched = false; checkSum(); });
     }
     form.querySelectorAll("[data-price]").forEach(function (i) { i.addEventListener("input", sumPrices); });
+    checkSum();
     // A return leg defaults to the reverse route
     form.querySelectorAll("select[data-place]").forEach(function (sel) {
       sel.addEventListener("change", function () {
