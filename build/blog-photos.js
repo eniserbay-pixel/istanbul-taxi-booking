@@ -8,6 +8,9 @@
 const A = (en, tr, ru, de, fr, it, nl, ar) => ({ en, tr, ru, de, fr, it, nl, ar });
 const A4 = (en, ru, de, ar) => ({ en, ru, de, ar });
 const BODY = {
+  "istanbul-winter": [
+    { at: 1, px: 28431073, alt: A4("Ferry at the Kadıköy pier on the Asian side of Istanbul", "Паром у причала Кадыкёй на азиатской стороне Стамбула", "Fähre am Anleger Kadıköy auf der asiatischen Seite Istanbuls", "عبّارة عند رصيف قاضي كوي في الجانب الآسيوي من إسطنبول") },
+    { at: 3, px: 8654406, alt: A4("Plane taking off into the night sky", "Самолёт взлетает в ночное небо", "Flugzeug startet in den Nachthimmel", "طائرة تقلع في سماء الليل") }],
   "saw-taxi-prices": [
     { at: 1, px: 28431073, alt: A4("Ferry at the Kadıköy pier on the Asian side of Istanbul", "Паром у причала Кадыкёй на азиатской стороне Стамбула", "Fähre am Anleger Kadıköy auf der asiatischen Seite Istanbuls", "عبّارة عند رصيف قاضي كوي في الجانب الآسيوي من إسطنبول") },
     { at: 4, px: 19260522, alt: A4("Yellow taxi on a street in Istanbul", "Жёлтое такси на улице Стамбула", "Gelbes Taxi in einer Straße in Istanbul", "سيارة أجرة صفراء في أحد شوارع إسطنبول") }],
@@ -53,6 +56,8 @@ const BODY = {
     { at: 4, px: 20777847, alt: A("Airport signs seen through the car windscreen", "Araç ön camından havalimanı tabelaları", "Указатели аэропорта через лобовое стекло", "Flughafenschilder durch die Windschutzscheibe", "Panneaux de l'aéroport vus à travers le pare-brise", "Cartelli dell'aeroporto visti dal parabrezza", "Luchthavenborden gezien door de voorruit", "لافتات المطار من خلف زجاج السيارة") }]
 };
 module.exports = {
+  "istanbul-winter": { px: 30911274, alt: {
+    en: "Taxis in rainy night traffic in Istanbul", ru: "Такси в дождливом ночном потоке Стамбула", de: "Taxis im regnerischen Nachtverkehr in Istanbul", ar: "سيارات أجرة في زحام ليلي ممطر في إسطنبول" } },
   "saw-taxi-prices": { px: 11384934, alt: {
     en: "Taxis waiting at an Istanbul airport arrivals kerb at night", tr: "Gece İstanbul'da havalimanı geliş katında bekleyen taksiler", ru: "Такси ждут у выхода прилёта в аэропорту Стамбула ночью", de: "Taxis warten nachts vor der Ankunftshalle eines Istanbuler Flughafens", fr: "Taxis attendant de nuit devant les arrivées d'un aéroport d'Istanbul", it: "Taxi in attesa di notte agli arrivi di un aeroporto di Istanbul", nl: "Taxi's wachten 's nachts bij de aankomsthal van een luchthaven in Istanbul", ar: "سيارات أجرة تنتظر ليلاً عند صالة الوصول في أحد مطارات إسطنبول" } },
   "new-year-transport": { px: 11929367, alt: {
