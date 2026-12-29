@@ -810,7 +810,8 @@ function mapPage() {
   const cats = `<section class="sec" id="categories"><div class="wrap"><h2>${M.IT.catH}</h2><p class="sub">${M.IT.catLead}</p><div class="tc-grid">${POI.CATS.map(c => {
     const list = c.id === "sights" ? M.SIGHTS : POI.ITEMS[c.id], zs = new Set(list.map(x => x.d || x.zone).filter(Boolean));
     const low = Math.min(...list.filter(x => x.zone).map(x => sedan(closer(x.zone) || "IST", x.zone)));
-    return `<a class="tc tc-${c.pin}" href="${POI.path(c.slug)}"><i aria-hidden="true"></i><h3>${esc(c.nav)}</h3><p>${esc(fill(M.IT.catCount, { n: list.length, a: zs.size, one: c.one }))}</p><p class="tc-eg">${list.slice(0, 4).map(x => esc(x.n)).join(" · ")}</p><span class="more">${esc(fill(M.IT.catFrom, { p: low }))} →</span></a>`;
+    const cv = c.cover ? `<img class="tc-img${c.cover.fit ? " tc-fit" : ""}" src="${c.cover.src}" alt="${esc(c.cover.alt)}" width="${c.cover.w}" height="${c.cover.h}" loading="lazy" decoding="async">` : `<span class="tc-img tc-noimg" aria-hidden="true"></span>`;
+    return `<a class="tc tc-${c.pin}" href="${POI.path(c.slug)}">${cv}<i aria-hidden="true"></i><h3>${esc(c.nav)}</h3><p>${esc(fill(M.IT.catCount, { n: list.length, a: zs.size, one: c.one }))}</p><p class="tc-eg">${list.slice(0, 4).map(x => esc(x.n)).join(" · ")}</p><span class="more">${esc(fill(M.IT.catFrom, { p: low }))} →</span></a>`;
   }).join("")}</div></div></section>`;
   const td = (a, z) => { const d = dist(a, z); return d ? fill(X.cell, { km: d[0], min: d[1], p: sedan(a, z) }) : "–"; };
   const table = `<section class="sec ice"><div class="wrap"><h2>${X.tableH}</h2><p class="sub">${X.tableLead}</p><div class="tbl-wrap"><table class="tbl tm-tbl"><thead><tr>${X.cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>
@@ -883,7 +884,7 @@ function mapCategory(c) {
   const dHead = d => { const p = ["IST", "SAW"].map(a => [a, dLow(d, a)]); return `<h3 class="sg-h" id="in-${d.id}">${esc(d.n)} <small>${X.card.side[d.side]} · ${p[0][1] ? p.map(([a, v]) => `${a} ${fill(IT.fromP, { p: v })}`).join(" · ") : IT.onReq}</small></h3><p class="sub pi-d">${esc(d.about)}</p>`; };
   const item = x => hotels ? hotelItem(x) : sights
     ? `<article class="sg" id="${anchor(x)}">${img(x)}<div class="sg-t"><h3>${esc(x.n)}</h3><p>${esc(x.about)}</p><p class="sg-tip"><strong>${M.ST.tip}:</strong> ${esc(x.tip)}</p>${prices(x)}${acts(x)}${x.px ? `<p class="sg-cr"><a href="https://www.pexels.com/photo/${x.px}/" rel="noopener nofollow">${M.ST.credit}</a></p>` : ""}</div></article>`
-    : `<article class="pi pi-${c.pin}" id="${anchor(x)}"><h3>${esc(x.n)}</h3><p class="pi-ar">${esc(x.area)}</p><p class="pi-n"><strong>${esc(c.tipL)}:</strong> ${esc(x.note)}</p>${prices(x)}${acts(x)}</article>`;
+    : `<article class="pi pi-${c.pin}" id="${anchor(x)}">${POI.PHOTOS[x.id] ? `<img class="pi-img" src="/img/places/${x.id}.webp" alt="${esc(POI.PHOTOS[x.id])}" width="640" height="420" loading="lazy" decoding="async">` : ""}<h3>${esc(x.n)}</h3><p class="pi-ar">${esc(x.area)}</p><p class="pi-n"><strong>${esc(c.tipL)}:</strong> ${esc(x.note)}</p>${prices(x)}${acts(x)}</article>`;
   const groupH = zid => zid ? `<h3 class="sg-h" id="in-${Z(zid).slug}">${esc(Z(zid).name.en)} <small>${X.card.side[M.POS[zid].side]} · ${fill(IT.fromP, { p: sedan(closer(zid) || "IST", zid) })}</small></h3>` : `<h3 class="sg-h" id="in-outside">${IT.outside}</h3><p class="sub small">${IT.outsideP}</p>`;
   const chips = hotels
     ? ["e", "a"].map(sd => `<nav class="chips pi-jump" aria-label="${IT.jump} · ${X.card.side[sd]}"><b>${X.card.side[sd]}:</b> ${HD.filter(d => d.side === sd).map(d => `<a href="#in-${d.id}">${esc(d.n)} <small>${list.filter(x => x.d === d.id).length}</small></a>`).join("")}</nav>`).join("\n")
@@ -917,7 +918,7 @@ ${others}
 <section class="cta"><div class="wrap"><h2>${X.ctaH}</h2><p>${X.ctaP}</p><a class="btn btn-k" href="${t.paths.book}">${t.nav.book}</a></div></section>`;
   const ld = [
     { "@context": "https://schema.org", "@type": "ItemList", name: c.h1, url: URL_ + path, numberOfItems: list.length, itemListElement: list.map((x, i) => ({ "@type": "ListItem", position: i + 1, item: {
-      "@type": c.kind, name: x.n, description: x.about || x.note, url: URL_ + path + "#" + anchor(x), ...(x.px ? { image: URL_ + `/img/sights/${x.id}.webp` } : {}),
+      "@type": c.kind, name: x.n, description: x.about || x.note, url: URL_ + path + "#" + anchor(x), ...(x.px ? { image: URL_ + `/img/sights/${x.id}.webp` } : POI.PHOTOS[x.id] ? { image: URL_ + `/img/places/${x.id}.webp` } : {}),
       ...(x.area ? { address: { "@type": "PostalAddress", addressLocality: x.d ? dName(x.d) : x.area, addressRegion: "Istanbul", addressCountry: "TR" } } : {}),
       geo: { "@type": "GeoCoordinates", latitude: x.at[0], longitude: x.at[1] }, containedInPlace: { "@type": "City", name: "Istanbul" } } })) },
     faqLd(faq), crumbs([[site.brand, t.paths.home], [X.nav, X.path], [c.nav, path]])
