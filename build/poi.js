@@ -8,31 +8,34 @@
 
 const CATS = [
   {
-    id: "sights", slug: "sights", kind: "TouristAttraction", pin: "sight", nav: "Sights", one: "sight",
+    id: "sights", slug: "sights", cover: { src: "/img/sights/hagia-sophia.webp", alt: "Hagia Sophia in Sultanahmet", w: 640, h: 420 }, kind: "TouristAttraction", pin: "sight", nav: "Sights", one: "sight",
     title: "Istanbul Sights Map · Airport Transfer Prices to Every Landmark",
     desc: "Istanbul's main sights by area on a map: Hagia Sophia, Topkapı, Galata Tower, Dolmabahçe and more, with a short guide and fixed transfer prices from both airports.",
     h1: "Istanbul sights on the map, with transfer prices",
     lead: "The landmarks most visitors come for, grouped by the area they are in. Tap a sight to see where it is, read a short guide and get the fixed price of a private transfer from Istanbul Airport or Sabiha Gökçen to its door.",
     intro: [
       "Most of Istanbul's famous sights sit inside a few square kilometres of the Old City, so the area you stay in matters more than the sight itself. Hagia Sophia, the Blue Mosque, Topkapı Palace and the Basilica Cistern are a few minutes' walk apart; the Bosphorus palaces and the Asian side need a car, a ferry or a tram ride.",
-      "Pick an airport above the map to compare: the Old City is closer to Istanbul Airport by road, while Kadıköy, Üsküdar and the Princes' Islands ferry piers are nearer Sabiha Gökçen."
+      "Pick an airport above the map to compare: the Old City is closer to Istanbul Airport by road, while Kadıköy, Üsküdar and the Princes' Islands ferry piers are nearer Sabiha Gökçen.",
+      "Plan the big sights for the morning: queues at Hagia Sophia, Topkapı Palace and the Basilica Cistern are shortest at opening time, and the Old City's streets are calmer before the tour groups arrive. Many mosques close to visitors for about an hour at each prayer time, longest at Friday noon, so keep those for another slot that day."
     ],
     tipL: "Tip", listH: "Sights by area",
     faq: [
       ["Can the driver drop us right at Hagia Sophia or the Blue Mosque?", "Cars can stop on the streets around Sultanahmet Square, a short walk from both. The square itself is closed to traffic, so the driver drops you at the nearest point the police allow and shows you the way."],
       ["Can we stop at a sight on the way from the airport to the hotel?", "Yes. A short photo stop on the route is free; a longer visit with the driver waiting is charged as waiting time. Write it in the booking note so the right car and time are planned."],
+      ["Can we hire a car with driver for a day of sightseeing?", "Yes. A city tour with a driver takes you from sight to sight at your pace: the car waits while you visit and you never look for a taxi or a parking space. Book it as a tour or ask for hourly hire on WhatsApp."],
       ["Which airport is better for a trip focused on the Old City?", "Istanbul Airport (IST) is usually the shorter drive to Sultanahmet and Taksim. Sabiha Gökçen (SAW) is closer to the Asian side; both have the same fixed price for the whole car."]
     ]
   },
   {
-    id: "hotels", slug: "hotels", kind: "Hotel", pin: "hotel", nav: "Hotels", one: "hotel",
+    id: "hotels", slug: "hotels", cover: { src: "/img/blog/where-to-stay-480.webp", alt: "Galata Tower above the rooftops of Karaköy and Beyoğlu", w: 480, h: 320 }, kind: "Hotel", pin: "hotel", nav: "Hotels", one: "hotel",
     title: "Istanbul Hotel Transfers · Airport Prices by District",
     desc: "Istanbul hotels in 22 districts, from Fatih and Taksim to Pendik and Tuzla, with the lowest transfer price from Istanbul Airport and Sabiha Gökçen.",
     h1: "Istanbul hotel transfers by district",
     lead: "Find your hotel by district, from Fatih and Beşiktaş to Kadıköy, Pendik and Tuzla, and see the lowest fixed price from Istanbul Airport and Sabiha Gökçen to its door. Tap a hotel to open the transfer widget with it already filled in.",
     intro: [
       "Hotel transfers are priced by the area the hotel is in, not by the hotel. Every hotel in Sultanahmet has the same fixed price from the airport, and so does every hotel on the Beşiktaş shore of the Bosphorus. The price is per car, with luggage, tolls and up to an hour's waiting after landing included; the price shown under each hotel is the lowest, for a sedan, and the widget shows the minivan, V-Class and minibus too.",
-      "Which airport? Hotels in Arnavutköy, Sarıyer, Kağıthane and Şişli are nearer Istanbul Airport; Pendik, Tuzla, Kartal, Maltepe and Ataşehir are a short drive from Sabiha Gökçen. The closer airport is ticked under every hotel. Arriving late? The driver tracks your flight, waits in the arrivals hall with a name sign and takes you to the hotel's door."
+      "Which airport? Hotels in Arnavutköy, Sarıyer, Kağıthane and Şişli are nearer Istanbul Airport; Pendik, Tuzla, Kartal, Maltepe and Ataşehir are a short drive from Sabiha Gökçen. The closer airport is ticked under every hotel. Arriving late? The driver tracks your flight, waits in the arrivals hall with a name sign and takes you to the hotel's door.",
+      "Check-in at most Istanbul hotels is from about 14:00 and check-out around 12:00. If you land in the morning, the hotel will usually keep your luggage until the room is ready; for a late flight home, ask to leave the bags at reception and book the pick-up from the hotel at the time that suits your flight, not your check-out."
     ],
     tipL: "Arrival note", listH: "Hotels by district",
     other: "Hotel not on the list? Every hotel in the same area has the same fixed price: pick its area in the booking form and type the hotel's name.",
@@ -41,41 +44,46 @@ const CATS = [
       ["Why do some districts say price on request?", "Those districts are outside our fixed-price zones. We drive there every day: send the hotel and your flight on WhatsApp and we reply with a fixed price for the whole car."],
       ["Will the driver find a hotel in the Old City's small streets?", "Yes. Our drivers know the Sultanahmet and Galata hotels; where a lane is too narrow or closed to cars, they stop at the nearest corner and carry the luggage to the reception."],
       ["Can I book the transfer back to the airport from my hotel?", "Yes. Use the ↔ button in the price card or book a return with the arrival; the price is the same both ways and a return booked together is 10% cheaper."],
+      ["Can we stop at a second hotel on the way?", "Yes, if two parts of your group stay at different hotels. Write both addresses in the booking note; a stop in the same area costs nothing extra, a stop in another area is priced on request."],
       ["Do hotels charge for a transfer they book for me?", "Many hotels book an outside transfer and add a margin. Booking directly gives you the fixed price shown here, paid to the driver in cash or by card."]
     ]
   },
   {
-    id: "malls", slug: "shopping-malls", kind: "ShoppingCenter", pin: "mall", nav: "Shopping malls", one: "mall",
+    id: "malls", slug: "shopping-malls", cover: { src: "/img/sights/istiklal-avenue.webp", alt: "Shops on İstiklal Avenue", w: 640, h: 420 }, kind: "ShoppingCenter", pin: "mall", nav: "Shopping malls", one: "mall",
     title: "Istanbul Shopping Malls Map · Transfer Prices from the Airports",
     desc: "Istanbul's big shopping malls on a map: İstinye Park, Zorlu Center, Kanyon, Emaar Square and more, with fixed private transfer prices from both airports.",
     h1: "Istanbul shopping malls on the map",
     lead: "Where Istanbul's big shopping malls are, what each is known for and what a private transfer costs from Istanbul Airport or Sabiha Gökçen. Handy for a shopping day, a stop with luggage before a late flight or a group with many bags.",
     intro: [
       "The largest malls sit along the city's business axis on the European side (Levent, Maslak, Şişli) and around Ataşehir on the Asian side, rather than in the historic centre. Most open from 10:00 to 22:00 every day and have a taxi and drop-off bay at the main entrance.",
-      "A shopping day often ends with more luggage than it started: a minivan or a Mercedes V-Class has room for the bags, and the driver can wait at the mall while you shop and take you on to the airport."
+      "A shopping day often ends with more luggage than it started: a minivan or a Mercedes V-Class has room for the bags, and the driver can wait at the mall while you shop and take you on to the airport.",
+      "Each mall has a character of its own: İstinye Park and Zorlu Center for international luxury brands and restaurants, Kanyon and Akmerkez for business-district shopping close to the hotels of Levent and Etiler, Cevahir and Mall of Istanbul for size and family entertainment, and outlet centres such as Olivium for discounts. Weekends and evenings are the busiest, and traffic around the European-side malls is heavy from about 17:00 on weekdays."
     ],
     tipL: "Good to know", listH: "Malls by area",
     faq: [
       ["Can the driver wait at the mall and then take us to the airport?", "Yes. Book the transfer from your hotel to the mall and on to the airport, or ask for waiting time in the booking note. The car waits in the mall's car park."],
       ["Which mall is closest to Istanbul Airport?", "On the European side, the malls of Bakırköy and Ataköy and Mall of Istanbul in Başakşehir are the nearest by road to IST. On the Asian side, Viaport Asia is close to Sabiha Gökçen."],
+      ["Is there room in the car for big shopping bags and boxes?", "Tell us what you bought when you book. A sedan has room for a couple of suitcases; a minivan or V-Class takes large bags and boxes, and a minibus suits a group with a lot of shopping."],
       ["Is there tax-free shopping in Istanbul malls?", "Yes, for visitors from outside Turkey, at shops with the Tax Free sign. Ask for the form at the till and have it stamped at the airport before check-in; allow extra time for it."]
     ]
   },
   {
-    id: "hospitals", slug: "hospitals", kind: "Hospital", pin: "hospital", nav: "Private hospitals", one: "hospital",
+    id: "hospitals", slug: "hospitals", cover: { src: "/img/vclass.webp", alt: "Our Mercedes V-Class, roomy for a patient, a companion and a folded wheelchair", w: 760, h: 390, fit: "contain" }, kind: "Hospital", pin: "hospital", nav: "Private hospitals", one: "hospital",
     title: "Istanbul Private Hospitals Map · Patient Airport Transfers",
     desc: "Istanbul's private hospitals for international patients on a map, with fixed airport transfer prices, roomy cars for a wheelchair and help for the companion.",
     h1: "Airport transfers to Istanbul's private hospitals",
     lead: "Coming to Istanbul for treatment? Find your hospital on the map, see the fixed transfer price from Istanbul Airport or Sabiha Gökçen and book a car with room for a wheelchair, a companion and the luggage of a longer stay.",
     intro: [
       "Istanbul's private hospitals with international patient departments are spread across both sides of the city: Şişli, Maslak and Nişantaşı on the European side, Altunizade, Kozyatağı and Ataşehir on the Asian side, and a group near the old airport in Bakırköy and Yeşilköy. Many patients fly into the airport closer to their hospital to keep the ride short.",
-      "Tell us in the booking note if the patient uses a wheelchair or needs help walking: we send a minivan or a V-Class with a low step and room for a folded wheelchair, and the driver helps from the arrivals hall to the hospital's entrance. For a stretcher or medical care on the way, book a medical ambulance through the hospital instead."
+      "Tell us in the booking note if the patient uses a wheelchair or needs help walking: we send a minivan or a V-Class with a low step and room for a folded wheelchair, and the driver helps from the arrivals hall to the hospital's entrance. For a stretcher or medical care on the way, book a medical ambulance through the hospital instead.",
+      "Most international patient departments give you a coordinator who sends the appointment time and the hospital entrance to use. Share these with us when you book: the driver drops you at the right door, and for check-ups, dental or hair treatments that take several visits we can plan all the rides between hotel and clinic in one booking."
     ],
     tipL: "Patient note", listH: "Hospitals by area",
     faq: [
       ["Can you take a patient in a wheelchair?", "Yes, if the patient can move from the wheelchair to a seat. A minivan or V-Class carries a folded wheelchair and the companions' luggage. We do not provide stretcher or medical transport."],
       ["Can the driver take us between the hotel and the hospital during treatment?", "Yes. Book each ride separately or write the dates in the note for a set of transfers. Within the same price zone a short ride is priced on request."],
       ["The hospital arranges a free transfer. Why book one?", "Some hospitals include one; others charge for it or share a car. A private transfer leaves when you land, waits if the flight is late and takes the patient straight to the door."],
+      ["Can the driver wait during a short appointment?", "Yes. For a check-up or a short treatment the driver can wait and take you back to the hotel; the waiting time is added to the price. For a long day at the hospital it is usually cheaper to book two separate rides."],
       ["Which airport is closer to my hospital?", "Pick your hospital above: the widget shows the price and drive time from both. As a rule, Asian-side hospitals are closer to Sabiha Gökçen and European-side ones to Istanbul Airport."]
     ]
   },
@@ -87,29 +95,33 @@ const CATS = [
     lead: "The home grounds of Galatasaray, Fenerbahçe and Beşiktaş and the city's big indoor arenas, on the map with the fixed transfer price from both airports. For fans flying in for a match, a team on tour or a group heading to a final.",
     intro: [
       "Istanbul's three big football clubs play on three different sides of the city: Beşiktaş on the Bosphorus shore in Dolmabahçe, Galatasaray in Seyrantepe north of the business district and Fenerbahçe in Kadıköy on the Asian side. Roads around each stadium close or slow down from about two hours before kick-off.",
-      "On match day we drop you at the nearest open point and agree a pick-up spot away from the crowds for the way back. Groups of fans travel best in a minibus with one booking, one driver and one meeting point."
+      "On match day we drop you at the nearest open point and agree a pick-up spot away from the crowds for the way back. Groups of fans travel best in a minibus with one booking, one driver and one meeting point.",
+      "The big indoor arenas host basketball, volleyball, concerts and shows all year: Ülker Sports Arena on the Asian side, Sinan Erdem Dome near the old airport and Volkswagen Arena in Maslak. Concert crowds leave all at once, so the same rule applies: agree a pick-up point a few streets away and a time a little after the end."
     ],
     tipL: "Match day", listH: "Venues by area",
     faq: [
       ["How close can the car get to the stadium on match day?", "Police close the streets around the stadium before the match. The driver drops you at the last open point, usually a 5 to 15 minute walk, and tells you where to meet after the final whistle."],
       ["Can you pick us up after the match?", "Yes. Book the return with a time about 45 minutes after the end of the match; the driver waits at the agreed point. Leaving straight away usually means sitting in the crowd's traffic."],
+      ["Is it safe to wear club colours in the car?", "Yes, our drivers take fans of every team. On derby days we advise keeping scarves and shirts inside until you reach your own fans' entrance, as stadium security also asks."],
       ["Do you take teams and large fan groups?", "Yes. A minibus seats up to 16 with luggage; for bigger groups we send several cars that travel together. Send the group size and flight details on WhatsApp for a quote."]
     ]
   },
   {
-    id: "ports", slug: "ports-marinas", kind: "BoatTerminal", pin: "port", nav: "Ports & marinas", one: "pier",
+    id: "ports", slug: "ports-marinas", cover: { src: "/img/sights/galataport.webp", alt: "Galataport cruise port on the Bosphorus", w: 640, h: 420 }, kind: "BoatTerminal", pin: "port", nav: "Ports & marinas", one: "pier",
     title: "Istanbul Ports, Piers & Marinas Map · Cruise and Boat Transfers",
     desc: "Galataport cruise terminal, Bosphorus ferry piers and Istanbul's yacht marinas on a map, with fixed transfer prices from both airports for cruises and boats.",
     h1: "Istanbul ports, piers and marinas",
     lead: "Galataport's cruise terminal, the ferry piers for the Bosphorus and the Princes' Islands and the city's yacht marinas, with the fixed transfer price from Istanbul Airport and Sabiha Gökçen. For cruise passengers, yacht charters and private boat tours.",
     intro: [
       "Cruise ships dock at Galataport in Karaköy, in the heart of the city. Bosphorus cruises and private boats leave from piers along both shores, and the yacht marinas sit on the Marmara coast at Ataköy, Kalamış and further east towards Pendik.",
-      "A boat day fixes the time you must be at the pier, so allow for traffic: we plan the pick-up from the boarding time and the driver tracks delays. Crews and charter guests can bring heavy luggage and provisions; tell us and we send a car with room for it."
+      "A boat day fixes the time you must be at the pier, so allow for traffic: we plan the pick-up from the boarding time and the driver tracks delays. Crews and charter guests can bring heavy luggage and provisions; tell us and we send a car with room for it.",
+      "Arriving on a cruise and flying home the same day? Disembarkation usually starts early in the morning; the driver waits at the terminal exit, and from Galataport to Istanbul Airport takes about an hour outside rush hour. For a late flight, a short city tour with your luggage in the car fills the hours in between."
     ],
     tipL: "Boarding tip", listH: "Ports and marinas by area",
     faq: [
       ["How early should we be at Galataport for a cruise?", "Cruise lines usually open check-in three to four hours before departure. Plan to arrive at the time on your boarding pass; we time the pick-up from your hotel or the airport to it."],
       ["Where do Bosphorus cruises and Princes' Islands ferries leave from?", "Public Bosphorus cruises leave from Eminönü; private boat tours from Kuruçeşme, Ortaköy, Bebek and Karaköy. Ferries to the Princes' Islands leave from Kabataş, Eminönü and Bostancı."],
+      ["Can you take us from the airport straight to a boat tour?", "Yes. Give us the pier and the boarding time; we plan the pick-up from your flight's landing time and keep the luggage in the car if you are going on to the hotel afterwards, or drop it at the hotel first."],
       ["Can you meet us at a marina after a yacht charter?", "Yes. Give us the marina, the boat's name and the expected time; the driver waits at the marina gate and tracks delays by phone or WhatsApp."]
     ]
   }
@@ -303,4 +315,11 @@ const HOTEL_DISTRICTS = [
   { id: "tuzla", n: "Tuzla", side: "a", about: "Istanbul's eastern edge: shipyards, the marina and the Istanbul Park circuit. Hotels here mostly host business and event guests." }
 ];
 
-module.exports = { CATS, ITEMS, HOTEL_DISTRICTS, path: slug => "/istanbul-transfer-map/" + slug };
+// Photos of individual places: public/img/places/<id>.webp (640x420); alt says what the photo shows
+const PHOTOS = {
+  "galataport-terminal": "Galataport cruise port on the Bosphorus",
+  "kadikoy-pier": "Ferry at the Kadıköy pier",
+  "ortakoy-kurucesme": "Ortaköy Mosque next to the Ortaköy pier",
+  "uskudar-pier": "Maiden's Tower off the Üsküdar shore at sunset"
+};
+module.exports = { CATS, ITEMS, PHOTOS, HOTEL_DISTRICTS, path: slug => "/istanbul-transfer-map/" + slug };
