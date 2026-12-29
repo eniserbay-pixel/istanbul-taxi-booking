@@ -121,7 +121,7 @@ ${o.alts ? (o.hl || LANGS).map(l => `<link rel="alternate" hreflang="${l}" href=
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.desc)}"><meta property="og:url" content="${URL_}${o.path}"><meta property="og:image" content="${URL_}${o.og || "/img/og.png"}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000"><link rel="icon" href="/img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/img/icon-192.png">
 ${o.noindex ? '<meta name="robots" content="noindex">' : ""}
-<link rel="stylesheet" href="/assets/site.css?v=${ver}">
+<link rel="preload" href="/fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v=${ver}">
 ${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x)}</script>`).join("\n")}
 </head><body>`;
   const p = t.paths;
