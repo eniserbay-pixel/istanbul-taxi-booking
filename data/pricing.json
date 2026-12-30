@@ -566,6 +566,7 @@
  "rules": {
   "returnDiscountPct": 10,
   "childSeat": 10,
+  "cardFeePct": 5,
   "freeWaitMin": 60,
   "peak": {
    "IST": {

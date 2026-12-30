@@ -70,6 +70,8 @@
     var seats = (b.childSeats || 0) * P.rules.childSeat * (b.ret ? 2 : 1);
     return { out: out, back: back, seats: seats, total: out + back + seats };
   }
+  // Card payments add rules.cardFeePct (5%) to the total, to the cent; the card is charged in TRY via a payment link
+  function withCard(P, total) { var f = (P.rules && P.rules.cardFeePct) || 0; return Math.round(total * (100 + f)) / 100; }
   function fits(car, pax, bags) { return pax <= car.seats && (bags || 0) <= car.bags; }
-  return { base: base, zone: zone, peakPct: peakPct, leg: leg, quote: quote, fits: fits, live: live };
+  return { base: base, zone: zone, peakPct: peakPct, leg: leg, quote: quote, fits: fits, live: live, withCard: withCard };
 });

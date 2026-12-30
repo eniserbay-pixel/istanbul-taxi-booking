@@ -51,7 +51,8 @@ module.exports = async (req, res) => {
     // referring site, and the first page they saw; the panel shows it in the Kaynak column
     const o = input.origin && typeof input.origin === "object" ? input.origin : null;
     if (o) b.origin = origin(o);
-    b.history = [{ at: new Date().toISOString(), text: "Siteden geldi" }];
+    b.history = [{ at: new Date().toISOString(), text: b.payment === "kart" ? "Siteden geldi · Kartla ödeme seçti (%5 dahil): TL ödeme linki gönderilecek" : "Siteden geldi" }];
+    if (b.payment === "kart") b.adminNote = "Kartla ödeme: müşteriye TL ödeme linki gönderilecek (%5 kart farkı toplama dahil).";
     const saved = await store.createBooking(b);
     // E-mail problems are written to the booking's history; the request itself is saved
     await flow.received(saved).catch(e => console.error(e));

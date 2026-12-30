@@ -362,6 +362,12 @@ p { margin: 0 0 1em; }
 .review tr.total td { font-size: 20px; font-weight: 700; color: var(--ink); border-bottom: 0; }
 .paynote { background: var(--black); color: var(--ice); border-radius: 10px; padding: 12px 14px; }
 .paynote::before { content: "€ "; color: var(--mustard); font-weight: 900; }
+.paym { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 4px; margin: 0 0 14px; }
+.paym legend { font-weight: 700; padding: 0 6px; }
+.payo { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; cursor: pointer; }
+.payo input { margin-top: 4px; accent-color: var(--black); }
+.payo strong { display: block; }
+.payo small { display: block; color: var(--muted); font-size: 14px; line-height: 1.45; }
 .alert { background: #fdecea; color: var(--err); border-radius: 10px; padding: 12px 14px; margin-top: 14px; }
 .done { text-align: center; padding: 20px 0; }
 .done .tick { width: 72px; height: 72px; border-radius: 50%; background: var(--mustard); color: var(--black); font-size: 36px; display: grid; place-items: center; margin: 0 auto 16px; font-weight: 900; }
