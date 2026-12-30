@@ -314,7 +314,7 @@
   }
 
   function stepReview() {
-    var r = q(), car = B.cars.filter(function (c) { return c.id === s.car; })[0];
+    var r = q(), fee = P.rules.cardFeePct || 0, car = B.cars.filter(function (c) { return c.id === s.car; })[0];
     var rows = [
       [zoneName(s.from) + ARROW + zoneName(s.to), day(s.date) + " " + s.time + (s.flight ? " · " + s.flight : "") + (s.pickup ? " · " + s.pickup : "")],
       s.dropoff ? [T.dropoff, s.dropoff] : null,
@@ -326,9 +326,20 @@
       s.note ? [T.note, s.note] : null
     ].filter(Boolean);
     view.innerHTML = "<h2>" + esc(T.review) + '</h2><table class="review">' + rows.map(function (x) { return "<tr><td>" + esc(x[0]) + "</td><td>" + esc(x[1]) + "</td></tr>"; }).join("") +
-      '<tr class="total"><td>' + esc(T.total) + "</td><td>€" + r.total + "</td></tr></table>" +
-      '<p class="paynote">' + esc(T.pay) + '</p><label class="check"><input type="checkbox" data-terms> <span>' + B.terms + "</span></label>" +
+      '<tr class="total"><td data-tl>' + esc(T.total) + "</td><td data-tv>€" + r.total + "</td></tr></table>" +
+      '<fieldset class="paym"><legend>' + esc(T.payH) + "</legend>" +
+      '<label class="payo"><input type="radio" name="payment" value="nakit"' + (s.payment !== "kart" ? " checked" : "") + "><span><strong>" + esc(T.cash) + "</strong><small>" + esc(T.cashP) + "</small></span></label>" +
+      '<label class="payo"><input type="radio" name="payment" value="kart"' + (s.payment === "kart" ? " checked" : "") + "><span><strong>" + esc(fill(T.card, { fee: fee })) + "</strong><small>" + esc(fill(T.cardP, { fee: fee })) + "</small></span></label></fieldset>" +
+      '<label class="check"><input type="checkbox" data-terms> <span>' + B.terms + "</span></label>" +
       '<div data-msg></div><div class="actions"><button class="btn btn-o" type="button" data-back>' + esc(T.back) + '</button><button class="btn btn-y" type="button" data-send>' + esc(T.send) + "</button></div>";
+    // The card adds its fee to the total shown; the server adds the same fee
+    function total() {
+      var card = s.payment === "kart";
+      $("[data-tl]", view).textContent = card ? fill(T.cardTotal, { fee: fee }) : T.total;
+      $("[data-tv]", view).textContent = "€" + (card ? Quote.withCard(P, r.total).toFixed(2) : r.total);
+    }
+    $$('input[name="payment"]', view).forEach(function (el) { el.addEventListener("change", function () { s.payment = el.value; total(); }); });
+    total();
     $("[data-back]", view).addEventListener("click", function () { go(1); });
     $("[data-send]", view).addEventListener("click", sendIt);
   }
@@ -349,7 +360,7 @@
     btn.disabled = true;
     var payload = {
       ref: s.ref, lang: L, from: s.from, to: s.to, car: s.car, date: s.date, time: s.time, flight: s.flight, pickup: s.pickup, dropoff: s.dropoff,
-      pax: s.pax, bags: s.bags, childSeats: s.childSeats, name: s.name, phone: s.phone, email: s.email, note: s.note, website: s.website,
+      pax: s.pax, bags: s.bags, childSeats: s.childSeats, name: s.name, phone: s.phone, email: s.email, note: s.note, website: s.website, payment: s.payment === "kart" ? "kart" : "nakit",
       ret: s.ret ? { date: s.ret.date, time: s.ret.time, flight: s.retFlight, pickup: s.retPickup,
         from: s.ret.from, to: s.ret.to, dropoff: s.ret.own ? s.retDropoff : "" } : null, origin: origin
     };
@@ -358,10 +369,10 @@
       .then(function (x) {
         if (!x.ok || !x.j.ok) throw new Error(x.j && x.j.error);
         try { sessionStorage.setItem("bk:who", JSON.stringify({ name: s.name, email: s.email, phone: s.phone })); } catch (e) { /* storage off */ }
-        if (window.gtag) window.gtag("event", "booking_complete", { value: q().total, currency: P.currency });
+        if (window.gtag) window.gtag("event", "booking_complete", { value: s.payment === "kart" ? Quote.withCard(P, q().total) : q().total, currency: P.currency });
         s.step = 3;
         steps();
-        view.innerHTML = '<div class="done"><div class="tick">✓</div><h2>' + esc(T.doneH) + "</h2><p>" + fill(T.doneP, { ref: esc(s.ref), email: esc(s.email) }) + "</p></div>";
+        view.innerHTML = '<div class="done"><div class="tick">✓</div><h2>' + esc(T.doneH) + "</h2><p>" + fill(T.doneP, { ref: esc(s.ref), email: esc(s.email) }) + (s.payment === "kart" ? esc(T.cardDone) : "") + "</p></div>";
         root.scrollIntoView({ behavior: "smooth" });
       })
       .catch(function () {

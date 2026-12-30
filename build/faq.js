@@ -22,7 +22,7 @@ module.exports = {
     cats: [
       ["Booking", [
         ["How do I book a transfer?", "Choose where you start and where you go, the date, time and number of passengers, then pick your car. Enter your name, mobile number, e-mail and flight number and send the request. It takes about a minute and you see the fixed price before you send."],
-        ["Do I need an account or a deposit?", "No. There is no account, no online payment and no deposit. You pay the driver at the end of the ride."],
+        ["Do I need an account or a deposit?", "No. There is no account and no deposit. You pay the driver at the end of the ride, or by card through the payment link we send after confirming."],
         ["When is my booking confirmed?", "Right after you send the form you get a \"request received\" e-mail with your booking number. The booking is confirmed when we send you the confirmation e-mail, usually within an hour."],
         ["How far in advance should I book?", "As early as you can, ideally at least 24 hours before pickup, so the car you want is free. For a ride in the next few hours, write to us on WhatsApp and we check availability."],
         ["Can I book for someone else?", "Yes. Enter the passenger's name and mobile number so the driver can reach them, and your own e-mail for the confirmation. Add a note for the driver if you like."],
@@ -31,7 +31,7 @@ module.exports = {
       ["Prices and payment", [
         ["Is the price per person or per car?", "Per car. The price stays the same whether you are one person or as many as the car takes: sedan 3, minivan 6, Mercedes V-Class 6, minibus 13."],
         ["What is included in the price?", "Tolls, bridges, parking, meet and greet with a name sign, help with your luggage and waiting time: the first {wait} minutes after landing at the airports. There is no meter and nothing extra to pay at the end."],
-        ["How do I pay?", "In cash to the driver at the end of the ride, in euros, US dollars or Turkish lira at the day's rate. Companies that need monthly invoicing can open a corporate account."],
+        ["How do I pay?", "In cash to the driver at the end of the ride, in euros, US dollars or Turkish lira at the day's rate. Or by card: choose card when you book and we send you a payment link once your booking is confirmed; card payments are charged in Turkish lira with a 5% card fee. Companies that need monthly invoicing can open a corporate account."],
         ["How much does a transfer cost?", "Prices start at €{min} per car, one way. The price depends on the route and the car; our price list shows every route."],
         ["Are some hours more expensive?", "Yes, the busiest airport hours: pickups at Istanbul Airport between {istFrom} and {istTo} and at Sabiha Gökçen between {sawFrom} and {sawTo} cost {pct}% more. The booking form adds it, so the price you see is the price you pay."],
         ["Is a return transfer cheaper?", "Yes. Add the return in the search box and you get {ret}% off the return ride."],
@@ -86,7 +86,7 @@ module.exports = {
     cats: [
       ["Rezervasyon", [
         ["Transferi nasıl ayırtırım?", "Nereden ve nereye gideceğinizi, tarih, saat ve yolcu sayısını seçin, ardından aracınızı seçin. Adınızı, cep telefonunuzu, e-postanızı ve uçuş numaranızı girip talebi gönderin. Yaklaşık bir dakika sürer ve sabit fiyatı göndermeden önce görürsünüz."],
-        ["Üyelik veya kapora gerekiyor mu?", "Hayır. Üyelik, online ödeme ve kapora yoktur. Ödemeyi yolculuk sonunda şoföre yaparsınız."],
+        ["Üyelik veya kapora gerekiyor mu?", "Hayır. Üyelik ve kapora yoktur. Ödemeyi yolculuk sonunda şoföre ya da onaydan sonra gönderdiğimiz linkle kartla yaparsınız."],
         ["Rezervasyonum ne zaman onaylanır?", "Formu gönderdiğiniz anda rezervasyon numaranızın olduğu \"talebinizi aldık\" e-postası gelir. Rezervasyon, size onay e-postasını gönderdiğimizde kesinleşir; bu genellikle bir saat içinde olur."],
         ["Ne kadar önceden ayırtmalıyım?", "Mümkün olduğunca erken, tercihen alıştan en az 24 saat önce; böylece istediğiniz araç boş olur. Birkaç saat içindeki bir yolculuk için WhatsApp'tan yazın, müsaitliği kontrol edelim."],
         ["Başkası adına rezervasyon yapabilir miyim?", "Evet. Şoförün ulaşabilmesi için yolcunun adını ve cep telefonunu, onay için kendi e-postanızı yazın. İsterseniz şoföre not ekleyin."],
@@ -95,7 +95,7 @@ module.exports = {
       ["Fiyat ve ödeme", [
         ["Fiyat kişi başı mı, araç başı mı?", "Araç başı. Tek kişi de olsanız aracın alabileceği kadar kişi de olsanız fiyat aynıdır: sedan 3, minivan 6, Mercedes V-Class 6, minibüs 13 kişi."],
         ["Fiyata neler dahil?", "Köprü, otoyol, otopark, isim tabelasıyla karşılama, bagaj yardımı ve bekleme süresi: havalimanlarında inişten sonraki ilk {wait} dakika. Taksimetre yoktur, sonunda ek ödeme çıkmaz."],
-        ["Nasıl öderim?", "Yolculuk sonunda şoföre nakit; euro, ABD doları veya günün kuruyla Türk lirası. Aylık fatura isteyen şirketler kurumsal hesap açabilir."],
+        ["Nasıl öderim?", "Yolculuk sonunda şoföre nakit; euro, ABD doları veya günün kuruyla Türk lirası. Ya da kredi kartıyla: rezervasyonda kartı seçin, onaydan sonra ödeme linki gönderelim; kartla ödemeler TL olarak %5 ek ücretle çekilir. Aylık fatura isteyen şirketler kurumsal hesap açabilir."],
         ["Transfer ne kadar tutar?", "Fiyatlar tek yön araç başı €{min}'dan başlar. Fiyat güzergaha ve araca göre değişir; fiyat listemizde tüm güzergahlar var."],
         ["Bazı saatler daha mı pahalı?", "Evet, havalimanlarının en yoğun saatleri: İstanbul Havalimanı'nda {istFrom}–{istTo}, Sabiha Gökçen'de {sawFrom}–{sawTo} arası alışlar %{pct} daha fazladır. Rezervasyon formu bunu ekler, gördüğünüz fiyat ödeyeceğiniz fiyattır."],
         ["Dönüş transferi daha mı ucuz?", "Evet. Arama kutusunda dönüşü ekleyin, dönüş yolculuğunda %{ret} indirim kazanın."],
@@ -159,7 +159,7 @@ module.exports = {
       ["Цены и оплата", [
         ["Цена за человека или за автомобиль?", "За автомобиль. Цена одна и та же, едете ли вы один или столько человек, сколько вмещает машина: седан 3, минивэн 6, Mercedes V-Class 6, микроавтобус 13."],
         ["Что входит в цену?", "Платные дороги, мосты, парковка, встреча с табличкой, помощь с багажом и ожидание: первые {wait} минут после посадки в аэропортах. Счётчика нет, в конце доплачивать ничего не нужно."],
-        ["Как оплатить?", "Наличными водителю в конце поездки: евро, доллары США или турецкие лиры по курсу дня. Компании, которым нужен ежемесячный счёт, могут открыть корпоративный аккаунт."],
+        ["Как оплатить?", "Наличными водителю в конце поездки: евро, доллары США или турецкие лиры по курсу дня. Или картой: выберите карту при бронировании, и после подтверждения мы пришлём ссылку на оплату; списание в турецких лирах с комиссией 5%. Компании, которым нужен ежемесячный счёт, могут открыть корпоративный аккаунт."],
         ["Сколько стоит трансфер?", "Цены начинаются от €{min} за автомобиль в одну сторону. Цена зависит от маршрута и автомобиля; все маршруты есть в нашем прайс-листе."],
         ["Бывают ли часы дороже?", "Да, самые загруженные часы в аэропортах: подача в аэропорту Стамбула с {istFrom} до {istTo} и в Сабихе Гёкчен с {sawFrom} до {sawTo} стоит на {pct}% дороже. Форма заказа учитывает это, поэтому цена, которую вы видите, и есть итоговая."],
         ["Обратный трансфер дешевле?", "Да. Добавьте обратную поездку в форме поиска и получите скидку {ret}% на неё."],
@@ -223,7 +223,7 @@ module.exports = {
       ["Preise und Bezahlung", [
         ["Gilt der Preis pro Person oder pro Fahrzeug?", "Pro Fahrzeug. Der Preis bleibt gleich, ob Sie allein reisen oder so viele sind, wie das Fahrzeug fasst: Limousine 3, Minivan 6, Mercedes V-Klasse 6, Kleinbus 13."],
         ["Was ist im Preis enthalten?", "Maut, Brücken, Parken, Empfang mit Namensschild, Hilfe mit dem Gepäck und Wartezeit: an den Flughäfen die ersten {wait} Minuten nach der Landung. Kein Taxameter, am Ende nichts extra zu zahlen."],
-        ["Wie bezahle ich?", "Bar beim Fahrer am Ende der Fahrt, in Euro, US-Dollar oder türkischer Lira zum Tageskurs. Firmen mit monatlicher Rechnung können ein Firmenkonto eröffnen."],
+        ["Wie bezahle ich?", "Bar beim Fahrer am Ende der Fahrt, in Euro, US-Dollar oder türkischer Lira zum Tageskurs. Oder per Karte: Wählen Sie bei der Buchung Karte, dann senden wir nach der Bestätigung einen Zahlungslink; Kartenzahlungen erfolgen in türkischer Lira mit 5 % Gebühr. Firmen mit monatlicher Rechnung können ein Firmenkonto eröffnen."],
         ["Was kostet ein Transfer?", "Die Preise beginnen bei €{min} pro Fahrzeug und Strecke. Der Preis hängt von Strecke und Fahrzeug ab; unsere Preisliste zeigt alle Strecken."],
         ["Sind manche Uhrzeiten teurer?", "Ja, die Stoßzeiten an den Flughäfen: Abholungen am Flughafen Istanbul zwischen {istFrom} und {istTo} und am Sabiha Gökçen zwischen {sawFrom} und {sawTo} kosten {pct} % mehr. Das Buchungsformular rechnet es ein, der angezeigte Preis ist der Endpreis."],
         ["Ist ein Rücktransfer günstiger?", "Ja. Fügen Sie die Rückfahrt im Suchfeld hinzu und Sie erhalten {ret} % Rabatt darauf."],
@@ -287,7 +287,7 @@ module.exports = {
       ["Prix et paiement", [
         ["Le prix est-il par personne ou par véhicule ?", "Par véhicule. Le prix reste le même, que vous soyez seul ou aussi nombreux que le véhicule le permet : berline 3, minivan 6, Mercedes Classe V 6, minibus 13."],
         ["Qu'est-ce qui est inclus dans le prix ?", "Péages, ponts, parking, accueil avec pancarte, aide pour les bagages et temps d'attente : les {wait} premières minutes après l'atterrissage aux aéroports. Pas de compteur, rien à payer en plus à la fin."],
-        ["Comment payer ?", "En espèces au chauffeur à la fin du trajet, en euros, dollars américains ou livres turques au cours du jour. Les entreprises qui souhaitent une facture mensuelle peuvent ouvrir un compte entreprise."],
+        ["Comment payer ?", "En espèces au chauffeur à la fin du trajet, en euros, dollars américains ou livres turques au cours du jour. Ou par carte : choisissez la carte lors de la réservation et nous envoyons un lien de paiement après confirmation ; débit en livres turques avec 5 % de frais. Les entreprises qui souhaitent une facture mensuelle peuvent ouvrir un compte entreprise."],
         ["Combien coûte un transfert ?", "Les prix commencent à {min} € par véhicule, aller simple. Le prix dépend du trajet et du véhicule ; notre liste de prix montre tous les trajets."],
         ["Certaines heures sont-elles plus chères ?", "Oui, les heures de pointe des aéroports : les prises en charge à l'aéroport d'Istanbul entre {istFrom} et {istTo} et à Sabiha Gökçen entre {sawFrom} et {sawTo} coûtent {pct} % de plus. Le formulaire l'ajoute, le prix affiché est donc le prix payé."],
         ["Le transfert retour est-il moins cher ?", "Oui. Ajoutez le retour dans le formulaire de recherche et bénéficiez de {ret} % de réduction sur le retour."],
@@ -351,7 +351,7 @@ module.exports = {
       ["Prezzi e pagamento", [
         ["Il prezzo è a persona o a veicolo?", "A veicolo. Il prezzo resta lo stesso che tu sia da solo o in tanti quanti il veicolo può portare: berlina 3, minivan 6, Mercedes Classe V 6, minibus 13."],
         ["Cosa è incluso nel prezzo?", "Pedaggi, ponti, parcheggio, accoglienza con cartello, aiuto con i bagagli e attesa: i primi {wait} minuti dopo l'atterraggio negli aeroporti. Niente tassametro, niente da pagare in più alla fine."],
-        ["Come pago?", "In contanti all'autista alla fine della corsa, in euro, dollari USA o lire turche al cambio del giorno. Le aziende che vogliono la fattura mensile possono aprire un account aziendale."],
+        ["Come pago?", "In contanti all'autista alla fine della corsa, in euro, dollari USA o lire turche al cambio del giorno. Oppure con carta: sceglila quando prenoti e dopo la conferma ti inviamo un link di pagamento; addebito in lire turche con il 5% di commissione. Le aziende che vogliono la fattura mensile possono aprire un account aziendale."],
         ["Quanto costa un transfer?", "I prezzi partono da €{min} a veicolo, sola andata. Il prezzo dipende da percorso e veicolo; il nostro listino mostra tutti i percorsi."],
         ["Alcuni orari costano di più?", "Sì, le ore di punta degli aeroporti: i prelievi all'aeroporto di Istanbul tra le {istFrom} e le {istTo} e al Sabiha Gökçen tra le {sawFrom} e le {sawTo} costano il {pct}% in più. Il modulo lo aggiunge, quindi il prezzo che vedi è quello che paghi."],
         ["Il transfer di ritorno costa meno?", "Sì. Aggiungi il ritorno nella ricerca e ottieni il {ret}% di sconto sul ritorno."],
@@ -415,7 +415,7 @@ module.exports = {
       ["Prijzen en betalen", [
         ["Is de prijs per persoon of per auto?", "Per auto. De prijs blijft gelijk of je nu alleen bent of met zoveel mensen als de auto meeneemt: sedan 3, minivan 6, Mercedes V-Klasse 6, minibus 13."],
         ["Wat zit er in de prijs?", "Tol, bruggen, parkeren, ontvangst met naambordje, hulp met je bagage en wachttijd: de eerste {wait} minuten na de landing op de luchthavens. Geen taxameter, aan het eind niets extra te betalen."],
-        ["Hoe betaal ik?", "Contant aan de chauffeur aan het eind van de rit, in euro, Amerikaanse dollar of Turkse lira tegen de dagkoers. Bedrijven die maandelijks een factuur willen, kunnen een zakelijk account openen."],
+        ["Hoe betaal ik?", "Contant aan de chauffeur aan het eind van de rit, in euro, Amerikaanse dollar of Turkse lira tegen de dagkoers. Of met een kaart: kies kaart bij het boeken en we sturen na de bevestiging een betaallink; betaling in Turkse lira met 5% toeslag. Bedrijven die maandelijks een factuur willen, kunnen een zakelijk account openen."],
         ["Wat kost een transfer?", "Prijzen beginnen bij €{min} per auto, enkele reis. De prijs hangt af van de route en de auto; onze prijslijst toont alle routes."],
         ["Zijn sommige tijden duurder?", "Ja, de drukste uren op de luchthavens: ophalen op Istanbul Airport tussen {istFrom} en {istTo} en op Sabiha Gökçen tussen {sawFrom} en {sawTo} kost {pct}% meer. Het boekingsformulier rekent dit mee, dus de prijs die je ziet is de prijs die je betaalt."],
         ["Is een retourtransfer goedkoper?", "Ja. Voeg de terugreis toe in het zoekvak en je krijgt {ret}% korting op de terugrit."],
@@ -479,7 +479,7 @@ module.exports = {
       ["الأسعار والدفع", [
         ["هل السعر للشخص أم للسيارة؟", "للسيارة. يبقى السعر نفسه سواء كنت وحدك أو بعدد ما تتسع له السيارة: سيدان 3، ميني فان 6، مرسيدس V-Class ستة، ميني باص 13."],
         ["ماذا يشمل السعر؟", "رسوم الطرق والجسور والمواقف، والاستقبال بلوحة تحمل اسمك، والمساعدة في الأمتعة، ووقت الانتظار: أول {wait} دقيقة بعد الهبوط في المطارات. لا عدّاد ولا أي مبلغ إضافي في النهاية."],
-        ["كيف أدفع؟", "نقداً للسائق في نهاية الرحلة، باليورو أو الدولار الأمريكي أو الليرة التركية بسعر صرف اليوم. ويمكن للشركات التي تحتاج إلى فاتورة شهرية فتح حساب شركات."],
+        ["كيف أدفع؟", "نقداً للسائق في نهاية الرحلة، باليورو أو الدولار الأمريكي أو الليرة التركية بسعر صرف اليوم. أو بالبطاقة: اختر البطاقة عند الحجز ونرسل لك رابط دفع بعد التأكيد، ويتم الخصم بالليرة التركية مع رسوم 5٪. ويمكن للشركات التي تحتاج إلى فاتورة شهرية فتح حساب شركات."],
         ["كم تكلفة رحلة النقل؟", "تبدأ الأسعار من {min} يورو للسيارة في اتجاه واحد. يعتمد السعر على المسار والسيارة، وتجد كل المسارات في قائمة أسعارنا."],
         ["هل بعض الساعات أغلى؟", "نعم، ساعات الذروة في المطارات: الاستقبال في مطار إسطنبول بين {istFrom} و{istTo} وفي صبيحة كوكجن بين {sawFrom} و{sawTo} أغلى بنسبة {pct}%. يضيف نموذج الحجز ذلك تلقائياً، فالسعر الذي تراه هو ما تدفعه."],
         ["هل رحلة العودة أرخص؟", "نعم. أضف رحلة العودة في مربع البحث واحصل على خصم {ret}% عليها."],

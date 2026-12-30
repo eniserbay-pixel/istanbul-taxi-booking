@@ -30,7 +30,8 @@ async function fromSite(x) {
     pax: int(x.pax, 1, 16), bags: int(x.bags, 0, 30), childSeats: int(x.childSeats, 0, 4),
     ret: r ? { date: str(r.date, 10), time: str(r.time, 5), flight: str(r.flight, 12).toUpperCase(), pickup: str(r.pickup, 200),
       from: str(r.from, 24), to: str(r.to, 24), dropoff: str(r.dropoff, 200) } : null,
-    name: str(x.name, 80), phone: str(x.phone, 30), email: str(x.email, 120).toLowerCase(), note: str(x.note, 600)
+    name: str(x.name, 80), phone: str(x.phone, 30), email: str(x.email, 120).toLowerCase(), note: str(x.note, 600),
+    payment: x.payment === "kart" ? "kart" : "nakit"
   };
   if (!REF.test(s.ref)) return { error: "bad_ref" };
   const P = await live();
@@ -70,7 +71,8 @@ async function fromSite(x) {
   return { booking: {
     ref: s.ref, lang: s.lang, car: car.id, carName: car.name.en,
     customer: { name: s.name, email: s.email, phone: s.phone },
-    legs, total: q.total, currency: P.currency || "EUR", payment: "nakit"
+    // Card: the 5% card fee goes on the total (legs keep the fare); the office sends a payment link charged in TRY
+    legs, total: s.payment === "kart" ? Q.withCard(P, q.total) : q.total, currency: P.currency || "EUR", payment: s.payment
   } };
 }
 
