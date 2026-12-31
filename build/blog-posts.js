@@ -43,9 +43,201 @@ const SMEET = { en: site.meet.SAW.en, de: site.meet.SAW.de, ru: site.meet.SAW.ru
 // New Year post: the hourly chauffeur page (no Arabic version) and the Beşiktaş route
 const HR = (() => { const h = (require("./services").S || require("./services")).find(x => x.id === "hourly"); return Object.fromEntries(["en", "de", "ru"].map(l => [l, h[l].path])); })();
 const BES = Object.fromEntries(LANGS.map(l => [l, paths(l).route("IST", slug("besiktas"))]));
-E.besiktas = pr("IST", "besiktas"); E.karakoy = pr("IST", "karakoy");
+E.besiktas = pr("IST", "besiktas"); E.taksimVan = pr("IST", "taksim", "minivan"); E.karakoy = pr("IST", "karakoy");
 
 module.exports = [
+  {
+    id: "transfer-companies",
+    date: "2027-01-05",
+    en: {
+      slug: "best-istanbul-airport-transfer-companies-compared",
+      title: "Best Istanbul Airport Transfer Companies Compared",
+      desc: `How to compare Istanbul airport transfer companies: local firms, booking platforms, hotel cars and taxis side by side, with a checklist and fixed prices from €${E.taksim}.`,
+      lead: "Search for an Istanbul airport transfer and you get dozens of companies, platforms and hotel offers, all promising a driver with a name sign. They are not all the same kind of service. Here is how the options differ and what to check before you pay anyone.",
+      body: `<h2>The short answer</h2>
+<p>The best choice for most travellers is a <strong>licensed local transfer company</strong> that shows a fixed price per car, includes tolls, tracks your flight and meets you inside the terminal. Booking platforms can be fine too, but they usually pass your booking to a local company, so you are one step away from the people who drive you. Whatever you book, check the five points in the checklist below.</p>
+<h2>The five kinds of airport transfer in Istanbul</h2>
+<ul>
+<li><strong>Local transfer company:</strong> owns or runs its own cars and drivers, sets its own prices and answers your messages directly. Look for a TÜRSAB (Association of Turkish Travel Agencies) licence number on the website.</li>
+<li><strong>Booking platform:</strong> a website or app that sells transfers in many cities and hands each booking to a local partner. Easy to compare, but changes and problems go through a middleman.</li>
+<li><strong>Hotel transfer:</strong> arranged by your hotel, usually with a partner company. Convenient, but often priced higher and only to that hotel.</li>
+<li><strong>Taxi rank or taxi app:</strong> a metered yellow, turquoise or black taxi. No booking needed, but the price depends on traffic, and there can be a queue after a wave of flights.</li>
+<li><strong>Havaist bus or metro:</strong> the cheapest way, good with light luggage, but with changes and a walk to your hotel.</li>
+</ul>
+{widget}
+<h2>Side by side</h2>
+<table>
+<thead><tr><th></th><th>Local transfer company</th><th>Booking platform</th><th>Taxi</th></tr></thead>
+<tbody>
+<tr><td>Price</td><td>Fixed per car, known in advance</td><td>Fixed, includes the platform's margin</td><td>Meter, changes with traffic</td></tr>
+<tr><td>Who you talk to</td><td>The company that drives you</td><td>The platform, then a partner</td><td>The driver</td></tr>
+<tr><td>Meeting point</td><td>Inside the arrivals hall with a name sign</td><td>Depends on the partner</td><td>Taxi rank outside</td></tr>
+<tr><td>Flight delays</td><td>Tracked, waiting time included</td><td>Usually tracked</td><td>Not relevant, you queue when you land</td></tr>
+<tr><td>Big groups and luggage</td><td>Minivan, V-Class or minibus</td><td>Depends on the partner</td><td>Often two taxis</td></tr>
+</tbody>
+</table>
+<h2>Checklist: five things to check before you book</h2>
+<ol>
+<li><strong>A licence you can check.</strong> A real Istanbul transfer company shows its TÜRSAB licence number and a company name, not only a phone number.</li>
+<li><strong>A fixed price per car, with tolls.</strong> The price should be for the car, not per person, and include bridge and motorway tolls and airport parking.</li>
+<li><strong>Meeting inside the terminal and free waiting.</strong> Ask where the driver waits and how long waiting is free if your flight is late.</li>
+<li><strong>The right car for your group.</strong> Three people with large suitcases already fill a sedan. Check the seats and the number of suitcases for each car.</li>
+<li><strong>Clear cancellation and payment terms.</strong> Free cancellation should be stated in hours, and you should know before you travel whether you pay in cash or by card and in which currency.</li>
+</ol>
+<h2>Red flags</h2>
+<ul>
+<li>A price far below everyone else, with "extras" added later for luggage, night time or waiting.</li>
+<li>No company name, no licence and no address, only a WhatsApp number.</li>
+<li>A driver who meets you outside the terminal or asks you to walk to a car park.</li>
+<li>A request to pay the full price in advance to a personal account.</li>
+</ul>
+<h2>How {brand} compares</h2>
+<p>{brand} is a TÜRSAB-licensed Istanbul transfer company. You see the fixed price per car before you book: from <a href="${L.en.ist}">Istanbul Airport</a> to <a href="${L.en.taksim}">Taksim €${E.taksim}</a> or <a href="${L.en.sult}">Sultanahmet €${E.sult}</a>, and from <a href="${L.en.saw}">Sabiha Gökçen</a> to <a href="${L.en.kadikoy}">Kadıköy €${E.kadikoy}</a> in a sedan for up to 3 people. A minivan for up to 6 costs €${E.taksimVan} to Taksim. Tolls are included, your driver tracks your flight and waits in the arrivals hall with your name, and the first ${E.wait} minutes after landing are free. Cancellation is free up to 24 hours before pickup.</p>
+<p>Booking takes about a minute and needs no deposit. You pay the driver in cash (EUR, USD or TRY), or choose card: we send you a payment link after confirming, charged in Turkish lira with a 5% card fee.</p>
+{widget}`
+    },
+    de: {
+      slug: "beste-istanbul-flughafentransfer-anbieter-im-vergleich",
+      title: "Die besten Flughafentransfer-Anbieter in Istanbul im Vergleich",
+      desc: `Flughafentransfer in Istanbul vergleichen: lokale Firmen, Buchungsportale, Hoteltransfers und Taxis im Überblick, mit Checkliste und Festpreisen ab ${E.taksim} €.`,
+      lead: "Wer einen Flughafentransfer in Istanbul sucht, findet Dutzende Firmen, Portale und Hotelangebote, die alle einen Fahrer mit Namensschild versprechen. Es ist aber nicht überall dieselbe Art von Service. So unterscheiden sich die Angebote, und das sollten Sie prüfen, bevor Sie bezahlen.",
+      body: `<h2>Die kurze Antwort</h2>
+<p>Für die meisten Reisenden ist ein <strong>lizenziertes lokales Transferunternehmen</strong> die beste Wahl: mit Festpreis pro Fahrzeug, inklusive Maut, Flugverfolgung und Abholung im Terminal. Buchungsportale können auch passen, geben Ihre Buchung aber meist an eine lokale Firma weiter. Sie sind dann einen Schritt von den Menschen entfernt, die Sie fahren. Prüfen Sie in jedem Fall die fünf Punkte der Checkliste unten.</p>
+<h2>Die fünf Arten von Flughafentransfer in Istanbul</h2>
+<ul>
+<li><strong>Lokales Transferunternehmen:</strong> hat eigene Fahrzeuge und Fahrer, legt die Preise selbst fest und antwortet Ihnen direkt. Achten Sie auf eine TÜRSAB-Lizenznummer (Verband türkischer Reisebüros) auf der Website.</li>
+<li><strong>Buchungsportal:</strong> verkauft Transfers in vielen Städten und gibt jede Buchung an einen lokalen Partner weiter. Bequem zum Vergleichen, aber Änderungen und Probleme laufen über einen Vermittler.</li>
+<li><strong>Hoteltransfer:</strong> vom Hotel organisiert, meist mit einer Partnerfirma. Bequem, aber oft teurer und nur zu diesem Hotel.</li>
+<li><strong>Taxistand oder Taxi-App:</strong> ein gelbes, türkisfarbenes oder schwarzes Taxi mit Taxameter. Keine Buchung nötig, aber der Preis hängt vom Verkehr ab, und nach vielen Landungen gibt es oft eine Schlange.</li>
+<li><strong>Havaist-Bus oder Metro:</strong> am günstigsten und gut mit wenig Gepäck, aber mit Umstiegen und einem Fußweg zum Hotel.</li>
+</ul>
+{widget}
+<h2>Im direkten Vergleich</h2>
+<table>
+<thead><tr><th></th><th>Lokales Transferunternehmen</th><th>Buchungsportal</th><th>Taxi</th></tr></thead>
+<tbody>
+<tr><td>Preis</td><td>Fest pro Fahrzeug, vorab bekannt</td><td>Fest, inklusive Marge des Portals</td><td>Taxameter, abhängig vom Verkehr</td></tr>
+<tr><td>Ansprechpartner</td><td>Die Firma, die Sie fährt</td><td>Das Portal, dann ein Partner</td><td>Der Fahrer</td></tr>
+<tr><td>Treffpunkt</td><td>In der Ankunftshalle mit Namensschild</td><td>Je nach Partner</td><td>Taxistand draußen</td></tr>
+<tr><td>Flugverspätung</td><td>Wird verfolgt, Wartezeit inklusive</td><td>Meist verfolgt</td><td>Egal, Sie stehen nach der Landung an</td></tr>
+<tr><td>Gruppen und Gepäck</td><td>Minivan, V-Klasse oder Kleinbus</td><td>Je nach Partner</td><td>Oft zwei Taxis</td></tr>
+</tbody>
+</table>
+<h2>Checkliste: fünf Punkte vor der Buchung</h2>
+<ol>
+<li><strong>Eine prüfbare Lizenz.</strong> Ein echtes Istanbuler Transferunternehmen nennt seine TÜRSAB-Lizenznummer und einen Firmennamen, nicht nur eine Telefonnummer.</li>
+<li><strong>Festpreis pro Fahrzeug, mit Maut.</strong> Der Preis gilt für das Auto, nicht pro Person, und enthält Brücken- und Autobahnmaut sowie Parkgebühren am Flughafen.</li>
+<li><strong>Treffpunkt im Terminal und kostenlose Wartezeit.</strong> Fragen Sie, wo der Fahrer wartet und wie lange das Warten bei Verspätung kostenlos ist.</li>
+<li><strong>Das passende Fahrzeug.</strong> Drei Personen mit großen Koffern füllen schon eine Limousine. Prüfen Sie Sitze und Kofferzahl für jedes Fahrzeug.</li>
+<li><strong>Klare Storno- und Zahlungsbedingungen.</strong> Die kostenlose Stornierung sollte in Stunden angegeben sein, und Sie sollten vorher wissen, ob Sie bar oder mit Karte und in welcher Währung zahlen.</li>
+</ol>
+<h2>Warnsignale</h2>
+<ul>
+<li>Ein Preis weit unter allen anderen, zu dem später „Extras“ für Gepäck, Nacht oder Wartezeit kommen.</li>
+<li>Kein Firmenname, keine Lizenz, keine Adresse, nur eine WhatsApp-Nummer.</li>
+<li>Ein Fahrer, der Sie vor dem Terminal trifft oder zu einem Parkplatz schickt.</li>
+<li>Die Bitte, den vollen Preis vorab auf ein Privatkonto zu überweisen.</li>
+</ul>
+<h2>Wie {brand} abschneidet</h2>
+<p>{brand} ist ein TÜRSAB-lizenziertes Transferunternehmen in Istanbul. Sie sehen den Festpreis pro Fahrzeug vor der Buchung: vom <a href="${L.de.ist}">Flughafen Istanbul</a> nach <a href="${L.de.taksim}">Taksim ${E.taksim} €</a> oder <a href="${L.de.sult}">Sultanahmet ${E.sult} €</a>, vom <a href="${L.de.saw}">Flughafen Sabiha Gökçen</a> nach <a href="${L.de.kadikoy}">Kadıköy ${E.kadikoy} €</a>, in der Limousine für bis zu 3 Personen. Ein Minivan für bis zu 6 Personen kostet ${E.taksimVan} € nach Taksim. Maut ist inklusive, Ihr Fahrer verfolgt Ihren Flug und wartet mit Namensschild in der Ankunftshalle, und die ersten ${E.wait} Minuten nach der Landung sind kostenlos. Bis 24 Stunden vor der Abholung stornieren Sie kostenlos.</p>
+<p>Die Buchung dauert etwa eine Minute, ohne Anzahlung. Sie zahlen bar beim Fahrer (EUR, USD oder TRY) oder wählen Karte: Nach der Bestätigung senden wir einen Zahlungslink, belastet in türkischer Lira mit 5 % Kartengebühr.</p>
+{widget}`
+    },
+    ru: {
+      slug: "luchshie-transfernye-kompanii-aeroporta-stambula-sravnenie",
+      title: "Лучшие трансферные компании аэропорта Стамбула: сравнение",
+      desc: `Как сравнить трансфер из аэропорта Стамбула: местные компании, сайты-агрегаторы, отельные машины и такси, чек-лист и фиксированные цены от ${E.taksim} €.`,
+      lead: "Если искать трансфер из аэропорта Стамбула, найдутся десятки компаний, агрегаторов и отельных предложений, и все обещают водителя с табличкой. Но это разные виды услуги. Вот чем они отличаются и что проверить, прежде чем платить.",
+      body: `<h2>Коротко</h2>
+<p>Для большинства путешественников лучший выбор — <strong>лицензированная местная трансферная компания</strong>: фиксированная цена за машину, платные дороги включены, отслеживание рейса и встреча внутри терминала. Агрегаторы тоже подходят, но обычно передают заказ местной компании, и вы оказываетесь на шаг дальше от тех, кто вас везёт. Что бы вы ни выбрали, проверьте пять пунктов из чек-листа ниже.</p>
+<h2>Пять видов трансфера из аэропорта Стамбула</h2>
+<ul>
+<li><strong>Местная трансферная компания:</strong> свои машины и водители, свои цены, отвечает вам напрямую. Ищите на сайте номер лицензии TÜRSAB (Ассоциация турецких турагентств).</li>
+<li><strong>Агрегатор:</strong> сайт или приложение, которое продаёт трансферы во многих городах и передаёт заказ местному партнёру. Удобно сравнивать, но изменения и проблемы идут через посредника.</li>
+<li><strong>Трансфер от отеля:</strong> организует отель, обычно через партнёрскую компанию. Удобно, но часто дороже и только до этого отеля.</li>
+<li><strong>Стоянка такси или приложение:</strong> жёлтое, бирюзовое или чёрное такси по счётчику. Бронировать не нужно, но цена зависит от пробок, а после волны рейсов бывает очередь.</li>
+<li><strong>Автобус Havaist или метро:</strong> самый дешёвый вариант для лёгкого багажа, но с пересадками и пешком до отеля.</li>
+</ul>
+{widget}
+<h2>Сравнение</h2>
+<table>
+<thead><tr><th></th><th>Местная компания</th><th>Агрегатор</th><th>Такси</th></tr></thead>
+<tbody>
+<tr><td>Цена</td><td>Фиксированная за машину, известна заранее</td><td>Фиксированная, с наценкой агрегатора</td><td>По счётчику, зависит от пробок</td></tr>
+<tr><td>С кем вы общаетесь</td><td>С компанией, которая вас везёт</td><td>С агрегатором, потом с партнёром</td><td>С водителем</td></tr>
+<tr><td>Место встречи</td><td>В зале прилёта с табличкой</td><td>Зависит от партнёра</td><td>Стоянка такси снаружи</td></tr>
+<tr><td>Задержка рейса</td><td>Отслеживается, ожидание включено</td><td>Обычно отслеживается</td><td>Неважно, вы встаёте в очередь</td></tr>
+<tr><td>Группы и багаж</td><td>Минивэн, V-Class или микроавтобус</td><td>Зависит от партнёра</td><td>Часто два такси</td></tr>
+</tbody>
+</table>
+<h2>Чек-лист: пять пунктов перед бронированием</h2>
+<ol>
+<li><strong>Лицензия, которую можно проверить.</strong> Настоящая стамбульская компания указывает номер лицензии TÜRSAB и название фирмы, а не только телефон.</li>
+<li><strong>Фиксированная цена за машину с платными дорогами.</strong> Цена за автомобиль, а не за человека, и включает мосты, платные трассы и парковку в аэропорту.</li>
+<li><strong>Встреча в терминале и бесплатное ожидание.</strong> Спросите, где ждёт водитель и сколько ожидание бесплатно при задержке рейса.</li>
+<li><strong>Подходящая машина.</strong> Трое с большими чемоданами уже заполняют седан. Проверьте число мест и чемоданов для каждой машины.</li>
+<li><strong>Понятные условия отмены и оплаты.</strong> Бесплатная отмена должна быть указана в часах, а заранее должно быть ясно, платите вы наличными или картой и в какой валюте.</li>
+</ol>
+<h2>Тревожные признаки</h2>
+<ul>
+<li>Цена намного ниже, чем у всех, а потом «доплаты» за багаж, ночь или ожидание.</li>
+<li>Нет названия компании, лицензии и адреса, только номер WhatsApp.</li>
+<li>Водитель встречает вас снаружи терминала или просит идти на парковку.</li>
+<li>Просьба заранее перевести всю сумму на личный счёт.</li>
+</ul>
+<h2>Как выглядит {brand} на этом фоне</h2>
+<p>{brand} — трансферная компания в Стамбуле с лицензией TÜRSAB. Фиксированную цену за машину вы видите до бронирования: из <a href="${L.ru.ist}">аэропорта Стамбула</a> в <a href="${L.ru.taksim}">Таксим ${E.taksim} €</a> или <a href="${L.ru.sult}">Султанахмет ${E.sult} €</a>, из <a href="${L.ru.saw}">Сабихи Гёкчен</a> в <a href="${L.ru.kadikoy}">Кадыкёй ${E.kadikoy} €</a> на седане до 3 человек. Минивэн до 6 человек до Таксима стоит ${E.taksimVan} €. Платные дороги включены, водитель следит за рейсом и ждёт в зале прилёта с табличкой, первые ${E.wait} минут после посадки бесплатно. Отмена бесплатна до 24 часов до подачи.</p>
+<p>Бронирование занимает около минуты, без предоплаты. Вы платите водителю наличными (EUR, USD или TRY) или выбираете карту: после подтверждения мы пришлём ссылку на оплату в турецких лирах с комиссией 5%.</p>
+{widget}`
+    },
+    ar: {
+      slug: "afdal-sharikat-alnaql-min-matar-istanbul-muqarana",
+      title: "أفضل شركات النقل من مطار إسطنبول: مقارنة",
+      desc: `كيف تقارن بين خدمات النقل من مطار إسطنبول: الشركات المحلية ومواقع الحجز وسيارات الفنادق وسيارات الأجرة، مع قائمة تحقق وأسعار ثابتة من ${E.taksim} يورو.`,
+      lead: "عندما تبحث عن نقل من مطار إسطنبول تجد عشرات الشركات والمواقع وعروض الفنادق، وكلها تعد بسائق يحمل لافتة باسمك. لكنها ليست الخدمة نفسها. إليك الفرق بينها وما يجب التحقق منه قبل أن تدفع.",
+      body: `<h2>الإجابة المختصرة</h2>
+<p>الخيار الأفضل لمعظم المسافرين هو <strong>شركة نقل محلية مرخّصة</strong> تعرض سعراً ثابتاً للسيارة يشمل رسوم الطرق، وتتابع رحلتك، وتستقبلك داخل صالة الوصول. مواقع الحجز قد تكون مناسبة أيضاً، لكنها غالباً تحوّل حجزك إلى شركة محلية، فتكون على بُعد خطوة من الأشخاص الذين يقلّونك. أياً كان اختيارك، تحقّق من النقاط الخمس في القائمة أدناه.</p>
+<h2>خمسة أنواع من النقل من المطار في إسطنبول</h2>
+<ul>
+<li><strong>شركة نقل محلية:</strong> لديها سياراتها وسائقوها، وتحدد أسعارها بنفسها وترد عليك مباشرة. ابحث عن رقم ترخيص TÜRSAB (اتحاد وكالات السفر التركية) على موقعها.</li>
+<li><strong>موقع حجز:</strong> موقع أو تطبيق يبيع النقل في مدن كثيرة ويحوّل كل حجز إلى شريك محلي. سهل للمقارنة، لكن التعديلات والمشكلات تمر عبر وسيط.</li>
+<li><strong>نقل الفندق:</strong> يرتبه فندقك عادة مع شركة شريكة. مريح، لكنه غالباً أغلى وإلى ذلك الفندق فقط.</li>
+<li><strong>موقف سيارات الأجرة أو التطبيق:</strong> سيارة أجرة صفراء أو فيروزية أو سوداء بالعداد. لا تحتاج إلى حجز، لكن السعر يتغير مع الزحام، وقد يكون هناك طابور بعد وصول عدة رحلات.</li>
+<li><strong>حافلة هافايست أو المترو:</strong> الأرخص ومناسبة للأمتعة الخفيفة، لكن مع تبديل ومشي إلى الفندق.</li>
+</ul>
+{widget}
+<h2>مقارنة جنباً إلى جنب</h2>
+<table>
+<thead><tr><th></th><th>شركة نقل محلية</th><th>موقع حجز</th><th>سيارة أجرة</th></tr></thead>
+<tbody>
+<tr><td>السعر</td><td>ثابت للسيارة ومعروف مسبقاً</td><td>ثابت ويشمل هامش الموقع</td><td>بالعداد ويتغير مع الزحام</td></tr>
+<tr><td>من تتواصل معه</td><td>الشركة التي تقلّك</td><td>الموقع ثم الشريك</td><td>السائق</td></tr>
+<tr><td>مكان اللقاء</td><td>داخل صالة الوصول مع لافتة باسمك</td><td>حسب الشريك</td><td>موقف سيارات الأجرة في الخارج</td></tr>
+<tr><td>تأخر الرحلة</td><td>تتم متابعتها والانتظار مشمول</td><td>تتم متابعتها عادة</td><td>لا يهم، تقف في الطابور عند الوصول</td></tr>
+<tr><td>المجموعات والأمتعة</td><td>ميني فان أو V-Class أو ميني باص</td><td>حسب الشريك</td><td>غالباً سيارتا أجرة</td></tr>
+</tbody>
+</table>
+<h2>قائمة تحقق: خمس نقاط قبل الحجز</h2>
+<ol>
+<li><strong>ترخيص يمكن التحقق منه.</strong> شركة النقل الحقيقية في إسطنبول تعرض رقم ترخيص TÜRSAB واسم الشركة، لا رقم هاتف فقط.</li>
+<li><strong>سعر ثابت للسيارة يشمل الرسوم.</strong> السعر للسيارة لا للشخص، ويشمل رسوم الجسور والطرق السريعة وموقف المطار.</li>
+<li><strong>اللقاء داخل الصالة وانتظار مجاني.</strong> اسأل أين ينتظر السائق وكم دقيقة يكون الانتظار مجانياً إذا تأخرت رحلتك.</li>
+<li><strong>السيارة المناسبة لمجموعتك.</strong> ثلاثة أشخاص بحقائب كبيرة يملؤون سيارة سيدان. تحقّق من عدد المقاعد والحقائب لكل سيارة.</li>
+<li><strong>شروط واضحة للإلغاء والدفع.</strong> يجب أن يُذكر الإلغاء المجاني بالساعات، وأن تعرف قبل السفر هل تدفع نقداً أم بالبطاقة وبأي عملة.</li>
+</ol>
+<h2>علامات تحذير</h2>
+<ul>
+<li>سعر أقل بكثير من الجميع، ثم «إضافات» لاحقاً للأمتعة أو الليل أو الانتظار.</li>
+<li>لا اسم شركة ولا ترخيص ولا عنوان، فقط رقم واتساب.</li>
+<li>سائق يقابلك خارج المبنى أو يطلب منك المشي إلى موقف سيارات.</li>
+<li>طلب دفع المبلغ كاملاً مسبقاً إلى حساب شخصي.</li>
+</ul>
+<h2>كيف تقارن {brand}</h2>
+<p>{brand} شركة نقل في إسطنبول مرخّصة من TÜRSAB. ترى السعر الثابت للسيارة قبل الحجز: من <a href="${L.ar.ist}">مطار إسطنبول</a> إلى <a href="${L.ar.taksim}">تقسيم ${E.taksim} يورو</a> أو <a href="${L.ar.sult}">السلطان أحمد ${E.sult} يورو</a>، ومن <a href="${L.ar.saw}">مطار صبيحة كوكجن</a> إلى <a href="${L.ar.kadikoy}">كاديكوي ${E.kadikoy} يورو</a> بسيارة سيدان حتى 3 أشخاص. الميني فان حتى 6 أشخاص إلى تقسيم بـ ${E.taksimVan} يورو. رسوم الطرق مشمولة، ويتابع سائقك رحلتك وينتظرك في صالة الوصول بلافتة باسمك، وأول ${E.wait} دقيقة بعد الهبوط مجانية. الإلغاء مجاني حتى 24 ساعة قبل موعد الاستقبال.</p>
+<p>يستغرق الحجز نحو دقيقة ولا يحتاج إلى عربون. تدفع للسائق نقداً (يورو أو دولار أو ليرة تركية)، أو تختار البطاقة: نرسل لك رابط دفع بعد التأكيد، ويتم الخصم بالليرة التركية مع رسوم بطاقة 5٪.</p>
+{widget}`
+    }
+  },
   {
     id: "istanbul-winter",
     date: "2026-12-29",
